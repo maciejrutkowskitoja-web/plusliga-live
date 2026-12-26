@@ -7,7 +7,7 @@
 const SUPABASE_URL = 'https://gyguopkkevybxtikbqrb.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_41LKKx0uVbBVK6sPHNhIDw_Km570erZ';
 </script>
-<title>PlusLiga Live Pro</title>
+<title>TAURON Liga Mężczyzn Live Pro</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#061A3A">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -83,7 +83,7 @@ header::after{position:absolute;left:0;right:0;top:100%;height:21px;pointer-even
 <header class="sticky top-0 z-20 bg-[#061A3A]/90 backdrop-blur-xl px-3 pb-2 border-b border-white/10" style="padding-top:calc(8px + env(safe-area-inset-top))">
  <div class="max-w-5xl mx-auto flex items-center gap-2">
   <img src="ikona-192.png" alt="" width="40" height="40" class="rounded-xl shrink-0">
-  <div class="d text-xl sm:text-3xl font-extrabold leading-none mr-auto min-w-0">PLUSLIGA <span class="text-amber-400">LIVE PRO</span>
+  <div class="d text-base sm:text-3xl font-extrabold leading-none sm:leading-none mr-auto min-w-0">TAURON Liga Mężczyzn <span class="text-amber-400">LIVE PRO</span>
    <div class="text-xs font-sans font-normal text-slate-400 flex items-center gap-1"><i id="led" class="w-2 h-2 rounded-full shrink-0 bg-slate-500"></i><span id="cd">Łączenie…</span></div></div>
   <button class="pill" aria-label="Odśwież" onclick="load('all')"><i data-lucide="refresh-cw"></i></button>
   <button class="pill" aria-label="Szukaj" onclick="$('so').classList.toggle('hidden');$('sq').focus()"><i data-lucide="search"></i></button>
@@ -114,7 +114,7 @@ const kafelKlubu=(t,f)=>`<button class="kafel" style="--k:${t.primary_color}" on
 function baner(){
  if(!S.ready||S.match||S.club||S.player)return '';
  const today=dayKey(),n=S.matches.filter(m=>dayKey(m.match_date)===today).length,nx=S.matches.find(m=>m.status!=='FINISHED'&&dayKey(m.match_date)>=today),y=new Date(S.matches[0]?.match_date||Date.now()).getFullYear();
- const b={mecze:[nx?'Kolejka '+nx.round:'Mecze',n?`Dziś ${n} ${n===1?'mecz':n<5?'mecze':'meczów'}`:nx?'Najbliższy mecz: '+dayName(dayKey(nx.match_date)):''],tabela:['Tabela',`Sezon ${y}/${y+1}`],staty:['Statystyki','Najlepsi zawodnicy ligi'],kluby:['Kluby',`${S.teams.length} drużyn TAURON Ligi`],moj:S.teams.some(t=>t.name===localStorage.fav)?0:['Mój klub','Wybierz drużynę, której kibicujesz']}[S.tab];
+ const b={mecze:[nx?'Kolejka '+nx.round:'Mecze',n?`Dziś ${n} ${n===1?'mecz':n<5?'mecze':'meczów'}`:nx?'Najbliższy mecz: '+dayName(dayKey(nx.match_date)):''],tabela:['Tabela',`Sezon ${y}/${y+1}`],staty:['Statystyki','Najlepsi zawodnicy ligi'],kluby:['Kluby',`${S.teams.length} drużyn TAURON Ligi Mężczyzn`],moj:S.teams.some(t=>t.name===localStorage.fav)?0:['Mój klub','Wybierz drużynę, której kibicujesz']}[S.tab];
  return b?`<div class="baner"><h1 class="d text-4xl sm:text-6xl font-extrabold leading-none">${b[0]}</h1><p class="text-sm sm:text-base mt-1">${b[1]}</p></div>`:'';
 }
 
@@ -247,7 +247,7 @@ function card(m,big){
  const line=(side,n)=>`<div class="flex items-center gap-2 py-1">${herb(n,big?52:38)}${E?'':`<span class="text-xs text-amber-400">#${rank(n)}</span>`}<b class="d ${big?'text-2xl':'text-xl'} mr-auto min-w-0 leading-tight ${E&&m[side+'_sets']<3?'text-slate-400':''} ${n===localStorage.fav?'text-amber-300':''}">${n}</b>${L&&c.serving===side?'🏐':''}
  <span class="m text-xs text-slate-400 whitespace-nowrap shrink-0">${(m.set_scores||[]).map(s=>s[side]).join(' ')}</span><b class="d text-3xl w-7 text-center">${m.status!=='SCHEDULED'?m[side+'_sets']:'–'}</b>${L&&c[side]!=null?`<b class="m text-xl text-emerald-400 w-8 text-right">${c[side]}</b>`:''}</div>`;
  return `<article class="card ${L?'!border-amber-500 !border-2':''} ${flash[m.id]?'flash':''} cursor-pointer" ${big?'':`tabindex="0" role="button" onclick="open_('${m.id}')" onkeydown="if(event.key==='Enter')this.click()"`}>
- <div class="text-xs text-slate-400 flex justify-between gap-2"><span>TAURON Liga, kolejka ${m.round}</span><span class="${L?'text-emerald-400 font-bold':''}">${L?(failed?'Ostatni znany wynik':`LIVE${c.set?', set '+c.set:''}`):E?'Koniec':late(m)?'Czeka na wynik':tbd(m)?'godz. do ustalenia':fmt(m.match_date,HM)}</span></div>
+ <div class="text-xs text-slate-400 flex justify-between gap-2"><span>TAURON Liga Mężczyzn, kolejka ${m.round}</span><span class="${L?'text-emerald-400 font-bold':''}">${L?(failed?'Ostatni znany wynik':`LIVE${c.set?', set '+c.set:''}`):E?'Koniec':late(m)?'Czeka na wynik':tbd(m)?'godz. do ustalenia':fmt(m.match_date,HM)}</span></div>
  ${line('home',m.home_team)}<div class="siatka"></div>${line('away',m.away_team)}
  <div class="text-xs text-slate-400">${[when(m),m.venue,m.tv_broadcast].filter(Boolean).join(' | ')}${m.mvp?` <span class="text-amber-400">★ MVP: ${m.mvp}</span>`:''}</div></article>`;
 }
@@ -464,7 +464,7 @@ function search(q){
 const icon=n=>new URL(`ikona-${n}.png`,location.href.split('#')[0]).href;
 const link=(rel,href)=>{const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)};
 link('icon',icon(192));link('apple-touch-icon',icon(192));
-link('manifest',URL.createObjectURL(new Blob([JSON.stringify({name:'PlusLiga Live Pro',short_name:'PlusLiga',start_url:location.href.split('#')[0],display:'standalone',background_color:'#061A3A',theme_color:'#061A3A',icons:[192,512].map(n=>({src:icon(n),sizes:`${n}x${n}`,type:'image/png'}))})],{type:'application/manifest+json'})));
+link('manifest',URL.createObjectURL(new Blob([JSON.stringify({name:'TAURON Liga Mężczyzn Live Pro',short_name:'TAURON Liga Mężczyzn',start_url:location.href.split('#')[0],display:'standalone',background_color:'#061A3A',theme_color:'#061A3A',icons:[192,512].map(n=>({src:icon(n),sizes:`${n}x${n}`,type:'image/png'}))})],{type:'application/manifest+json'})));
 const installed=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 if(!installed&&Date.now()-(+localStorage.inst||0)>7*864e5){localStorage.inst=Date.now();$('inst').classList.remove('hidden');setTimeout(()=>$('inst').classList.add('hidden'),12000)}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt_=e});
