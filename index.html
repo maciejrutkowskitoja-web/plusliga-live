@@ -51,7 +51,7 @@ button,select{transition:transform .12s,background .2s}button:active{transform:s
  <div class="max-w-5xl mx-auto flex items-center gap-2">
   <div class="d text-xl sm:text-3xl font-extrabold leading-none mr-auto min-w-0">PLUSLIGA <span class="text-amber-400">LIVE PRO</span>
    <div class="text-xs font-sans font-normal text-slate-400 flex items-center gap-1"><i id="led" class="w-2 h-2 rounded-full shrink-0 bg-slate-500"></i><span id="cd">Łączenie…</span></div></div>
-  <button class="pill" aria-label="Odśwież" onclick="load(true)"><i data-lucide="refresh-cw"></i></button>
+  <button class="pill" aria-label="Odśwież" onclick="load('all')"><i data-lucide="refresh-cw"></i></button>
   <button class="pill" aria-label="Szukaj" onclick="$('so').classList.toggle('hidden');$('sq').focus()"><i data-lucide="search"></i></button>
   <select id="fav" aria-label="Ulubiony klub" class="w-20 text-sm" onchange="ulubiony(this.value)"></select>
  </div>
@@ -66,7 +66,7 @@ button,select{transition:transform .12s,background .2s}button:active{transform:s
 const $=i=>document.getElementById(i);
 const S={tab:'mecze',ready:false,when:'now',all:false,match:null,sub:'sum',club:null,player:null,round:null,set:0,view:'tab',sim:{},cat:0,avg:true,pos:'',fc:'',a:'',b:'',sound:localStorage.sound==='1',teams:[],matches:[],standings:[],rosters:[],stats:[],lineups:[]};
 const db=SUPABASE_URL&&SUPABASE_ANON_KEY&&window.supabase?supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
-let last='',prev={},flash={},busy=false,again=false,failed=false,nextAt=0,fullAt=0,ac,prompt_;
+let last='',net=false,savedAt=0,prev={},flash={},busy=false,again=false,failed=false,nextAt=0,fullAt=0,ac,prompt_;
 
 /* ---------- skróty klubów (od miast), można je tu dowolnie zmieniać ---------- */
 const SKROTY={'BOGDANKA LUK Lublin':'LBN','Aluron CMC Warta Zawiercie':'ZAW','ZAKSA Kędzierzyn-Koźle':'KED','PGE Projekt Warszawa':'WAW','Asseco Resovia Rzeszów':'RZE','PGE GiEK Skra Bełchatów':'BEL','GKS Katowice':'KAT','Ślepsk Malow Suwałki':'SUW','Energa Indykpol AZS Olsztyn':'OLS','Energa Trefl Gdańsk':'GDA','Podziemia Kredowe ChKS Chełm':'CHE','Cuprum Stilon Gorzów':'GOR','NEONET Norwid Częstochowa':'CZE','Jastrzębie Barkom':'JAS'};
@@ -87,46 +87,72 @@ function porzadek(d){
 const clean=d=>JSON.parse(JSON.stringify(d||[]),(k,v)=>typeof v==='string'?v.replace(/[<>]/g,'').replace(/"/g,'”').replace(/'/g,'’'):v);
 async function get(t,f){let q=db.from(t).select('*');if(f)q=f(q);const{data,error}=await q;if(error)throw error;return clean(data)}
 /* Supabase oddaje najwyżej 1000 wierszy naraz, więc duże tabele czytamy stronami */
-async function getAll(t){const out=[];for(let i=0;;i+=1000){const d=await get(t,q=>q.order('id').range(i,i+999));out.push(...d);if(d.length<1000)return out}}
+async function getAll(t,cols='*',from=0){const out=[];for(let i=0;;i+=1000){const{data,error}=await db.from(t).select(cols).gt('id',from).order('id').range(i,i+999);if(error)throw error;out.push(...clean(data));if(data.length<1000)return out}}
+
+/* pamięć w telefonie: szybki start i działanie bez internetu */
+const baza={
+ db:()=>new Promise((ok,no)=>{const r=indexedDB.open('plusliga',1);r.onupgradeneeded=()=>r.result.createObjectStore('dane');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}),
+ async get(){try{const d=await this.db();return await new Promise((ok,no)=>{const q=d.transaction('dane').objectStore('dane').get('v1');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})}catch(e){return null}},
+ async set(v){try{const d=await this.db();d.transaction('dane','readwrite').objectStore('dane').put(v,'v1')}catch(e){}}
+};
+const POLA=['teams','matches','standings','rosters','stats','ver','statAt','up'];
+function zapisz(){savedAt=Date.now();baza.set({...Object.fromEntries(POLA.map(k=>[k,S[k]])),savedAt})}
+
+/* statystyki pobieramy w całości raz na dobę, a w ciągu dnia tylko nowe wiersze */
+const KOL='id,match_id,team_name,player_name,jersey_number,position,is_starter,points_total,balance,serve_errors,serve_aces,reception_total,reception_pos_pct,reception_perf_pct,attack_total,attack_errors,attack_points,attack_pct,block_points';
+async function statsy(all){
+ const{data,count,error}=await db.from('player_match_stats').select('id',{count:'exact'}).order('id',{ascending:false}).limit(1);if(error)throw error;
+ const ver=[count,data[0]?.id||0];
+ if(!all&&S.ver&&Date.now()-S.statAt<864e5){
+  if(S.ver.join()===ver.join())return S.stats;
+  const m=new Map(S.stats.map(s=>[s.id,s]));(await getAll('player_match_stats',KOL,S.ver[1])).forEach(s=>m.set(s.id,s));
+  if(m.size===count){S.ver=ver;return[...m.values()]}
+ }
+ const d=await getAll('player_match_stats',KOL);S.ver=ver;S.statAt=Date.now();return d;
+}
 const FULL=5*60e3,H=36e5;
 /* mecz trwa albo powinien trwać: wtedy odświeżamy co 10 s, w innym przypadku co minutę */
 const hot=()=>S.matches.some(m=>{const d=Date.now()-new Date(m.match_date);return m.status==='LIVE'||m.status!=='FINISHED'&&!tbd(m)&&d>-6e5&&d<4*H});
 async function load(full=false){
+ const all=full==='all';
+ if(!db&&S.ready){status_();return}
  if(!db){$('app').innerHTML=`<div class="card">${window.supabase?'Wklej SUPABASE_URL i SUPABASE_ANON_KEY na górze pliku i odśwież stronę.':'Nie udało się wczytać biblioteki bazy danych. Sprawdź internet i odśwież stronę.'}</div>`;return}
- if(busy){again=again||(full?'full':'quick');return}busy=true;
- full=full||!S.ready||Date.now()-fullAt>FULL;
+ if(busy){again=all||again==='all'?'all':full||again==='full'?'full':'quick';return}busy=true;
+ full=!!full||!net||Date.now()-fullAt>FULL;
  const open=S.match;
  try{
   const near=h=>new Date(Date.now()+h*H).toISOString();
   const[matches,standings,teams,rosters,stats,lineups,mine]=await Promise.all([
-   get('matches',q=>full?q.order('match_date'):q.gte('match_date',near(-12)).lte('match_date',near(12))),
+   get('matches',q=>full?(S.up&&!all?q.gte('updated_at',new Date(new Date(S.up)-12e4).toISOString()):q).order('match_date'):q.gte('match_date',near(-12)).lte('match_date',near(12))),
    full?get('standings',q=>q.order('position')):S.standings,
-   S.ready?S.teams:get('teams').then(x=>x.map(t=>({...t,short_name:SKROTY[t.name]||t.short_name}))),S.ready&&!full?S.rosters:getAll('rosters').then(x=>x.filter(r=>r.team_name)),
-   full?getAll('player_match_stats'):S.stats,
+   net?S.teams:get('teams').then(x=>x.map(t=>({...t,short_name:SKROTY[t.name]||t.short_name}))),net&&!all?S.rosters:getAll('rosters').then(x=>x.filter(r=>r.team_name)),
+   full?statsy(all):S.stats,
    open?get('match_lineups',q=>q.eq('match_id',open)):[],
    open&&!full?get('player_match_stats',q=>q.eq('match_id',open)):null]);
   const old=new Map(S.matches.map(m=>[m.id,m]));
   const ended=matches.some(m=>m.status==='FINISHED'&&old.has(m.id)&&old.get(m.id).status!=='FINISHED');
-  if(full)S.matches=matches;else{matches.forEach(m=>old.set(m.id,m));S.matches=[...old.values()].sort((a,b)=>new Date(a.match_date)-new Date(b.match_date))}
+  if(full&&(all||!S.up))S.matches=matches;else{matches.forEach(m=>old.set(m.id,m));S.matches=[...old.values()].sort((a,b)=>new Date(a.match_date)-new Date(b.match_date))}
   const d={matches:S.matches,rosters,stats:mine?[...stats.filter(x=>x.match_id!==open),...mine]:stats};porzadek(d);
   Object.assign(S,{standings,teams,rosters:d.rosters,stats:d.stats,ready:true});
   if(open===S.match)S.lineups=lineups;
-  if(full)fullAt=Date.now();else if(ended)again='full';
+  if(full){fullAt=Date.now();S.up=S.matches.reduce((a,m)=>m.updated_at>a?m.updated_at:a,'')||null}else if(ended)again=again||'full';
+  const bylo=net&&!failed;net=true;
   let beep=false;flash={};
   S.matches.forEach(m=>{const k=JSON.stringify([m.home_sets,m.away_sets,m.current_set_points?.home,m.current_set_points?.away]);if(prev[m.id]&&prev[m.id]!==k){flash[m.id]=1;if(!S.match||S.match===m.id)beep=true}prev[m.id]=k});
   if(beep&&S.sound)ping();
-  const h=JSON.stringify([S.teams,S.matches,S.standings,S.rosters,S.stats,S.lineups]),a=document.activeElement;
+  const h=JSON.stringify([bylo,S.matches,S.standings,S.rosters.length,S.ver,S.statAt,S.lineups,mine]),a=document.activeElement;
   failed=false;
   /* nie przerysowuj, gdy ktoś właśnie wybiera z listy w treści strony */
-  if(h!==last&&!(a?.tagName==='SELECT'&&$('app').contains(a))){last=h;draw();flash={}}
- }catch(e){failed=true;console.error(e);if(!S.ready)$('app').innerHTML='<div class="card">Nie udało się pobrać danych. Ponawiam automatycznie.</div>'}
- finally{busy=false;nextAt=Date.now()+(failed||hot()?1e4:6e4);status_();if(again){const f=again==='full';again=false;load(f)}}
+  if(h!==last&&!(a?.tagName==='SELECT'&&$('app').contains(a))){last=h;draw();flash={};if(full||Date.now()-savedAt>6e4)zapisz()}
+ }catch(e){const nowy=!failed;failed=true;console.error(e);if(S.ready&&nowy){last='';draw()}if(!S.ready)$('app').innerHTML='<div class="card">Nie udało się pobrać danych. Ponawiam automatycznie.</div>'}
+ finally{busy=false;nextAt=Date.now()+(failed||hot()?1e4:6e4);status_();if(again){const f=again==='quick'?false:again;again=false;load(f)}}
 }
 function status_(){
  const n=S.matches.filter(m=>m.status==='LIVE').length,up=S.matches.reduce((a,m)=>m.updated_at>a?m.updated_at:a,'');
  $('led').className='w-2 h-2 rounded-full shrink-0 '+(failed?'bg-red-500':n?'bg-emerald-500 animate-pulse':'bg-slate-500');
- $('cd').textContent=failed?'Brak połączenia, ponawiam':!S.ready?'Łączenie…':n?`Na żywo: ${n}`:up?`Dane z ${dayKey(up)===dayKey()?fmt(up,HM):date(up)}`:'';
+ $('cd').textContent=failed?(S.ready&&savedAt?`Bez internetu, dane z ${dayKey(savedAt)===dayKey()?fmt(savedAt,HM):date(savedAt)}`:'Brak połączenia, ponawiam'):!S.ready?'Łączenie…':n?`Na żywo: ${n}`:up?`Dane z ${dayKey(up)===dayKey()?fmt(up,HM):date(up)}`:'';
 }
+addEventListener('online',()=>load(true));
 setInterval(()=>{if(db&&!document.hidden&&!busy&&Date.now()>=nextAt)load()},1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 function ping(){ac=ac||new AudioContext();ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.setValueAtTime(.2,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.25);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.25)}
@@ -171,7 +197,7 @@ function card(m,big){
  const line=(side,n)=>`<div class="flex items-center gap-2 py-1">${dot(n)}${E?'':`<span class="text-xs text-amber-400">#${rank(n)}</span>`}<b class="d ${big?'text-2xl':'text-xl'} mr-auto min-w-0 leading-tight ${E&&m[side+'_sets']<3?'text-slate-400':''} ${n===localStorage.fav?'text-amber-300':''}">${n}</b>${L&&c.serving===side?'🏐':''}
  <span class="m text-xs text-slate-400 whitespace-nowrap shrink-0">${(m.set_scores||[]).map(s=>s[side]).join(' ')}</span><b class="d text-3xl w-7 text-center">${m.status!=='SCHEDULED'?m[side+'_sets']:'–'}</b>${L&&c[side]!=null?`<b class="m text-xl text-emerald-400 w-8 text-right">${c[side]}</b>`:''}</div>`;
  return `<article class="card ${flash[m.id]?'flash':''} cursor-pointer" ${big?'':`tabindex="0" role="button" onclick="open_('${m.id}')" onkeydown="if(event.key==='Enter')this.click()"`}>
- <div class="text-xs text-slate-400 flex justify-between gap-2"><span>TAURON Liga, kolejka ${m.round}</span><span class="${L?'text-emerald-400 font-bold':''}">${L?`LIVE${c.set?', set '+c.set:''}`:E?'Koniec':late(m)?'Czeka na wynik':tbd(m)?'godz. do ustalenia':fmt(m.match_date,HM)}</span></div>
+ <div class="text-xs text-slate-400 flex justify-between gap-2"><span>TAURON Liga, kolejka ${m.round}</span><span class="${L?'text-emerald-400 font-bold':''}">${L?(failed?'Ostatni znany wynik':`LIVE${c.set?', set '+c.set:''}`):E?'Koniec':late(m)?'Czeka na wynik':tbd(m)?'godz. do ustalenia':fmt(m.match_date,HM)}</span></div>
  ${line('home',m.home_team)}${line('away',m.away_team)}
  <div class="text-xs text-slate-400">${[when(m),m.venue,m.tv_broadcast].filter(Boolean).join(' | ')}${m.mvp?` <span class="text-amber-400">★ MVP: ${m.mvp}</span>`:''}</div></article>`;
 }
@@ -395,7 +421,13 @@ async function install(){
  else $('app').insertAdjacentHTML('afterbegin','<div class="card">iPhone: w Safari wybierz Udostępnij, potem „Do ekranu początkowego”. Android: menu przeglądarki, potem „Dodaj do ekranu głównego”.</div>'),scrollTo(0,0);
  $('inst').classList.add('hidden');
 }
-route();load();
+/* start: najpierw dane z pamięci telefonu, potem świeże z internetu */
+if(!db)failed=true;
+baza.get().then(c=>{
+ if(c?.matches?.length&&c.teams?.length&&!S.ready){POLA.forEach(k=>S[k]=c[k]);savedAt=c.savedAt;S.ready=true;S.matches.forEach(m=>{prev[m.id]=JSON.stringify([m.home_sets,m.away_sets,m.current_set_points?.home,m.current_set_points?.away])})}
+ route();load(true);
+});
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 </body>
 </html>
