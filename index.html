@@ -58,12 +58,13 @@ button,select{transition:transform .12s,background .2s}button:active{transform:s
  <div id="so" class="hidden max-w-5xl mx-auto pt-2"><input id="sq" class="w-full" aria-label="Szukaj klubu lub zawodnika" placeholder="Szukaj klubu lub zawodnika" oninput="search(this.value)"><div id="sr" class="max-h-64 overflow-auto"></div></div>
 </header>
 <main id="app" class="max-w-5xl mx-auto p-3"></main>
+<footer class="max-w-5xl mx-auto px-4 pb-4 text-xs text-slate-400">Dane: <a class="underline" href="https://www.tauronliga.pl" target="_blank" rel="noopener">tauronliga.pl</a>. Wyniki na żywo mogą być opóźnione o kilka minut. Aplikacja nieoficjalna.</footer>
 <button id="inst" class="hidden fixed inset-x-3 z-30 pill on max-w-md mx-auto shadow-2xl" style="bottom:calc(92px + env(safe-area-inset-bottom))" onclick="install()">Zainstaluj aplikację na ekranie głównym</button>
 <nav id="nav" aria-label="Główna nawigacja" class="fixed z-20 inset-x-3 mx-auto max-w-md grid grid-cols-4 gap-1 p-1.5 bg-[#111a2e]/85 backdrop-blur-2xl border border-white/15 rounded-3xl shadow-2xl" style="bottom:calc(10px + env(safe-area-inset-bottom))"></nav>
 
 <script>
 const $=i=>document.getElementById(i);
-const S={tab:'mecze',ready:false,when:'now',all:false,match:null,sub:'sum',club:null,round:null,set:0,view:'tab',sim:{},cat:0,pos:'',fc:'',a:'',b:'',sound:localStorage.sound==='1',teams:[],matches:[],standings:[],rosters:[],stats:[],lineups:[]};
+const S={tab:'mecze',ready:false,when:'now',all:false,match:null,sub:'sum',club:null,round:null,set:0,view:'tab',sim:{},cat:0,avg:true,pos:'',fc:'',a:'',b:'',sound:localStorage.sound==='1',teams:[],matches:[],standings:[],rosters:[],stats:[],lineups:[]};
 const db=SUPABASE_URL&&SUPABASE_ANON_KEY&&window.supabase?supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
 let last='',prev={},flash={},busy=false,again=false,failed=false,nextAt=0,fullAt=0,ac,prompt_;
 
@@ -192,8 +193,9 @@ function detail(){
   body+=(m.point_by_point||[]).map(s=>{let run=0,t,best={home:0,away:0};const bars=s.points.map(p=>{const[h,a]=p.score.split(':');run=p.team===t?run+1:1;t=p.team;best[t]=Math.max(best[t],run);const d=h-a;return `<i class="flex-1" style="height:${Math.min(Math.abs(d)*5+2,40)}px;align-self:${d>=0?'flex-end':'flex-start'};margin-${d>=0?'bottom':'top'}:40px;background:${team(names[d>=0?0:1]).primary_color}"></i>`}).join('');return `<div class="card"><b>Momentum, set ${s.set}</b><div class="flex h-20 gap-px">${bars}</div><div class="text-xs text-slate-400">Najdłuższe serie: ${names.map((n,i)=>`${team(n).short_name} ${best[sides[i]]}`).join(', ')}</div></div>`}).join('');
  }
  if(S.sub==='gracze'){
+  const named=(m.point_by_point||[]).some(s=>s.points.some(p=>p.player));if(!named)S.set=0; /* bez nazwisk w przebiegu nie da się podzielić statystyk na sety */
   const pts=(m.point_by_point||[]).find(s=>s.set===S.set)?.points||[];
-  body=`<div class="row">${[0,1,2,3,4,5].map(n=>btn(n?'Set '+n:'Cały mecz',`S.set=${n}`,S.set===n)).join('')}</div>${S.set?'<p class="text-xs text-slate-400 mb-2">Dla pojedynczego seta baza zawiera punkty, asy i bloki.</p>':''}`+
+  body=`${named?`<div class="row">${[0,1,2,3,4,5].map(n=>btn(n?'Set '+n:'Cały mecz',`S.set=${n}`,S.set===n)).join('')}</div>`:''}${S.set?'<p class="text-xs text-slate-400 mb-2">Dla pojedynczego seta baza zawiera punkty, asy i bloki.</p>':''}`+
   names.map((n,i)=>`<div class="card overflow-x-auto"><b class="d text-xl">${n}</b><table><tr><th class="fix">Zawodnik</th><th>Pkt</th>${S.set?'<th>Asy</th><th>Blok</th>':'<th>+/-</th><th>Index</th><th>Atak</th><th>%</th><th>Blok</th><th>As/Bł</th><th>Poz%</th><th>Perf%</th>'}</tr>${[...st[i]].sort((a,b)=>b.is_starter-a.is_starter||b.points_total-a.points_total).map(p=>{const mine=pts.filter(e=>e.player===p.player_name&&e.team===sides[i]&&['attack','block','ace'].includes(e.type));return `<tr><td class="fix">${p.jersey_number??''} ${p.player_name}${p.is_starter?' •':''}</td>${S.set?`<td><b>${mine.length}</b></td><td>${mine.filter(e=>e.type==='ace').length}</td><td>${mine.filter(e=>e.type==='block').length}</td>`:`<td><b>${p.points_total}</b></td><td>${p.balance}</td><td>${p.points_total+p.balance}</td><td>${p.attack_points}/${p.attack_total}</td><td>${p.attack_pct}</td><td>${p.block_points}</td><td>${p.serve_aces}/${p.serve_errors}</td><td>${p.reception_pos_pct}</td><td>${p.reception_perf_pct}</td>`}</tr>`}).join('')}</table></div>`).join('');
  }
  if(S.sub==='boisko'){
@@ -202,7 +204,7 @@ function detail(){
    const shirt=(num,name,bg,fg,st='')=>`<div class="flex flex-col items-center min-w-0 relative" style="${st}"><svg class="shirt" viewBox="0 0 64 60" role="img" aria-label="${name}, numer ${num??'brak'}"><path d="M20 3 4 12 0 27l12 5 3-6v32q17 4 34 0V26l3 6 12-5-4-15-16-9q-12 11-24 0z" fill="${bg}" stroke="#fff" stroke-opacity=".75" stroke-width="1.5"/><path d="M20 3q12 11 24 0M2 22l12 5M62 22l-12 5" fill="none" stroke="${fg}" stroke-width="2.5"/><text x="32" y="42" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="24" fill="${fg}">${num??'–'}</text></svg><div class="text-[11px] font-bold bg-black/60 rounded px-1 max-w-full truncate">${name.split(' ').slice(1).join(' ')||name}</div></div>`;
    const lib=S.rosters.find(r=>r.team_name===n&&r.player_name===l.libero);
    return `<div class="grid grid-cols-3 gap-y-3 p-2 relative"><div class="absolute inset-x-0 h-px bg-white/70" style="${flip?'top':'bottom'}:66%"></div>${(l.starting_six||[]).map(p=>{const[x,y]=xy[p.zone];return shirt(p.number,p.name,t.primary_color,t.secondary_color,`grid-column:${flip?4-x:x};grid-row:${flip?3-y:y}`)}).join('')}</div><div class="w-20 ml-auto pb-1 pr-1">${l.libero?shirt(lib?.jersey_number,l.libero+' (L)','#fff','#111'):''}</div>`};
-  body=`<div class="card"><p class="text-xs text-slate-400">Ustawienie wyjściowe</p><div class="court">${half(names[0],true)}<div class="h-2 bg-white/90"></div>${half(names[1],false)}</div></div><div class="card"><b>Zmiany</b>${S.lineups.flatMap(l=>(l.substitutions||[]).map(s=>({...s,t:l.team_name}))).sort((a,b)=>a.set-b.set||eval_(a.score)-eval_(b.score)).map(s=>`<div class="py-2 border-b border-white/10 text-sm">Set ${s.set}, ${s.score}, ${team(s.t).short_name}: <span class="text-emerald-400">${s.in}</span> za <span class="text-red-400">${s.out}</span></div>`).join('')||'<p>Brak zmian.</p>'}</div>`;
+  body=`<div class="card"><p class="text-xs text-slate-400">Ustawienie wyjściowe</p><div class="court">${half(names[0],true)}<div class="h-2 bg-white/90"></div>${half(names[1],false)}</div></div>${S.lineups.some(l=>(l.substitutions||[]).length)?`<div class="card"><b>Zmiany</b>${S.lineups.flatMap(l=>(l.substitutions||[]).map(s=>({...s,t:l.team_name}))).sort((a,b)=>a.set-b.set||eval_(a.score)-eval_(b.score)).map(s=>`<div class="py-2 border-b border-white/10 text-sm">Set ${s.set}, ${s.score}, ${team(s.t).short_name}: <span class="text-emerald-400">${s.in}</span> za <span class="text-red-400">${s.out}</span></div>`).join('')}</div>`:''}`;
  }
  if(S.sub==='pbp'){
   const lab={ace:['AS','#F59E0B'],block:['BLOK','#8B5CF6'],attack:['atak','#10B981'],serve_error:['bł. zagr.','#EF4444'],attack_error:['bł. ataku','#EF4444']};
@@ -215,7 +217,7 @@ function detail(){
  const c=m.current_set_points||{};
  return `<div><div class="row"><button class="pill" onclick="back('mecze')">Wróć</button>${m.status!=='LIVE'?'':btn(S.sound?'Dźwięk przy punkcie: wł.':'Dźwięk przy punkcie: wył.',"S.sound=!S.sound;localStorage.sound=S.sound?1:0;S.sound&&ping()",S.sound)}</div>${card(m,true)}
  ${m.timeouts_used||m.challenges_left?`<div class="grid grid-cols-2 gap-2 mb-3 text-xs">${sides.map((s,i)=>`<div class="card !mb-0">${team(names[i]).short_name}<div>Przerwy ${[0,1].map(k=>k<(to.set===c.set?to[s]||0:0)?'●':'○').join(' ')}</div><div>Challenge: ${ch[s]??'–'}</div></div>`).join('')}</div>`:''}
- <div class="row">${[['sum','Podsumowanie i runy'],['gracze','Statystyki graczy'],['boisko','Boisko i zmiany'],['pbp','Przebieg punktowy'],['info','H2H i info']].filter(([k])=>has[k]).map(([k,l])=>btn(l,`S.sub='${k}'`,S.sub===k)).join('')}</div>${body}</div>`;
+ <div class="row">${[['sum','Podsumowanie i runy'],['gracze','Statystyki graczy'],['boisko','Ustawienie'],['pbp','Przebieg punktowy'],['info','H2H i info']].filter(([k])=>has[k]).map(([k,l])=>btn(l,`S.sub='${k}'`,S.sub===k)).join('')}</div>${body}</div>`;
 }
 function setTable(m){
  const q=m.set_scores||[];if(!q.length)return '';
@@ -259,19 +261,39 @@ function table_(){
 /* ---------- statystyki ---------- */
 function players(){
  const o={};S.stats.forEach(s=>{const k=s.team_name+'|'+s.player_name,p=o[k]||(o[k]={k,n:s.player_name,t:s.team_name,pos:s.position,rows:[]});p.rows.push(s)});
- return Object.values(o).map(p=>{const r=p.rows,sets=r.reduce((a,x)=>{const m=S.matches.find(m=>m.id===x.match_id);return a+(m?m.set_scores?.length+(m.status==='LIVE'?1:0)||0:0)},0)||1;
-  return{...p,pts:sum(r,'points_total'),blk:sum(r,'block_points'),ace:sum(r,'serve_aces'),rec:pc(r.reduce((a,x)=>a+x.reception_total*x.reception_pos_pct/100,0),sum(r,'reception_total')),att:pc(sum(r,'attack_points'),sum(r,'attack_total')),mvp:sum(r,'points_total')+sum(r,'balance'),sets,an:sum(r,'attack_total'),rn:sum(r,'reception_total')}});
+ return Object.values(o).map(p=>{const r=p.rows,sets=r.reduce((a,x)=>{const m=S.matches.find(m=>m.id===x.match_id);return a+(m?m.home_sets+m.away_sets+(m.status==='LIVE'?1:0):0)},0)||1;
+  return{...p,pts:sum(r,'points_total'),blk:sum(r,'block_points'),ace:sum(r,'serve_aces'),rec:pc(r.reduce((a,x)=>a+x.reception_total*x.reception_pos_pct/100,0),sum(r,'reception_total')),att:pc(sum(r,'attack_points'),sum(r,'attack_total')),sets,an:sum(r,'attack_total'),rn:sum(r,'reception_total')}});
+}
+/* prawdziwe nagrody MVP, policzone z meczów */
+const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ł/g,'l').split(/[^a-z]+/).filter(Boolean);
+function awards(P){
+ const o={};
+ S.matches.filter(m=>m.mvp&&m.status==='FINISHED').forEach(m=>{
+  const w=plain(m.mvp),win=m.home_sets>m.away_sets?m.home_team:m.away_team,same=n=>plain(n).filter(x=>w.includes(x)).length>=Math.min(2,w.length);
+  const p=P.find(p=>p.t===win&&same(p.n))||P.find(p=>[m.home_team,m.away_team].includes(p.t)&&same(p.n)),r=S.rosters.find(r=>r.team_name===win&&same(r.player_name));
+  const n=p?.n||r?.player_name||m.mvp,t=p?.t||win,k=t+'|'+n;(o[k]||(o[k]={k,n,t,pos:p?.pos||r?.position,mvp:0})).mvp++});
+ return Object.values(o);
+}
+/* ile meczów każdego klubu ma statystyki */
+function coverage(){
+ const has=new Set(S.stats.map(s=>s.match_id)),fin=S.matches.filter(m=>m.status==='FINISHED'),by={};
+ S.teams.forEach(t=>{const M=fin.filter(m=>[m.home_team,m.away_team].includes(t.name));by[t.name]={all:M.length,got:M.filter(m=>has.has(m.id)).length}});
+ return{all:fin.length,got:fin.filter(m=>has.has(m.id)).length,by};
 }
 function statystyki(){
  if(!S.ready)return empty('Wczytuję statystyki…');
  const clubs=`<div class="card overflow-x-auto"><b class="d text-xl">Bilans klubów</b><table><tr><th class="fix">Klub</th><th>Seria</th><th>U siebie</th><th>Wyjazd</th><th>Tie-breaki</th><th>Wygrane 3:0</th></tr>${S.standings.map(s=>{const c=clubStats(s.team_name);return `<tr class="${s.team_name===localStorage.fav?'text-amber-300':''}"><td class="fix">${team(s.team_name).short_name}</td><td class="${c.streak>0?'text-emerald-400':'text-red-400'}"><b>${streak(c.streak)}</b></td><td>${c.hw}-${c.hl}</td><td>${c.aw}-${c.al}</td><td>${c.tw}-${c.tl}</td><td>${c.s30}</td></tr>`}).join('')}</table><p class="text-xs text-slate-400 mt-2">Z – zwycięstwa, P – porażki. Liczone z zakończonych meczów w bazie.</p></div>`;
  if(!S.stats.length)return clubs+empty('Rankingi zawodników pojawią się, gdy w bazie będą ich statystyki.');
- const P=players(),C=[['pts','Punkty'],['blk','Bloki'],['ace','Zagrywka'],['rec','Przyjęcie %'],['att','Atak %'],['mvp','MVP']],k=C[S.cat][0];
- const top=P.filter(p=>(!S.pos||p.pos===S.pos)&&(!S.fc||p.t===S.fc)&&(k!=='att'||p.an>=5)&&(k!=='rec'||p.rn>=5)).sort((a,b)=>b[k]-a[k]).slice(0,10);
+ const P=players(),C=[['pts','Punkty'],['blk','Bloki'],['ace','Asy'],['rec','Przyjęcie %'],['att','Atak %'],['mvp','Nagrody MVP']],k=C[S.cat][0],cov=coverage(),count=['pts','blk','ace'].includes(k),avg=S.avg&&count;
+ const val=p=>avg?p[k]/p.sets:p[k],need=p=>cov.by[p.t]?.got||1;
+ const top=(k==='mvp'?awards(P):P).filter(p=>(!S.pos||p.pos===S.pos)&&(!S.fc||p.t===S.fc)&&(k!=='att'||p.an>=3*need(p))&&(k!=='rec'||p.rn>=3*need(p))&&(!avg||p.rows.length>=need(p)/2)).sort((a,b)=>val(b)-val(a)).slice(0,10);
+ const note=k==='mvp'?'Liczba meczów, w których zawodnik dostał nagrodę MVP.':k==='att'?'Zawodnicy z co najmniej 3 atakami na mecz drużyny.':k==='rec'?'Zawodnicy z co najmniej 3 przyjęciami na mecz drużyny.':avg?'Średnia na set w meczach, w których zawodnik grał. Pokazani są grający w co najmniej połowie meczów drużyny.':'Suma z meczów, które mają statystyki.';
+ const low=S.teams.filter(t=>{const c=cov.by[t.name];return c.all&&c.got/c.all<.7}).map(t=>`${t.short_name} ${cov.by[t.name].got} z ${cov.by[t.name].all}`);
+ const info=cov.got<cov.all?`<div class="card text-sm">Statystyki zawodników mamy z <b>${cov.got} z ${cov.all}</b> meczów.${low.length?` Najwięcej brakuje: ${low.join(', ')}.`:''}${count&&!avg?' Sumy zawodników tych klubów są przez to zaniżone.':''}</div>`:'';
  const sel=(v,key,first,opts)=>`<select aria-label="${first}" onchange="S.${key}=this.value;draw()"><option value="">${first}</option>${opts.map(([val,l])=>`<option value="${val}" ${v===val?'selected':''}>${l}</option>`).join('')}</select>`;
  const who=P.map(p=>[p.k,`${p.n} (${team(p.t).short_name})`]),a=P.find(p=>p.k===S.a),b=P.find(p=>p.k===S.b);
- return clubs+`<div class="row">${C.map((c,i)=>btn(c[1],`S.cat=${i}`,S.cat===i)).join('')}</div><div class="row">${sel(S.pos,'pos','Każda pozycja',[...new Set(P.map(p=>p.pos).filter(Boolean))].map(x=>[x,x]))}${sel(S.fc,'fc','Każdy klub',S.teams.map(t=>[t.name,t.short_name]))}</div>
- <div class="card">${top.map((p,i)=>`<div class="flex gap-3 py-2 border-b border-white/10"><b class="d text-amber-400 w-5">${i+1}</b>${dot(p.t)}<span class="mr-auto">${p.n}</span><b class="m">${p[k]}</b></div>`).join('')||'Brak statystyk.'}</div>
+ return clubs+`<div class="row">${C.map((c,i)=>btn(c[1],`S.cat=${i}`,S.cat===i)).join('')}</div>${k==='mvp'?'':info}<div class="row">${count?btn('Średnio na set','S.avg=true',S.avg)+btn('Razem','S.avg=false',!S.avg):''}${sel(S.pos,'pos','Każda pozycja',[...new Set(P.map(p=>p.pos).filter(Boolean))].map(x=>[x,x]))}${sel(S.fc,'fc','Każdy klub',S.teams.map(t=>[t.name,t.short_name]))}</div>
+ <div class="card">${top.map((p,i)=>`<div class="flex gap-3 py-2 border-b border-white/10"><b class="d text-amber-400 w-5">${i+1}</b>${dot(p.t)}<span class="mr-auto">${p.n}</span><b class="m">${avg?val(p).toFixed(2):p[k]}${k==='att'||k==='rec'?'%':''}</b></div>`).join('')||'Brak zawodników dla tych filtrów.'}<p class="text-xs text-slate-400 mt-2">${note}</p></div>
  <div class="card"><b class="d text-xl">Porównaj 2 zawodników</b><div class="grid grid-cols-2 gap-2 my-2">${sel(S.a,'a','Pierwszy',who)}${sel(S.b,'b','Drugi',who)}</div>${a&&b?[['Pkt na set','pts',1],['Atak %','att'],['Bloki na set','blk',1],['Asy na set','ace',1],['Przyjęcie %','rec']].map(([l,f,per])=>{const v=[a,b].map(p=>per?+(p[f]/p.sets).toFixed(2):p[f]),mx=Math.max(...v,.01);return `<div class="flex justify-between text-sm mt-2"><b>${v[0]}</b><span>${l}</span><b>${v[1]}</b></div><div class="grid grid-cols-2 gap-1"><div class="flex justify-end"><div class="bar bg-amber-400" style="width:${100*v[0]/mx}%"></div></div><div class="bar bg-emerald-500" style="width:${100*v[1]/mx}%"></div></div>`}).join(''):''}</div>`;
 }
 
