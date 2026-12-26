@@ -1,12 +1,12 @@
 /* PlusLiga Live Pro: otwieranie aplikacji bez internetu. Dane meczów trzyma sama aplikacja. */
-const CACHE = 'plusliga-1';
+const CACHE = 'plusliga-2';
 const PLIKI = [
-  './',
+  './', 'hala.webp', 'ikona-192.png',
   'https://cdn.tailwindcss.com/3.4.17',
   'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js',
   'https://cdn.jsdelivr.net/npm/lucide@0.453.0/dist/umd/lucide.min.js',
 ];
-const STALE = ['cdn.tailwindcss.com', 'cdn.jsdelivr.net', 'fonts.gstatic.com', 'fonts.googleapis.com'];
+const STALE = ['cdn.tailwindcss.com', 'cdn.jsdelivr.net', 'fonts.gstatic.com', 'fonts.googleapis.com', 'www.tauronliga.pl'];
 
 self.addEventListener('install', e => {
   self.skipWaiting();
@@ -29,7 +29,7 @@ async function strona(req) {
   return Promise.race([siec, new Promise(ok => setTimeout(() => ok(kopia), 4000))]).catch(() => kopia);
 }
 
-/* biblioteki i czcionki mają stałe adresy, więc wystarczy je pobrać raz */
+/* biblioteki, czcionki, grafiki i herby mają stałe adresy, więc wystarczy je pobrać raz */
 async function biblioteka(req) {
   const c = await caches.open(CACHE), jest = await c.match(req.url);
   if (jest) return jest;
@@ -42,5 +42,5 @@ self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET') return;
   if (e.request.mode === 'navigate' && u.origin === location.origin) e.respondWith(strona(e.request));
-  else if (STALE.includes(u.host)) e.respondWith(biblioteka(e.request));
+  else if (STALE.includes(u.host) || u.origin === location.origin && /\.(webp|png)$/.test(u.pathname)) e.respondWith(biblioteka(e.request));
 });
