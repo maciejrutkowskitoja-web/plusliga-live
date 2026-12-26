@@ -89,7 +89,7 @@ async function load(full=false){
   const[matches,standings,teams,rosters,stats,lineups,mine]=await Promise.all([
    get('matches',q=>full?q.order('match_date'):q.gte('match_date',near(-12)).lte('match_date',near(12))),
    full?get('standings',q=>q.order('position')):S.standings,
-   S.ready?S.teams:get('teams').then(x=>x.map(t=>({...t,short_name:SKROTY[t.name]||t.short_name}))),S.ready?S.rosters:getAll('rosters'),
+   S.ready?S.teams:get('teams').then(x=>x.map(t=>({...t,short_name:SKROTY[t.name]||t.short_name}))),S.ready&&!full?S.rosters:getAll('rosters').then(x=>x.filter(r=>r.team_name)),
    full?getAll('player_match_stats'):S.stats,
    open?get('match_lineups',q=>q.eq('match_id',open)):[],
    open&&!full?get('player_match_stats',q=>q.eq('match_id',open)):null]);
