@@ -74,6 +74,31 @@ header::after{position:absolute;left:0;right:0;top:100%;height:21px;pointer-even
 .net i,.net b{position:absolute}
 .net i{width:8px;top:2px;bottom:-5px;border-radius:4px;background:linear-gradient(90deg,#2F6BD8,#0A2F78)}.net i:first-child{left:-15px}.net i:nth-child(2){right:-15px}
 .net b{width:4px;top:-12px;bottom:9px;border-radius:2px;background:repeating-linear-gradient(#E11D2E 0 6px,#fff 6px 12px)}.net b:nth-child(3){left:0}.net b:nth-child(4){right:0}
+/* szczegóły meczu jak w transmisji: barwy klubów po bokach, duże herby i wielki wynik */
+.mecz{position:relative;overflow:hidden;margin-bottom:12px;padding:14px 12px;border-radius:16px;border:1px solid #ffffff1a;text-align:center;background:linear-gradient(100deg,var(--h),#0000 38%),linear-gradient(260deg,var(--a),#0000 38%),radial-gradient(70% 80% at 50% 0,#1B4FB8,#0000),#0A2450}
+.mecz.live{border:2px solid #FF7A2E}
+.mecz>*{position:relative}.mecz::before{content:'';position:absolute;inset:0;background:#061A3A80}
+.starcie{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:start;margin:12px 0}
+.druzyna{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+.druzyna .herb{--s:76px!important;border-radius:20px;box-shadow:0 0 0 3px #fff,0 8px 18px #0006}
+.wynik{display:flex;justify-content:center;gap:10px;font:800 76px/76px 'Barlow Condensed',sans-serif}
+.wynik.godz{font-size:46px}
+.sety{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-bottom:12px}
+.sety span{padding:4px 5px;border-radius:10px;background:#061A3Ab3;border:1px solid #ffffff1f}
+.sety small{display:block;font-size:11px;color:#CBD8EE}
+@media(min-width:640px){.mecz{padding:20px}.starcie{gap:24px}.druzyna .herb{--s:128px!important;border-radius:32px}.wynik{gap:18px;font-size:128px;line-height:128px}.wynik.godz{font-size:80px}.sety{gap:6px}.sety span{padding:4px 10px}}
+/* drabinka play-off: trzy kolumny połączone liniami */
+.drabinka{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.runda{display:flex;flex-direction:column}
+.para{flex:1;position:relative;display:flex;flex-direction:column;justify-content:center;padding:6px 0}
+.para>div{overflow:hidden;border-radius:12px;background:#0D2C5C;border:1px solid #ffffff2e}
+.para small{display:block;padding:3px 8px;background:#ffffff14;font-size:11px;color:#CBD8EE}
+.miejsce{display:flex;align-items:center;gap:6px;width:100%;min-height:44px;padding:4px 8px;text-align:left}
+.miejsce+.miejsce{border-top:1px solid #ffffff1a}
+.runda:not(:last-child) .para::after{content:'';position:absolute;left:100%;width:8px;height:50%;border:solid #7F97BF;border-width:2px 2px 0 0;top:50%}
+.runda:not(:last-child) .para:nth-child(even)::after{top:auto;bottom:50%;border-width:0 2px 2px 0}
+.runda:not(:first-child) .para::before{content:'';position:absolute;right:100%;width:8px;top:50%;border-top:2px solid #7F97BF}
+.para.final>div{border:2px solid #FFD21F}
 @media(hover:hover){.kafel{transition:transform .15s,border-color .15s}.kafel:hover{transform:translateY(-3px);border-color:#FF7A2E}}
 @media(hover:hover){article[tabindex]:hover{border-color:#F59E0B88}}
 @media(min-width:900px){.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}}
@@ -242,11 +267,11 @@ function route(){
 addEventListener('hashchange',route);
 
 /* ---------- mecze ---------- */
-function card(m,big){
+function card(m){
  const c=m.current_set_points||{},L=m.status==='LIVE',E=m.status==='FINISHED';
- const line=(side,n)=>`<div class="flex items-center gap-2 py-1">${herb(n,big?52:38)}${E?'':`<span class="text-xs text-amber-400">#${rank(n)}</span>`}<b class="d ${big?'text-2xl':'text-xl'} mr-auto min-w-0 leading-tight ${E&&m[side+'_sets']<3?'text-slate-400':''} ${n===localStorage.fav?'text-amber-300':''}">${n}</b>${L&&c.serving===side?'🏐':''}
+ const line=(side,n)=>`<div class="flex items-center gap-2 py-1">${herb(n,38)}${E?'':`<span class="text-xs text-amber-400">#${rank(n)}</span>`}<b class="d text-xl mr-auto min-w-0 leading-tight ${E&&m[side+'_sets']<3?'text-slate-400':''} ${n===localStorage.fav?'text-amber-300':''}">${n}</b>${L&&c.serving===side?'🏐':''}
  <span class="m text-xs text-slate-400 whitespace-nowrap shrink-0">${(m.set_scores||[]).map(s=>s[side]).join(' ')}</span><b class="d text-3xl w-7 text-center">${m.status!=='SCHEDULED'?m[side+'_sets']:'–'}</b>${L&&c[side]!=null?`<b class="m text-xl text-emerald-400 w-8 text-right">${c[side]}</b>`:''}</div>`;
- return `<article class="card ${L?'!border-amber-500 !border-2':''} ${flash[m.id]?'flash':''} cursor-pointer" ${big?'':`tabindex="0" role="button" onclick="open_('${m.id}')" onkeydown="if(event.key==='Enter')this.click()"`}>
+ return `<article class="card ${L?'!border-amber-500 !border-2':''} ${flash[m.id]?'flash':''} cursor-pointer" tabindex="0" role="button" onclick="open_('${m.id}')" onkeydown="if(event.key==='Enter')this.click()">
  <div class="text-xs text-slate-400 flex justify-between gap-2"><span>TAURON Liga Mężczyzn, kolejka ${m.round}</span><span class="${L?'text-emerald-400 font-bold':''}">${L?(failed?'Ostatni znany wynik':`LIVE${c.set?', set '+c.set:''}`):E?'Koniec':late(m)?'Czeka na wynik':tbd(m)?'godz. do ustalenia':fmt(m.match_date,HM)}</span></div>
  ${line('home',m.home_team)}<div class="siatka"></div>${line('away',m.away_team)}
  <div class="text-xs text-slate-400">${[when(m),m.venue,m.tv_broadcast].filter(Boolean).join(' | ')}${m.mvp?` <span class="text-amber-400">★ MVP: ${m.mvp}</span>`:''}</div></article>`;
@@ -282,7 +307,7 @@ function detail(){
  let body='';
  if(S.sub==='sum'){
   const vals=st.map((a,i)=>[pc(sum(a,'attack_points'),sum(a,'attack_total')),sum(a,'block_points'),sum(a,'serve_aces'),sum(a,'serve_errors')+sum(a,'attack_errors'),pc(a.reduce((s,x)=>s+x.reception_total*x.reception_pos_pct/100,0),sum(a,'reception_total'))]);
-  body=setTable(m)+(m.status==='SCHEDULED'?duel(names):'')+(st[0].length?`<div class="card">${['Atak %','Bloki','Asy','Błędy własne','Przyjęcie %'].map((l,k)=>{const a=vals[0][k],b=vals[1][k],mx=Math.max(a,b,1);return `<div class="flex justify-between text-sm mt-3"><b>${a}</b><span class="text-slate-400">${l}</span><b>${b}</b></div><div class="grid grid-cols-2 gap-1">${[a,b].map((v,i)=>`<div class="flex ${i?'':'justify-end'}"><div class="bar" style="width:${100*v/mx}%;background:${team(names[i]).primary_color}"></div></div>`).join('')}</div>`}).join('')}</div>`:m.status==='SCHEDULED'?'':empty(m.status==='LIVE'?'Statystyki zawodników nie dotarły jeszcze do bazy.':'Dla tego meczu nie ma w bazie statystyk zawodników.'));
+  body=(m.status==='SCHEDULED'?duel(names):'')+(st[0].length?`<div class="card">${['Atak %','Bloki','Asy','Błędy własne','Przyjęcie %'].map((l,k)=>{const a=vals[0][k],b=vals[1][k],mx=Math.max(a,b,1);return `<div class="flex justify-between text-sm mt-3"><b>${a}</b><span class="text-slate-400">${l}</span><b>${b}</b></div><div class="grid grid-cols-2 gap-1">${[a,b].map((v,i)=>`<div class="flex ${i?'':'justify-end'}"><div class="bar" style="width:${100*v/mx}%;background:${team(names[i]).primary_color}"></div></div>`).join('')}</div>`}).join('')}</div>`:m.status==='SCHEDULED'?'':empty(m.status==='LIVE'?'Statystyki zawodników nie dotarły jeszcze do bazy.':'Dla tego meczu nie ma w bazie statystyk zawodników.'));
   body+=(m.point_by_point||[]).map(s=>{let run=0,t,best={home:0,away:0};const bars=s.points.map(p=>{const[h,a]=p.score.split(':');run=p.team===t?run+1:1;t=p.team;best[t]=Math.max(best[t],run);const d=h-a;return `<i class="flex-1" style="height:${Math.min(Math.abs(d)*5+2,40)}px;align-self:${d>=0?'flex-end':'flex-start'};margin-${d>=0?'bottom':'top'}:40px;background:${team(names[d>=0?0:1]).primary_color}"></i>`}).join('');return `<div class="card"><b>Momentum, set ${s.set}</b><div class="flex h-20 gap-px">${bars}</div><div class="text-xs text-slate-400">Najdłuższe serie: ${names.map((n,i)=>`${team(n).short_name} ${best[sides[i]]}`).join(', ')}</div></div>`}).join('');
  }
  if(S.sub==='gracze'){
@@ -309,13 +334,22 @@ function detail(){
   body=`<div class="card text-sm">Termin: ${when(m)}<br>Hala: ${m.venue||'brak danych'}<br>Transmisja: ${m.tv_broadcast||'brak danych'}</div>${m.status==='SCHEDULED'?'':duel(names)}<b>Bezpośrednie mecze</b>${h2h.map(x=>card(x)).join('')||empty('W bazie nie ma innych meczów tej pary.')}`;
  }
  const c=m.current_set_points||{};
- return `<div><div class="row"><button class="pill" onclick="back('mecze')">Wróć</button>${m.status!=='LIVE'?'':btn(S.sound?'Dźwięk przy punkcie: wł.':'Dźwięk przy punkcie: wył.',"S.sound=!S.sound;localStorage.sound=S.sound?1:0;S.sound&&ping()",S.sound)}</div>${card(m,true)}
+ return `<div><div class="row"><button class="pill" onclick="back('mecze')">Wróć</button>${m.status!=='LIVE'?'':btn(S.sound?'Dźwięk przy punkcie: wł.':'Dźwięk przy punkcie: wył.',"S.sound=!S.sound;localStorage.sound=S.sound?1:0;S.sound&&ping()",S.sound)}</div>${transmisja(m)}
  ${m.timeouts_used||m.challenges_left?`<div class="grid grid-cols-2 gap-2 mb-3 text-xs">${sides.map((s,i)=>`<div class="card !mb-0">${kl(names[i])}<div>Przerwy ${[0,1].map(k=>k<(to.set===c.set?to[s]||0:0)?'●':'○').join(' ')}</div><div>Challenge: ${ch[s]??'–'}</div></div>`).join('')}</div>`:''}
  <div class="row">${[['sum','Podsumowanie i runy'],['gracze','Statystyki graczy'],['boisko','Ustawienie'],['pbp','Przebieg punktowy'],['info','H2H i info']].filter(([k])=>has[k]).map(([k,l])=>btn(l,`S.sub='${k}'`,S.sub===k)).join('')}</div>${body}</div>`;
 }
-function setTable(m){
- const q=m.set_scores||[];if(!q.length)return '';
- return `<div class="card overflow-x-auto"><table><tr><th class="fix">Sety</th>${q.map((s,i)=>`<th>${s.set??i+1}</th>`).join('')}<th>Razem</th></tr>${[['home','away',m.home_team],['away','home',m.away_team]].map(([a,b,n])=>`<tr><td class="fix">${kl(n)}</td>${q.map(s=>`<td class="m ${s[a]>s[b]?'text-amber-400 font-bold':'text-slate-400'}">${s[a]}</td>`).join('')}<td class="m"><b>${sum(q,a)}</b></td></tr>`).join('')}</table></div>`;
+/* nagłówek meczu jak w transmisji */
+function transmisja(m){
+ const c=m.current_set_points||{},L=m.status==='LIVE',E=m.status==='FINISHED',q=m.set_scores||[];
+ const druzyna=n=>`<button class="druzyna" onclick="go('klub/${S.teams.find(t=>t.name===n)?.id}')">${herb(n,76)}<b class="d text-lg sm:text-3xl leading-tight ${n===localStorage.fav?'text-amber-300':''}">${n}</b>${E?'':`<span class="text-xs text-slate-300">Miejsce: ${rank(n)}</span>`}</button>`;
+ const cyfra=(x,y)=>`<span class="${E&&x<y?'text-slate-400':''}">${x}</span>`;
+ const srodek=L||E?`<div class="wynik" role="img" aria-label="Sety ${m.home_sets} do ${m.away_sets}">${cyfra(m.home_sets,m.away_sets)}<span class="text-slate-400">:</span>${cyfra(m.away_sets,m.home_sets)}</div>${L&&c.home!=null?`<div class="m text-2xl sm:text-4xl font-bold text-emerald-400 whitespace-nowrap">${c.serving==='home'?'<small>🏐</small> ':''}${c.home}:${c.away}${c.serving==='away'?' <small>🏐</small>':''}</div>`:''}`
+  :`<div class="wynik godz">${tbd(m)?'–':fmt(m.match_date,HM)}</div><div class="text-sm">${fmt(m.match_date,{day:'numeric',month:'long'})}</div>`;
+ return `<section class="mecz ${L?'live':''} ${flash[m.id]?'flash':''}" style="--h:${team(m.home_team).primary_color};--a:${team(m.away_team).primary_color}">
+ <div class="text-xs text-slate-300 flex justify-between gap-2"><span>Kolejka ${m.round}</span><b class="${L?'text-emerald-400':''}">${L?(failed?'Ostatni znany wynik':`NA ŻYWO${c.set?', set '+c.set:''}`):E?'Koniec':late(m)?'Czeka na wynik':tbd(m)?'godz. do ustalenia':'Przed meczem'}</b></div>
+ <div class="starcie">${druzyna(m.home_team)}<div>${srodek}</div>${druzyna(m.away_team)}</div>
+ ${q.length?`<div class="sety">${q.map((s,i)=>`<span><small>Set ${s.set??i+1}</small><b class="m text-xs sm:text-sm">${s.home}:${s.away}</b></span>`).join('')}${E?`<span><small>Razem</small><b class="m text-xs sm:text-sm">${sum(q,'home')}:${sum(q,'away')}</b></span>`:''}</div>`:''}
+ <div class="text-xs text-slate-300">${[when(m),m.venue,m.tv_broadcast].filter(Boolean).join(' | ')}</div>${m.mvp?`<div class="text-sm text-amber-400 font-bold mt-1">★ MVP: ${m.mvp}</div>`:''}</section>`;
 }
 /* bilans klubu liczony z zakończonych meczów */
 function clubStats(n){
@@ -345,8 +379,11 @@ function table_(){
  }
  const tabs=`<div class="row">${[['tab','Tabela'],['sim','Symulator (co jeśli)'],['po','Drabinka Play-Off']].map(([k,l])=>btn(l,`S.view='${k}'`,S.view===k)).join('')}</div>`;
  if(S.view==='po'){
-  const q=i=>T[i-1]?`<div class="flex gap-2 items-center py-1">${herb(T[i-1].team_name,30)}${i}. ${T[i-1].team_name}</div>`:'';
-  return tabs+`<b>Ćwierćfinały</b>${[[1,8],[4,5],[2,7],[3,6]].map(([a,b],i)=>`<div class="card"><small>ĆF${i+1}</small>${q(a)}${q(b)}</div>`).join('')}<b>Półfinały</b><div class="card">zwycięzca ĆF1 – zwycięzca ĆF2</div><div class="card">zwycięzca ĆF3 – zwycięzca ĆF4</div><b>Finał</b><div class="card border-amber-400">zwycięzcy półfinałów</div>`;
+  const klub=i=>{const n=T[i-1]?.team_name;return n?`<button class="miejsce ${n===localStorage.fav?'text-amber-300':''}" aria-label="${i}. ${n}" onclick="go('klub/${S.teams.find(t=>t.name===n)?.id}')"><span class="text-xs text-slate-400 w-2 shrink-0">${i}</span>${herb(n,28)}<b class="d text-lg leading-tight min-w-0"><span class="sm:hidden">${team(n).short_name}</span><span class="max-sm:hidden">${n}</span></b></button>`:''};
+  const czeka=x=>`<div class="miejsce text-xs text-slate-300">Zwycięzca ${x}</div>`,para=(l,a,b,f='')=>`<div class="para ${f}"><div><small>${l}</small>${a}${b}</div></div>`;
+  return tabs+`<div class="drabinka mb-2 text-center">${['Ćwierćfinały','Półfinały','Finał'].map(l=>`<b class="d text-lg">${l}</b>`).join('')}</div>
+  <div class="drabinka"><div class="runda">${[[1,8],[4,5],[2,7],[3,6]].map(([a,b],i)=>para('ĆF'+(i+1),klub(a),klub(b))).join('')}</div><div class="runda">${para('PF1',czeka('ĆF1'),czeka('ĆF2'))}${para('PF2',czeka('ĆF3'),czeka('ĆF4'))}</div><div class="runda">${para('🏆 Finał',czeka('PF1'),czeka('PF2'),'final')}</div></div>
+  <p class="text-xs text-slate-400 mt-3">Pary według obecnej tabeli. Zmieniają się po każdej kolejce.</p>`;
  }
  const sim=S.view==='sim'?`<div class="card">${open.map(m=>`<label class="flex justify-between items-center gap-2 text-sm py-1"><span class="flex items-center gap-2">${kl(m.home_team)} – ${kl(m.away_team)}</span><select onchange="S.sim['${m.id}']=this.value;draw()">${['','3:0','3:1','3:2','2:3','1:3','0:3'].map(v=>`<option value="${v}" ${S.sim[m.id]===v?'selected':''}>${v||'wynik'}</option>`).join('')}</select></label>`).join('')}<p class="text-xs text-slate-400">Małe punkty i forma nie są symulowane.</p>${open.some(m=>S.sim[m.id])?btn('Wyczyść wyniki','S.sim={}'):''}</div>`:'';
  return tabs+sim+`<div class="card overflow-x-auto"><table><tr><th class="fix">Klub</th><th>M</th><th>Pkt</th><th>Z-P</th><th>Sety</th><th>Małe pkt</th><th>Forma</th></tr>${T.map(t=>`<tr class="${t.team_name===localStorage.fav?'text-amber-300':''}"><td class="fix" style="border-left:4px solid ${t.position<=8?'#FFD21F':t.position===14?'#EF4444':'transparent'}"><span class="inline-block w-6 text-slate-400">${t.position}</span>${kl(t.team_name,28)}</td><td>${t.matches_played}</td><td><b>${t.points}</b></td><td>${t.wins}-${t.losses}</td><td>${t.sets_won}:${t.sets_lost}</td><td>${t.small_points_won??'–'}:${t.small_points_lost??'–'}</td><td>${form(t.form)}</td></tr>`).join('')}</table><p class="text-xs text-slate-400 mt-2">Złoty: Play-Off (1–8). Czerwony: spadek.</p></div>`;
