@@ -84,6 +84,14 @@ html{color-scheme:dark;scrollbar-color:#3D63A3 #061A3A}
 select,option{background-color:#0B2550;color:#E5E9F5}
 h1,h2,.d{text-wrap:balance}p{text-wrap:pretty}
 @media(hover:hover){.pill:hover,nav button:not([aria-current]):hover,.miejsce:hover{background:#ffffff26}.pill.on:hover{background:#FF9150}select:hover,input:hover{border-color:#ffffff66}.druzyna:hover .herb{transform:scale(1.05)}.druzyna .herb{transition:transform .15s}#app td button:hover,#app .underline:hover{color:#FFD21F}tr:hover td{background-color:#ffffff0d}tr:hover td.fix{background-color:#1A3867}}
+/* karta meczu: stałe kolumny, więc sety i punkty obu drużyn stoją równo pod sobą */
+.linia{display:grid;grid-template-columns:42px minmax(0,1fr) 36px;column-gap:10px;align-items:center;padding:6px 0}
+.linia.zywo{grid-template-columns:42px minmax(0,1fr) 36px 46px}
+.linia>b{text-align:center}.opis{padding:6px 0 0;font-size:11px;color:#CBD8EE;text-align:center}
+.partie{display:flex;align-items:center;min-height:20px;font:500 14px/20px 'JetBrains Mono',monospace;color:#A9BDDD}
+.partie i{width:27px;font-style:normal}.partie i.w{color:#fff;font-weight:700}.partie u{width:34px;text-decoration:none;font-size:12px;color:#FFD21F}
+.pkt{border-radius:10px;background:#10B98126;color:#34D399;font:700 22px/38px 'JetBrains Mono',monospace}
+@media(min-width:640px){.druz{display:flex;align-items:center;gap:10px}.druz>b{margin-right:auto}.partie{flex-shrink:0}.partie i{text-align:center}}
 /* szczegóły meczu jak w transmisji: barwy klubów po bokach, duże herby i wielki wynik */
 .mecz{position:relative;overflow:hidden;margin-bottom:12px;padding:14px 12px;border-radius:16px;border:1px solid #ffffff1a;text-align:center;background:linear-gradient(100deg,var(--h),#0000 38%),linear-gradient(260deg,var(--a),#0000 38%),radial-gradient(70% 80% at 50% 0,#1B4FB8,#0000),#0A2450}
 .mecz.live{border:2px solid #FF7A2E}
@@ -279,12 +287,12 @@ addEventListener('hashchange',route);
 /* ---------- mecze ---------- */
 function card(m){
  const c=m.current_set_points||{},L=m.status==='LIVE',E=m.status==='FINISHED';
- const line=(side,n)=>`<div class="flex items-center gap-2 py-1">${herb(n,38)}${E?'':`<span class="text-xs text-amber-400">#${rank(n)}</span>`}<b class="d text-xl mr-auto min-w-0 leading-tight ${E&&m[side+'_sets']<3?'text-slate-400':''} ${n===localStorage.fav?'text-amber-300':''}">${n}</b>${L&&c.serving===side?'🏐':''}
- <span class="m text-xs text-slate-400 whitespace-nowrap shrink-0">${(m.set_scores||[]).map(s=>s[side]).join(' ')}</span><b class="d text-3xl w-7 text-center">${m.status!=='SCHEDULED'?m[side+'_sets']:'–'}</b>${L&&c[side]!=null?`<b class="m text-xl text-emerald-400 w-8 text-right">${c[side]}</b>`:''}</div>`;
+ const inna={home:'away',away:'home'},q=m.set_scores||[],zywo=L&&c.home!=null;
+ const line=(side,n)=>`<div class="linia ${zywo?'zywo':''}">${herb(n,42)}<div class="druz min-w-0"><b class="d block text-xl leading-tight ${E&&m[side+'_sets']<3?'text-slate-400':''} ${n===localStorage.fav?'text-amber-300':''}">${n}${L&&c.serving===side?' 🏐':''}</b>${E&&!q.length?'':`<span class="partie">${E?'':`<u>#${rank(n)}</u>`}${q.map(s=>`<i class="${s[side]>s[inna[side]]?'w':''}">${s[side]}</i>`).join('')}</span>`}</div><b class="d text-4xl leading-none ${E&&m[side+'_sets']<3?'text-slate-400':''}">${m.status!=='SCHEDULED'?m[side+'_sets']:'–'}</b>${zywo?`<b class="pkt">${c[side]}</b>`:''}</div>`;
  return `<article class="card ${L?'!border-amber-500 !border-2':''} ${flash[m.id]?'flash':''} cursor-pointer" tabindex="0" role="button" onclick="open_('${m.id}')" onkeydown="if(event.key==='Enter')this.click()">
- <div class="text-xs text-slate-400 flex justify-between gap-2"><span>TAURON Liga Mężczyzn, kolejka ${m.round}</span><span class="${L?'text-emerald-400 font-bold':''}">${L?(failed?'Ostatni znany wynik':`LIVE${c.set?', set '+c.set:''}`):E?'Koniec':late(m)?'Czeka na wynik':tbd(m)?'godz. do ustalenia':fmt(m.match_date,HM)}</span></div>
- ${line('home',m.home_team)}<div class="siatka"></div>${line('away',m.away_team)}
- <div class="text-xs text-slate-400">${[when(m),m.venue,m.tv_broadcast].filter(Boolean).join(' | ')}${m.mvp?` <span class="text-amber-400">★ MVP: ${m.mvp}</span>`:''}</div></article>`;
+ <div class="text-xs text-slate-400 flex justify-between gap-2"><span>Kolejka ${m.round}</span><span class="${L?'text-emerald-400 font-bold':''}">${L?(failed?'Ostatni znany wynik':`LIVE${c.set?', set '+c.set:''}`):E?'Koniec':late(m)?'Czeka na wynik':tbd(m)?'godz. do ustalenia':fmt(m.match_date,HM)}</span></div>
+ ${zywo?'<div class="linia zywo opis"><span></span><span></span><span>Sety</span><span>Punkty</span></div>':''}${line('home',m.home_team)}<div class="siatka"></div>${line('away',m.away_team)}
+ <div class="text-xs text-slate-400">${[when(m),m.venue,m.tv_broadcast?.replace(/ /g,'\u00a0')].filter(Boolean).join(' | ')}${m.mvp?`<div class="text-amber-400">★ MVP: ${m.mvp}</div>`:''}</div></article>`;
 }
 function mecze(){
  if(S.match)return detail();
