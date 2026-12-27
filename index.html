@@ -13,6 +13,11 @@ const SUPABASE_ANON_KEY = 'sb_publishable_41LKKx0uVbBVK6sPHNhIDw_Km570erZ';
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preload" as="image" href="hala.webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.tauronliga.pl">
+<link rel="preconnect" href="https://gyguopkkevybxtikbqrb.supabase.co" crossorigin>
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <script>tailwind.config={theme:{extend:{colors:{amber:{300:'#FFE45C',400:'#FFD21F',500:'#FF7A2E'},slate:{300:'#CBD8EE',400:'#A9BDDD',500:'#7F97BF'}}}}}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -74,6 +79,11 @@ header::after{position:absolute;left:0;right:0;top:100%;height:21px;pointer-even
 .net i,.net b{position:absolute}
 .net i{width:8px;top:2px;bottom:-5px;border-radius:4px;background:linear-gradient(90deg,#2F6BD8,#0A2F78)}.net i:first-child{left:-15px}.net i:nth-child(2){right:-15px}
 .net b{width:4px;top:-12px;bottom:9px;border-radius:2px;background:repeating-linear-gradient(#E11D2E 0 6px,#fff 6px 12px)}.net b:nth-child(3){left:0}.net b:nth-child(4){right:0}
+/* ciemny pasek przewijania i listy, równe łamanie nagłówków, podświetlanie pod myszką */
+html{color-scheme:dark;scrollbar-color:#3D63A3 #061A3A}
+select,option{background-color:#0B2550;color:#E5E9F5}
+h1,h2,.d{text-wrap:balance}p{text-wrap:pretty}
+@media(hover:hover){.pill:hover,nav button:not([aria-current]):hover,.miejsce:hover{background:#ffffff26}.pill.on:hover{background:#FF9150}select:hover,input:hover{border-color:#ffffff66}.druzyna:hover .herb{transform:scale(1.05)}.druzyna .herb{transition:transform .15s}#app td button:hover,#app .underline:hover{color:#FFD21F}tr:hover td{background-color:#ffffff0d}tr:hover td.fix{background-color:#1A3867}}
 /* szczegóły meczu jak w transmisji: barwy klubów po bokach, duże herby i wielki wynik */
 .mecz{position:relative;overflow:hidden;margin-bottom:12px;padding:14px 12px;border-radius:16px;border:1px solid #ffffff1a;text-align:center;background:linear-gradient(100deg,var(--h),#0000 38%),linear-gradient(260deg,var(--a),#0000 38%),radial-gradient(70% 80% at 50% 0,#1B4FB8,#0000),#0A2450}
 .mecz.live{border:2px solid #FF7A2E}
@@ -132,7 +142,7 @@ const SKROTY={'BOGDANKA LUK Lublin':'LBN','Aluron CMC Warta Zawiercie':'ZAW','ZA
 
 /* oficjalne herby ze strony ligi; gdy któryś się nie wczyta, widać skrót na kolorze klubu */
 const HERBY={LBN:'724983/inline/scalecrop=100x100/4ede7c/bogdanka_luk',ZAW:'724980/inline/scalecrop=100x100/d7e7c0/aluron_cmc',KED:'724993/inline/scalecrop=100x100/416fbd/zaksa',WAW:'728192/inline/scalecrop=100x100/e8bac3/pge_projekt_warszawa-1',RZE:'724981/inline/scalecrop=100x100/2806ab/asseco_resovia',BEL:'724989/inline/scalecrop=100x100/53e6ce/pge_giek_skra',KAT:'724988/inline/scalecrop=100x100/035f7d/gks_katowice',SUW:'724992/inline/scalecrop=100x100/a2d2c3/slepsk_malow',OLS:'724986/inline/scalecrop=100x100/5ae916/energa_indykpol_azsolsztyn',GDA:'724987/inline/scalecrop=100x100/8ed289/energa_trefl_gdansk',CHE:'724984/inline/scalecrop=100x100/922a55/chks_chelm',GOR:'728510/inline/scalecrop=100x100/16b98c/stilon_gorzow',CZE:'724991/inline/scalecrop=100x100/5c2059/steam_hemarpol',JAS:'727772/inline/scalecrop=100x100/71cb1c/jastrzebie_barkom'};
-const herb=(n,s=36)=>{const t=team(n),h=HERBY[SKROTY[n]];return `<span class="herb" style="--s:${s}px;--k:${t.primary_color}" aria-hidden="true">${t.short_name}${h?`<img src="https://www.tauronliga.pl/dl/${h}.png" alt="" decoding="sync" onerror="this.remove()">`:''}</span>`};
+const herb=(n,s=36)=>{const t=team(n),h=HERBY[SKROTY[n]];return `<span class="herb" style="--s:${s}px;--k:${t.primary_color}" aria-hidden="true">${t.short_name}${h?`<img src="https://www.tauronliga.pl/dl/${h}.png" alt="" width="100" height="100" decoding="sync" onerror="this.remove()">`:''}</span>`};
 const kl=(n,s=24)=>`<span class="kl">${herb(n,s)}${team(n).short_name}</span>`;
 const kafelKlubu=(t,f)=>`<button class="kafel" style="--k:${t.primary_color}" onclick="${f}">${herb(t.name,76)}<b class="d text-2xl leading-none">${t.short_name}</b><span class="text-xs leading-snug text-slate-300">${t.name}</span></button>`;
 /* baner z halą na górze każdej zakładki */
