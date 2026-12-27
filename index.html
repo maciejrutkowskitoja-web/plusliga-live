@@ -462,20 +462,20 @@ function statystyki(){
  <div class="card"><b class="d text-xl">Porównaj 2 zawodników</b><div class="grid grid-cols-2 gap-2 my-2">${sel(S.a,'a','Pierwszy',who)}${sel(S.b,'b','Drugi',who)}</div>${a&&b?[['Pkt na set','pts',1],['Atak %','att'],['Bloki na set','blk',1],['Asy na set','ace',1],['Przyjęcie %','rec']].map(([l,f,per])=>{const v=[a,b].map(p=>per?+(p[f]/p.sets).toFixed(2):p[f]),mx=Math.max(...v,.01);return `<div class="flex justify-between text-sm mt-2"><b>${String(v[0]).replace('.',',')}</b><span>${l}</span><b>${String(v[1]).replace('.',',')}</b></div><div class="grid grid-cols-2 gap-1"><div class="flex justify-end"><div class="bar bg-amber-400" style="width:${100*v[0]/mx}%"></div></div><div class="bar bg-emerald-500" style="width:${100*v[1]/mx}%"></div></div>`}).join(''):''}</div>`+clubs;
 }
 
-/* najlepsi na swoich pozycjach w jednej kolejce, ustawieni na połowie boiska */
+/* drużyna kolejki wybrana przez redakcję ligi; bot czyta ją z tauronliga.pl */
+try{S.druzyny=JSON.parse(localStorage.druzyny)}catch{S.druzyny={}}
+async function pobierzDruzyny(){try{const d=await(await fetch('https://plusliga-bot.onrender.com/druzyny')).json();if(Object.keys(d).length<Object.keys(S.druzyny).length)return;S.druzyny=d;localStorage.druzyny=JSON.stringify(d);if(S.tab==='staty'&&S.ready&&document.activeElement?.tagName!=='SELECT')draw()}catch(e){console.warn(e.message)}}
+pobierzDruzyny();setInterval(pobierzDruzyny,1800000);
 function druzynaKolejki(){
- const ma=new Set(S.stats.map(s=>s.match_id)),fin=S.matches.filter(m=>m.status==='FINISHED'&&ma.has(m.id)),R=[...new Set(fin.map(m=>m.round))].sort((a,b)=>a-b);
- if(!R.length)return '';
- const ile=r=>fin.filter(m=>m.round===r).length,r=R.includes(S.dk)?S.dk:R.filter(x=>ile(x)>3).at(-1)??R.at(-1);
- const id=new Set(fin.filter(m=>m.round===r).map(m=>m.id)),X=S.stats.filter(s=>id.has(s.match_id));
- const atak=s=>{const d=X.filter(x=>x.match_id===s.match_id&&x.team_name===s.team_name);return pc(sum(d,'attack_points'),sum(d,'attack_total'))};
- const ocena=s=>s.position==='Rozgrywający'?(s.is_starter?atak(s)+2*s.points_total:-1):s.position==='Libero'?s.reception_total*(s.reception_pos_pct+s.reception_perf_pct)/200:s.points_total+s.balance;
- const naj=(poz,n)=>X.filter(s=>s.position===poz).sort((a,b)=>ocena(b)-ocena(a)).slice(0,n);
- const[p1,p2]=naj('Przyjmujący',2),[s1,s2]=naj('Środkowy',2),[at]=naj('Atakujący',1),[ro]=naj('Rozgrywający',1),[li]=naj('Libero',1);
- const kto=(s,t)=>s?`<button class="gwiazda" onclick="${gracz_(s.team_name,s.player_name)}">${koszulka(s.jersey_number,s.player_name,t||team(s.team_name),54)}<span>${samoNazwisko(s.player_name)}</span><span>${team(s.team_name).short_name}, ${s.position==='Rozgrywający'?`atak ${atak(s)}%`:s.position==='Libero'?`przyj. ${s.reception_pos_pct}%`:s.points_total+' pkt'}</span></button>`:'<div></div>';
+ const R=Object.keys(S.druzyny).map(Number).sort((a,b)=>a-b),r=R.includes(S.dk)?S.dk:R.at(-1);
+ if(!r)return '';
+ const{url,sklad}=S.druzyny[r],kto=(i,t)=>{const z={...sklad[i],imie:nazwisko(sklad[i].imie)},m=S.matches.find(m=>m.round===r&&[m.home_team,m.away_team].includes(z.klub)),x=S.stats.find(s=>s.match_id===m?.id&&s.team_name===z.klub&&s.player_name===z.imie);
+  return `<button class="gwiazda" onclick="${gracz_(z.klub,z.imie)}">${koszulka(z.numer,z.imie,t||team(z.klub),54)}<span>${samoNazwisko(z.imie)}</span><span>${team(z.klub).short_name}${x&&i%7&&i%7<6?`, ${x.points_total} pkt`:''}</span></button>`};
+ const bialy={primary_color:'#FFFFFF',secondary_color:'#111111'};
  return `<div class="card"><div class="flex items-center justify-between gap-2"><b class="d text-xl">Drużyna kolejki</b><select aria-label="Kolejka" onchange="S.dk=+this.value;draw()">${R.map(x=>`<option value="${x}" ${x===r?'selected':''}>Kolejka ${x}</option>`).join('')}</select></div>
- <div class="hala mt-3"><div class="court"><div class="net" aria-hidden="true" style="margin-top:0"><i></i><i></i><b></b><b></b></div><div class="szostka">${kto(p1)}${kto(s1)}${kto(at)}${kto(p2)}${kto(s2)}${kto(ro)}</div></div></div>${li?`<div class="flex justify-center items-center gap-3 mb-2"><span class="text-sm text-slate-300">Libero</span>${kto(li,{primary_color:'#FFFFFF',secondary_color:'#111111'})}</div>`:''}
- <p class="text-xs text-slate-400">Wybór aplikacji, nie ligi. Liczą się punkty i bilans, u rozgrywającego skuteczność ataku drużyny, u libero przyjęcie. Mecze ze statystykami w tej kolejce: ${ile(r)}.</p></div>`;
+ <div class="hala mt-3"><div class="court"><div class="net" aria-hidden="true" style="margin-top:0"><i></i><i></i><b></b><b></b></div><div class="szostka">${[1,2,3,4,5,0].map(i=>kto(i)).join('')}</div></div></div><div class="flex justify-center items-center gap-3 mb-3"><span class="text-sm text-slate-300">Libero</span>${kto(6,bialy)}</div>
+ <b class="d text-lg">Rezerwowi</b><div class="grid grid-cols-4 sm:grid-cols-7 gap-y-3 gap-x-1 mt-2">${[7,8,9,10,11,12].map(i=>kto(i)).join('')}${kto(13,bialy)}</div>
+ <p class="text-xs text-slate-400 mt-3">Wybór redakcji ligi: <a class="underline underline-offset-4" target="_blank" rel="noopener" href="${url}">${r}. kolejka na tauronliga.pl</a></p></div>`;
 }
 
 /* ---------- profil zawodnika ---------- */
