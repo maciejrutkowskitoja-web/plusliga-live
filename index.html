@@ -84,6 +84,8 @@ html{color-scheme:dark;scrollbar-color:#3D63A3 #061A3A}
 select,option{background-color:#0B2550;color:#E5E9F5}
 h1,h2,.d{text-wrap:balance}p{text-wrap:pretty}
 @media(hover:hover){.pill:hover,nav button:not([aria-current]):hover,.miejsce:hover{background:#ffffff26}.pill.on:hover{background:#FF9150}select:hover,input:hover{border-color:#ffffff66}.druzyna:hover .herb{transform:scale(1.05)}.druzyna .herb{transition:transform .15s}#app td button:hover,#app .underline:hover{color:#FFD21F}tr:hover td{background-color:#ffffff0d}tr:hover td.fix{background-color:#1A3867}}
+/* tabela ligi na telefonie: węższe kolumny i mniejsza forma, żeby wszystko było widać bez przesuwania */
+@media(max-width:639px){.liga td,.liga th{padding:8px 2px}.liga .w-6{width:18px}.liga td:last-child i{width:17px;height:17px;font-size:10px;line-height:17px;margin-left:-2px}}
 /* podium w statystykach */
 .podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end;margin:6px 0 12px;text-align:center}
 .schodek{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
@@ -368,7 +370,7 @@ function detail(){
  const c=m.current_set_points||{};
  return `<div><div class="row"><button class="pill" onclick="back('mecze')">Wróć</button>${m.status!=='LIVE'?'':btn(S.sound?'Dźwięk przy punkcie: wł.':'Dźwięk przy punkcie: wył.',"S.sound=!S.sound;localStorage.sound=S.sound?1:0;S.sound&&ping()",S.sound)}</div>${transmisja(m)}
  ${m.timeouts_used||m.challenges_left?`<div class="grid grid-cols-2 gap-2 mb-3 text-xs">${sides.map((s,i)=>`<div class="card !mb-0">${kl(names[i])}<div>Przerwy ${[0,1].map(k=>k<(to.set===c.set?to[s]||0:0)?'●':'○').join(' ')}</div><div>Challenge: ${ch[s]??'–'}</div></div>`).join('')}</div>`:''}
- <div class="row">${[['sum','Podsumowanie i runy'],['gracze','Statystyki graczy'],['boisko','Ustawienie'],['pbp','Przebieg punktowy'],['info','H2H i info']].filter(([k])=>has[k]).map(([k,l])=>btn(l,`S.sub='${k}'`,S.sub===k)).join('')}</div>${body}</div>`;
+ <div class="row">${[['sum','Podsumowanie'],['gracze','Statystyki graczy'],['boisko','Ustawienie'],['pbp','Przebieg punktowy'],['info','H2H i info']].filter(([k])=>has[k]).map(([k,l])=>btn(l,`S.sub='${k}'`,S.sub===k)).join('')}</div>${body}</div>`;
 }
 /* nagłówek meczu jak w transmisji */
 function transmisja(m){
@@ -418,7 +420,7 @@ function table_(){
   <p class="text-xs text-slate-400 mt-3">Pary według obecnej tabeli. Zmieniają się po każdej kolejce.</p>`;
  }
  const sim=S.view==='sim'?`<div class="card">${open.map(m=>`<label class="flex justify-between items-center gap-2 text-sm py-1"><span class="flex items-center gap-2">${kl(m.home_team)} – ${kl(m.away_team)}</span><select onchange="S.sim['${m.id}']=this.value;draw()">${['','3:0','3:1','3:2','2:3','1:3','0:3'].map(v=>`<option value="${v}" ${S.sim[m.id]===v?'selected':''}>${v||'wynik'}</option>`).join('')}</select></label>`).join('')}<p class="text-xs text-slate-400">Małe punkty i forma nie są symulowane.</p>${open.some(m=>S.sim[m.id])?btn('Wyczyść wyniki','S.sim={}'):''}</div>`:'';
- return tabs+sim+`<div class="card overflow-x-auto"><table><tr><th class="fix">Klub</th><th>M</th><th>Pkt</th><th>Z-P</th><th>Sety</th><th>Małe pkt</th><th>Forma</th></tr>${T.map(t=>`<tr class="${t.team_name===localStorage.fav?'text-amber-300':''}"><td class="fix" style="border-left:4px solid ${t.position<=8?'#FFD21F':t.position===14?'#EF4444':'transparent'}"><span class="inline-block w-6 text-slate-400">${t.position}</span>${kl(t.team_name,28)}</td><td>${t.matches_played}</td><td><b>${t.points}</b></td><td>${t.wins}-${t.losses}</td><td>${t.sets_won}:${t.sets_lost}</td><td>${t.small_points_won??'–'}:${t.small_points_lost??'–'}</td><td>${form(t.form)}</td></tr>`).join('')}</table><p class="text-xs text-slate-400 mt-2">Złoty: Play-Off (1–8). Czerwony: spadek.</p></div>`;
+ return tabs+sim+`<div class="card liga"><table><tr><th class="fix">Klub</th><th>M</th><th>Pkt</th><th>Z-P</th><th>Sety</th><th class="max-sm:hidden">Małe pkt</th><th>Forma</th></tr>${T.map(t=>`<tr class="${t.team_name===localStorage.fav?'text-amber-300':''}"><td class="fix" style="border-left:4px solid ${t.position<=8?'#FFD21F':t.position===14?'#EF4444':'transparent'}"><span class="inline-block w-6 text-slate-400">${t.position}</span>${kl(t.team_name,28)}</td><td>${t.matches_played}</td><td><b>${t.points}</b></td><td>${t.wins}-${t.losses}</td><td>${t.sets_won}:${t.sets_lost}</td><td class="max-sm:hidden">${t.small_points_won??'–'}:${t.small_points_lost??'–'}</td><td>${form(t.form)}</td></tr>`).join('')}</table><p class="text-xs text-slate-400 mt-2">Złoty: Play-Off (1–8). Czerwony: spadek.</p></div>`;
 }
 
 /* ---------- statystyki ---------- */
