@@ -249,7 +249,7 @@ const dz=x=>x.toFixed(2).replace('.',',');
 function baner(){
  if(!S.ready||S.match||S.club||S.player)return '';
  const today=dayKey(),n=S.matches.filter(m=>dayKey(m.match_date)===today).length,nx=S.matches.find(m=>m.status!=='FINISHED'&&dayKey(m.match_date)>=today),y=new Date(S.matches[0]?.match_date||Date.now()).getFullYear();
- const b={mecze:[nx?'Kolejka '+nx.round:'Mecze',n?`Dziś ${n} ${n===1?'mecz':n<5?'mecze':'meczów'}`:nx?'Najbliższy mecz: '+dayName(dayKey(nx.match_date)):''],tabela:['Tabela',`Sezon ${y}/${y+1}`],staty:['Statystyki','Najlepsi zawodnicy ligi'],kluby:['Kluby',`${S.teams.length} drużyn TAURON Ligi Mężczyzn`],moj:S.teams.some(t=>t.name===localStorage.fav)?0:['Mój klub','Wybierz drużynę, której kibicujesz']}[S.tab];
+ const b={mecze:[nx?runda(nx):'Mecze',n?`Dziś ${n} ${n===1?'mecz':n<5?'mecze':'meczów'}`:nx?'Najbliższy mecz: '+dayName(dayKey(nx.match_date)):''],tabela:['Tabela',`Sezon ${y}/${y+1}`],staty:['Statystyki','Najlepsi zawodnicy ligi'],kluby:['Kluby',`${S.teams.length} drużyn TAURON Ligi Mężczyzn`],moj:S.teams.some(t=>t.name===localStorage.fav)?0:['Mój klub','Wybierz drużynę, której kibicujesz']}[S.tab];
  return b?`<div class="baner"><h1 class="d text-4xl sm:text-6xl font-extrabold leading-none">${b[0]}</h1><p class="text-sm sm:text-base mt-1">${b[1]}</p></div>`:'';
 }
 
@@ -382,7 +382,7 @@ function card(m){
  const inna={home:'away',away:'home'},q=m.set_scores||[],zywo=L&&c.home!=null;
  const line=(side,n)=>`<div class="linia ${zywo?'zywo':''}">${herb(n,42)}<div class="druz min-w-0"><b class="d block text-xl leading-tight ${E&&m[side+'_sets']<3?'text-slate-400':''} ${n===localStorage.fav?'text-amber-300':''}">${n}${L&&c.serving===side?' 🏐':''}</b>${E&&!q.length?'':`<span class="partie">${E?'':`<u>#${rank(n)}</u>`}${q.map(s=>`<i class="${s[side]>s[inna[side]]?'w':''}">${s[side]}</i>`).join('')}</span>`}</div><b class="d text-4xl leading-none ${E&&m[side+'_sets']<3?'text-slate-400':''}">${m.status!=='SCHEDULED'?m[side+'_sets']:'–'}</b>${zywo?`<b class="pkt">${c[side]}</b>`:''}</div>`;
  return `<article class="card ${L?'!border-amber-500 !border-2':''} ${flash[m.id]?'flash':''} cursor-pointer" tabindex="0" role="button" onclick="open_('${m.id}')" onkeydown="if(event.key==='Enter')this.click()">
- <div class="text-xs text-slate-400 flex justify-between gap-2"><span>Kolejka ${m.round}</span><span class="${L?'text-emerald-400 font-bold':''}">${L?(failed?'Ostatni znany wynik':`LIVE${c.set?', set '+c.set:''}`):E?'Koniec':late(m)?'Czeka na wynik':tbd(m)?'godz. do ustalenia':fmt(m.match_date,HM)}</span></div>
+ <div class="text-xs text-slate-400 flex justify-between gap-2"><span>${runda(m)}</span><span class="${L?'text-emerald-400 font-bold':''}">${L?(failed?'Ostatni znany wynik':`LIVE${c.set?', set '+c.set:''}`):E?'Koniec':late(m)?'Czeka na wynik':tbd(m)?'godz. do ustalenia':fmt(m.match_date,HM)}</span></div>
  ${zywo?'<div class="linia zywo opis"><span></span><span></span><span>Sety</span><span>Punkty</span></div>':''}${line('home',m.home_team)}<div class="siatka"></div>${line('away',m.away_team)}
  <div class="text-xs text-slate-400">${[when(m),m.venue,m.tv_broadcast?.replace(/ /g,'\u00a0')].filter(Boolean).join(' | ')}${m.mvp?`<div class="text-amber-400">★ MVP: ${m.mvp}</div>`:''}</div></article>`;
 }
@@ -390,17 +390,17 @@ function mecze(){
  if(S.match)return detail();
  if(!S.ready)return empty('Wczytuję mecze…');
  const today=dayKey(),key=m=>dayKey(m.match_date),fav=m=>+[m.home_team,m.away_team].includes(localStorage.fav);
- const nLive=S.matches.filter(m=>m.status==='LIVE').length,po=S.matches.some(m=>/play/i.test(m.competition_stage));
+ const nLive=S.matches.filter(m=>m.status==='LIVE').length,po=S.matches.some(wPO);
  if(S.when==='live'&&!nLive)S.when='now';
  const past=S.when==='done'&&!S.round;
- let list=S.matches.filter(m=>S.round?(S.round==='PO'?/play/i.test(m.competition_stage):m.round===S.round):S.when==='live'?m.status==='LIVE':past?m.status==='FINISHED':key(m)>=today||m.status==='LIVE');
+ let list=S.matches.filter(m=>S.round?(S.round==='PO'?wPO(m):m.round===S.round):S.when==='live'?m.status==='LIVE':past?m.status==='FINISHED':key(m)>=today||m.status==='LIVE');
  if(past)list=[...list].reverse();
  const total=list.length;if(!S.round&&!S.all)list=list.slice(0,20);
  const groups=new Map();list.forEach(m=>{const k=key(m);groups.has(k)?groups.get(k).push(m):groups.set(k,[m])});
  const cur=(S.matches.find(m=>m.status!=='FINISHED'&&key(m)>=today)||S.matches.at(-1))?.round;
  const pick=(l,w)=>btn(l,`S.when='${w}';S.round=null;S.all=false`,!S.round&&S.when===w);
  return `<div class="row">${pick('Najbliższe','now')}${pick('Wyniki','done')}${nLive?pick(`Na żywo (${nLive})`,'live'):''}</div>
- <div class="row" data-rounds>${[...new Set(S.matches.map(m=>m.round))].sort((a,b)=>a-b).map(i=>btn((i===cur?'Kolejka ':'')+i,`S.round=${S.round===i?null:i}`,S.round===i)).join('')}${po?btn('Play-Off',"S.round='PO'",S.round==='PO'):''}</div>
+ <div class="row" data-rounds>${[...new Set(S.matches.filter(m=>!wPO(m)).map(m=>m.round))].sort((a,b)=>a-b).map(i=>btn((i===cur?'Kolejka ':'')+i,`S.round=${S.round===i?null:i}`,S.round===i)).join('')}${po?btn('Play-Off',"S.round='PO'",S.round==='PO'):''}</div>
  ${[...groups].map(([k,ms])=>`<h2 class="d text-lg font-extrabold mt-2 mb-2 px-1 ${k===today?'text-amber-400':'text-slate-300'}">${dayName(k)}</h2><div class="grid2">${ms.sort((a,b)=>fav(b)-fav(a)).map(m=>card(m)).join('')}</div>`).join('')}
  ${list.length?'':empty('Brak meczów. Wybierz „Wyniki” albo inną kolejkę.')}${total>list.length?btn(`Pokaż wszystkie (${total})`,'S.all=true'):''}`;
 }
@@ -456,10 +456,22 @@ function transmisja(m){
  const srodek=L||E?`<div class="wynik" role="img" aria-label="Sety ${m.home_sets} do ${m.away_sets}">${cyfra(m.home_sets,m.away_sets)}<span class="text-slate-400">:</span>${cyfra(m.away_sets,m.home_sets)}</div>${L&&c.home!=null?`<div class="m text-2xl sm:text-4xl font-bold text-emerald-400 whitespace-nowrap">${c.serving==='home'?'<small>🏐</small> ':''}${c.home}:${c.away}${c.serving==='away'?' <small>🏐</small>':''}</div>`:''}`
   :`<div class="wynik godz">${tbd(m)?'–':fmt(m.match_date,HM)}</div><div class="text-sm">${fmt(m.match_date,{day:'numeric',month:'long'})}</div>`;
  return `<section class="mecz ${L?'live':''} ${flash[m.id]?'flash':''}" style="--h:${team(m.home_team).primary_color};--a:${team(m.away_team).primary_color}">
- <div class="text-xs text-slate-300 flex justify-between gap-2"><span>Kolejka ${m.round}</span><b class="${L?'text-emerald-400':''}">${L?(failed?'Ostatni znany wynik':`NA ŻYWO${c.set?', set '+c.set:''}`):E?'Koniec':late(m)?'Czeka na wynik':tbd(m)?'godz. do ustalenia':'Przed meczem'}</b></div>
+ <div class="text-xs text-slate-300 flex justify-between gap-2"><span>${runda(m)}</span><b class="${L?'text-emerald-400':''}">${L?(failed?'Ostatni znany wynik':`NA ŻYWO${c.set?', set '+c.set:''}`):E?'Koniec':late(m)?'Czeka na wynik':tbd(m)?'godz. do ustalenia':'Przed meczem'}</b></div>
  <div class="starcie">${druzyna(m.home_team)}<div>${srodek}</div>${druzyna(m.away_team)}</div>
  ${q.length?`<div class="sety">${q.map((s,i)=>`<span><small>Set ${s.set??i+1}</small><b class="m text-xs sm:text-sm">${s.home}:${s.away}</b></span>`).join('')}${E?`<span><small>Razem</small><b class="m text-xs sm:text-sm">${sum(q,'home')}:${sum(q,'away')}</b></span>`:''}</div>`:''}
  <div class="text-xs text-slate-300">${[when(m),m.venue,m.tv_broadcast].filter(Boolean).join(' | ')}</div>${m.mvp?`<div class="text-sm text-amber-400 font-bold mt-1">★ MVP: ${m.mvp}</div>`:''}</section>`;
+}
+/* play-off: bot zapisuje rundę w competition_stage, np. "Play-Off: Ćwierćfinał (do 2 zwycięstw)" */
+const wPO=m=>/play/i.test(m.competition_stage||'');
+const runda=m=>wPO(m)?(m.competition_stage.match(/^Play-Off: ([^(]+)/i)?.[1]||'Play-Off').trim().replace(/^Mecze/,'Mecz'):'Kolejka '+m.round;
+/* serie: kto z kim i ile kto wygrał meczów */
+function serie(){
+ const l=[];
+ S.matches.filter(wPO).forEach(m=>{const n=[m.home_team,m.away_team];let s=l.find(s=>s.r===runda(m)&&n.every(x=>x in s.w));
+  if(!s)l.push(s={r:runda(m),do:+(m.competition_stage.match(/do (\d)/)?.[1]||2),w:{[n[0]]:0,[n[1]]:0}});
+  if(m.status==='FINISHED')s.w[m.home_sets>m.away_sets?n[0]:n[1]]++});
+ l.forEach(s=>{s.k=Object.keys(s.w);s.wygral=s.k.find(n=>s.w[n]>=s.do)});
+ return l;
 }
 /* bilans klubu liczony z zakończonych meczów */
 function clubStats(n){
@@ -482,18 +494,27 @@ const eval_=s=>s.split(':').reduce((a,b)=>+a+ +b,0);
 function table_(){
  if(!S.ready)return empty('Wczytuję tabelę…');
  const T=S.standings.map(s=>({...s}));
- const open=S.matches.filter(m=>m.status!=='FINISHED').slice(0,10);
+ const open=S.matches.filter(m=>m.status!=='FINISHED'&&!wPO(m)).slice(0,10);
  if(S.view==='sim'){
   open.forEach(m=>{const r=S.sim[m.id];if(!r)return;const[h,a]=r.split(':').map(Number);[[m.home_team,h,a],[m.away_team,a,h]].forEach(([n,w,l])=>{const t=T.find(x=>x.team_name===n);if(!t)return;t.matches_played++;t.sets_won+=w;t.sets_lost+=l;if(w===3){t.wins++;t.points+=l===2?2:3}else{t.losses++;t.points+=w===2?1:0}})});
   if(open.some(m=>S.sim[m.id]))T.sort((a,b)=>b.points-a.points||b.wins-a.wins||b.sets_won/(b.sets_lost||1)-a.sets_won/(a.sets_lost||1)).forEach((t,i)=>t.position=i+1);
  }
  const tabs=`<div class="row">${[['tab','Tabela'],['sim','Symulator (co jeśli)'],['po','Drabinka Play-Off']].map(([k,l])=>btn(l,`S.view='${k}'`,S.view===k)).join('')}</div>`;
  if(S.view==='po'){
-  const klub=i=>{const n=T[i-1]?.team_name;return n?`<button class="miejsce ${n===localStorage.fav?'text-amber-300':''}" aria-label="${i}. ${n}" onclick="go('klub/${S.teams.find(t=>t.name===n)?.id}')"><span class="text-xs text-slate-400 w-2 shrink-0">${i}</span>${herb(n,28)}<b class="d text-lg leading-tight min-w-0"><span class="sm:hidden">${team(n).short_name}</span><span class="max-sm:hidden">${n}</span></b></button>`:''};
-  const czeka=x=>`<div class="miejsce text-xs text-slate-300">Zwycięzca ${x}</div>`,para=(l,a,b,f='')=>`<div class="para ${f}"><div><small>${l}</small>${a}${b}</div></div>`;
+  const L=serie(),msc=n=>T.findIndex(t=>t.team_name===n)+1;
+  const klub=(n,x,s)=>n?`<button class="miejsce ${n===localStorage.fav?'text-amber-300':''} ${s?.wygral&&s.wygral!==n?'opacity-50':''}" aria-label="${msc(n)}. ${n}${s?', wygrane mecze: '+s.w[n]:''}" onclick="go('klub/${S.teams.find(t=>t.name===n)?.id}')"><span class="text-xs text-slate-400 w-2 shrink-0 ${s?'max-sm:hidden':''}">${msc(n)}</span>${herb(n,28)}<b class="d text-lg leading-tight min-w-0"><span class="sm:hidden">${team(n).short_name}</span><span class="max-sm:hidden">${n}</span></b>${s?`<b class="d text-2xl ml-auto">${s.w[n]}</b>`:''}</button>`:`<div class="miejsce text-xs text-slate-300">Zwycięzca ${x}</div>`;
+  const para=(l,p,f='')=>`<div class="para ${f}"><div><small>${l}</small>${klub(p.k[0],p.z?.[0],p.s)}${klub(p.k[1],p.z?.[1],p.s)}</div></div>`;
+  /* ćwierćfinały z tabeli, a gdy liga ogłosi pary, z prawdziwych meczów */
+  const Q=L.filter(s=>/^ćwierć/i.test(s.r)),pary=[[1,8],[4,5],[2,7],[3,6]].map(p=>p.map(i=>T[i-1]?.team_name)),traf=pary.map(p=>Q.find(s=>p.every(n=>n in s.w))),reszta=Q.filter(s=>!traf.includes(s));
+  const cw=pary.map((k,i)=>{const s=traf[i]||reszta.shift();return {s,k:s?k.every(n=>n in s.w)?k:s.k:k}});
+  /* para w następnej rundzie: zwycięzcy dwóch poprzednich */
+  const dalej=(a,b,re,z)=>{const k=[a.s?.wygral,b.s?.wygral],s=L.find(s=>re.test(s.r)&&s.k.every(n=>[...a.k,...b.k].includes(n)));return {s,z,k:s&&!k.every(Boolean)?s.k:k}};
+  const pf=[dalej(cw[0],cw[1],/^półfinał/i,['ĆF1','ĆF2']),dalej(cw[2],cw[3],/^półfinał/i,['ĆF3','ĆF4'])],fin=dalej(pf[0],pf[1],/^(finał|mecz o 1)/i,['PF1','PF2']);
+  const inne=L.filter(s=>/^mecz o [357]/i.test(s.r)).sort((a,b)=>a.r.localeCompare(b.r));
   return tabs+`<div class="drabinka mb-2 text-center">${['Ćwierćfinały','Półfinały','Finał'].map(l=>`<b class="d text-lg">${l}</b>`).join('')}</div>
-  <div class="drabinka"><div class="runda">${[[1,8],[4,5],[2,7],[3,6]].map(([a,b],i)=>para('ĆF'+(i+1),klub(a),klub(b))).join('')}</div><div class="runda">${para('PF1',czeka('ĆF1'),czeka('ĆF2'))}${para('PF2',czeka('ĆF3'),czeka('ĆF4'))}</div><div class="runda">${para('🏆 Finał',czeka('PF1'),czeka('PF2'),'final')}</div></div>
-  <p class="text-xs text-slate-400 mt-3">Pary według obecnej tabeli. Zmieniają się po każdej kolejce.</p>`;
+  <div class="drabinka"><div class="runda">${cw.map((p,i)=>para('ĆF'+(i+1),p)).join('')}</div><div class="runda">${pf.map((p,i)=>para('PF'+(i+1),p)).join('')}</div><div class="runda">${para(fin.s?.wygral?'🏆 Mistrz: '+team(fin.s.wygral).short_name:'🏆 Finał',fin,'final')}</div></div>
+  ${inne.length?`<div class="grid grid-cols-2 sm:grid-cols-3 gap-x-4 mt-3">${inne.map(s=>para(s.r,{s,k:s.k})).join('')}</div>`:''}
+  ${L.length?`<div class="row mt-3"><button class="pill" onclick="S.round='PO';go('mecze')">Wszystkie mecze play-off</button></div><p class="text-xs text-slate-400">Liczba przy klubie to wygrane mecze w serii. ${[...new Map(L.map(s=>[s.r,s.do]))].map(([r,d])=>`${r}: do ${d} zwycięstw`).join(', ')}.</p>`:'<p class="text-xs text-slate-400 mt-3">Pary według obecnej tabeli. Zmieniają się po każdej kolejce.</p>'}`;
  }
  const sim=S.view==='sim'?`<div class="card">${open.map(m=>`<label class="flex justify-between items-center gap-2 text-sm py-1"><span class="flex items-center gap-2">${kl(m.home_team)} – ${kl(m.away_team)}</span><select onchange="S.sim['${m.id}']=this.value;draw()">${['','3:0','3:1','3:2','2:3','1:3','0:3'].map(v=>`<option value="${v}" ${S.sim[m.id]===v?'selected':''}>${v||'wynik'}</option>`).join('')}</select></label>`).join('')}<p class="text-xs text-slate-400">Małe punkty i forma nie są symulowane.</p>${open.some(m=>S.sim[m.id])?btn('Wyczyść wyniki','S.sim={}'):''}</div>`:'';
  return tabs+sim+`<div class="card liga"><table><tr><th class="fix">Klub</th><th>M</th><th>Pkt</th><th>Z-P</th><th>Sety</th><th class="max-sm:hidden">Małe pkt</th><th>Forma</th></tr>${T.map(t=>`<tr class="${t.team_name===localStorage.fav?'text-amber-300':''}"><td class="fix" style="border-left:4px solid ${t.position<=8?'#FFD21F':t.position===14?'#EF4444':'transparent'}"><span class="inline-block w-6 text-slate-400">${t.position}</span>${kl(t.team_name,28)}</td><td>${t.matches_played}</td><td><b>${t.points}</b></td><td>${t.wins}-${t.losses}</td><td>${t.sets_won}:${t.sets_lost}</td><td class="max-sm:hidden">${t.small_points_won??'–'}:${t.small_points_lost??'–'}</td><td>${form(t.form)}</td></tr>`).join('')}</table><p class="text-xs text-slate-400 mt-2">Złoty: Play-Off (1–8). Czerwony: spadek.</p></div>`;
@@ -640,7 +661,7 @@ function draw(){
  $('fav').innerHTML=(f?herb(f.name,26)+f.short_name:'★ Klub')+'<i data-lucide="chevron-down"></i>';
  $('favl').innerHTML=[...S.teams].sort((a,b)=>a.short_name.localeCompare(b.short_name,'pl')).map(t=>`<button class="klubik" role="option" title="${t.name}" aria-selected="${t===f}" onclick="ulubiony('${t.name}')">${herb(t.name,28)}${t.short_name}</button>`).join('')+(f?`<button class="klubik caly justify-center" onclick="ulubiony('')">Bez ulubionego</button>`:'');
  sc().forEach((e,i)=>e.scrollLeft=x[i]||0);
- if(!same){const row=document.querySelector('[data-rounds]'),b=row&&[...row.children].find(e=>e.classList.contains('on')||/Kolejka/.test(e.textContent));if(b)row.scrollLeft=b.offsetLeft-row.offsetLeft-60}
+ if(!same){const row=document.querySelector('[data-rounds]'),b=row&&[...row.children].find(e=>e.classList.contains('on')||/Kolejka|Play/.test(e.textContent));if(b)row.scrollLeft=b.offsetLeft-row.offsetLeft-60}
  if(!same&&localStorage.animacje!=='0')$('app').animate([{opacity:0},{opacity:1}],220);
  window.lucide?.createIcons();
 }
