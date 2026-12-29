@@ -225,7 +225,23 @@ const HERBY={LBN:'724983/inline/scalecrop=100x100/4ede7c/bogdanka_luk',ZAW:'7249
 const herb=(n,s=36)=>{const t=team(n),h=HERBY[SKROTY[n]];return `<span class="herb" style="--s:${s}px;--k:${t.primary_color}" aria-hidden="true">${t.short_name}${h?`<img src="https://www.tauronliga.pl/dl/${h}.png" alt="" width="100" height="100" decoding="sync" onerror="this.remove()">`:''}</span>`};
 const kl=(n,s=24)=>`<span class="kl">${herb(n,s)}${team(n).short_name}</span>`;
 const kafelKlubu=(t,f)=>`<button class="kafel" style="--k:${t.primary_color}" onclick="${f}">${herb(t.name,76)}<b class="d text-2xl leading-none">${t.short_name}</b><span class="text-xs leading-snug text-slate-300">${t.name}</span></button>`;
-const koszulka=(num,name,t,w=52)=>{const bg=t.primary_color,fg=t.secondary_color||'#FFFFFF';return `<svg class="shirt" style="width:${w}px" viewBox="0 0 64 60" role="img" aria-label="${name}, numer ${num??'brak'}"><path d="M20 3 4 12 0 27l12 5 3-6v32q17 4 34 0V26l3 6 12-5-4-15-16-9q-12 11-24 0z" fill="${bg}" stroke="#fff" stroke-opacity=".75" stroke-width="1.5"/><path d="M20 3q12 11 24 0M2 22l12 5M62 22l-12 5" fill="none" stroke="${fg}" stroke-width="2.5"/><text x="32" y="42" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="24" fill="${numer(bg,fg)}">${num??'–'}</text></svg>`};
+/* kolory strojów meczowych 2026/27 według zdjęć zawodników na tauronliga.pl: tułów, rękawy, wykończenie, numer; po kresce strój libero */
+const STROJE=Object.fromEntries(`LBN F2B84B F2B84B 1A1A1A 1A1A1A|23252B 23252B 4A4D55 E0A63E
+ZAW F0B840 F0B840 1F4F45 1F3D38|1F5A4B 1F5A4B F0DDA0 F5E6B8
+KED C4202F C4202F FFFFFF FFFFFF|5AA5E8 5AA5E8 FFFFFF 14233F
+WAW F1F2F8 F1F2F8 14203A 14203A|3CC3D3 3CC3D3 14203A 14203A
+RZE FFFFFF E3202B E3202B 1A1A1A|E8252B E8252B 1A1A1A FFFFFF
+BEL F5DC5A 17171A 17171A 17171A|1E7FD0 FFFFFF 1E7FD0 FFFFFF
+KAT F0D21E F0D21E 17171A 17171A|0F5A5E 0F5A5E 0A4347 8FE0DA
+SUW FFFFFF FFFFFF 1F5FC4 1F5FC4|1C5FD0 1C5FD0 FFFFFF FFFFFF
+OLS 1E8A4C 1E8A4C FFFFFF FFFFFF|FFFFFF FFFFFF 1E8A4C 1E7A48
+GDA FFCC0A FFCC0A 17171A 17171A|26262B 26262B FFCC0A FFFFFF
+CHE F2F6F6 F2F6F6 16403A 16403A|1F4A42 1F4A42 FFFFFF FFFFFF
+GOR DCEBFA DCEBFA 14508F 14508F|1458B0 1458B0 0E3A78 FFFFFF
+CZE FFFFFF FFFFFF 1B3A7A 1B3A7A|1C2430 1C2430 F0A81E E8E8E8
+JAS F7861B F7861B 17171A 17171A|24262B 24262B F7861B F7861B`.split('\n').map(w=>[w.slice(0,3),w.slice(4).split('|').map(x=>x.split(' ').map(k=>'#'+k))]));
+const jestLibero=(t,n)=>S.rosters.some(r=>r.team_name===t&&r.player_name===n&&r.position==='Libero');
+const koszulka=(num,name,klub,w=52,lib=jestLibero(klub,name))=>{const t=team(klub),[tl,rk,wy,nu]=name.startsWith('Oskar Hakert')?['#F0B414','#F0B414','#17171A','#17171A']:STROJE[SKROTY[klub]]?.[lib?1:0]||[t.primary_color,t.primary_color,'#FFFFFF',numer(t.primary_color,'#FFFFFF')];return `<svg class="shirt" style="width:${w}px" viewBox="0 0 64 60" role="img" aria-label="${name}, numer ${num??'brak'}"><path d="M20 3 4 12 0 27l12 5 3-6v32q17 4 34 0V26l3 6 12-5-4-15-16-9q-12 11-24 0z" fill="${tl}"/><path d="M17 4.7 4 12 0 27l12 5 3-6zM47 4.7 60 12l4 15-12 5-3-6z" fill="${rk}"/><path d="M20 3 4 12 0 27l12 5 3-6v32q17 4 34 0V26l3 6 12-5-4-15-16-9q-12 11-24 0z" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.5"/><path d="M20 3q12 11 24 0M1 24.5l12 5M63 24.5l-12 5" fill="none" stroke="${wy}" stroke-width="3"/><text x="32" y="42" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="24" fill="${nu}">${num??'–'}</text></svg>`};
 const nrZaw=(t,n)=>S.rosters.find(r=>r.team_name===t&&r.player_name===n)?.jersey_number;
 const samoNazwisko=n=>n.split(' ').slice(1).join(' ')||n;
 const dz=x=>x.toFixed(2).replace('.',',');
@@ -413,10 +429,10 @@ function detail(){
  if(S.sub==='boisko'){
   const wejscie=weszli!==m.id;weszli=m.id; /* wejście na boisko tylko po otwarciu, nie przy każdym odświeżeniu */
   const xy={4:[1,1],3:[2,1],2:[3,1],5:[1,2],6:[2,2],1:[3,2]};
-  const half=(n,flip)=>{const l=S.lineups.find(x=>x.team_name===n);if(!l)return '<div class="h-32"></div>';const t=team(n);
-   const shirt=(num,name,bg,fg,st='',kto=7)=>`<div class="flex flex-col items-center min-w-0 relative ${wejscie?'wchodzi':''}" style="--skad:${flip?-70:70}px;animation-delay:${kto*160}ms;${st}">${koszulka(num,name,{primary_color:bg,secondary_color:fg})}<div class="text-[11px] leading-tight text-center font-bold bg-black/60 rounded px-1 py-px">${name.split(' ').slice(1).join(' ')||name}</div></div>`;
+  const half=(n,flip)=>{const l=S.lineups.find(x=>x.team_name===n);if(!l)return '<div class="h-32"></div>';
+   const shirt=(num,name,st='',kto=7)=>`<div class="flex flex-col items-center min-w-0 relative ${wejscie?'wchodzi':''}" style="--skad:${flip?-70:70}px;animation-delay:${kto*160}ms;${st}">${koszulka(num,name,n,52,kto===7)}<div class="text-[11px] leading-tight text-center font-bold bg-black/60 rounded px-1 py-px">${name.split(' ').slice(1).join(' ')||name}</div></div>`;
    const lib=S.rosters.find(r=>r.team_name===n&&r.player_name===l.libero);
-   return `<div class="flex ${flip?'flex-col-reverse':'flex-col'}"><div class="grid grid-cols-3 gap-y-3 p-2 relative"><div class="absolute inset-x-0 h-[3px] bg-white" style="top:calc(50% - 1px)"></div>${(l.starting_six||[]).map(p=>{const[x,y]=xy[p.zone];return shirt(p.number,p.name,t.primary_color,t.secondary_color,`grid-column:${flip?4-x:x};grid-row:${flip?3-y:y}`,p.zone)}).join('')}</div><div class="w-1/3 ml-auto p-1">${l.libero?shirt(lib?.jersey_number,l.libero+' (L)','#ffffff','#111111'):''}</div></div>`};
+   return `<div class="flex ${flip?'flex-col-reverse':'flex-col'}"><div class="grid grid-cols-3 gap-y-3 p-2 relative"><div class="absolute inset-x-0 h-[3px] bg-white" style="top:calc(50% - 1px)"></div>${(l.starting_six||[]).map(p=>{const[x,y]=xy[p.zone];return shirt(p.number,p.name,`grid-column:${flip?4-x:x};grid-row:${flip?3-y:y}`,p.zone)}).join('')}</div><div class="w-1/3 ml-auto p-1">${l.libero?shirt(lib?.jersey_number,l.libero+' (L)'):''}</div></div>`};
   body=`<div class="card"><p class="text-xs text-slate-400">Ustawienie wyjściowe</p><div class="hala"><div class="court">${half(names[0],true)}<div class="net" role="img" aria-label="Siatka"><i></i><i></i><b></b><b></b><svg class="sedzia" viewBox="0 0 25 84" aria-hidden="true"><path d="M6 82 9 40M19 82 16 40M7.5 72h10M8 62h9M8.5 52h8" stroke="#E8EEF9" stroke-width="2" fill="none"/><path d="M4 38h17v4H4z" fill="#FFD21F"/><path d="M9 38V26h7v12z" fill="#0A1F44"/><path d="M8 27q0-9 4.5-9t4.5 9z" fill="#fff"/><path d="M9 21 3 26M16 21l6-5" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><circle cx="12.5" cy="13" r="4" fill="#E9B48C"/></svg></div>${half(names[1],false)}</div></div></div>${S.lineups.some(l=>(l.substitutions||[]).length)?`<div class="card"><b>Zmiany</b>${S.lineups.flatMap(l=>(l.substitutions||[]).map(s=>({...s,t:l.team_name}))).sort((a,b)=>a.set-b.set||eval_(a.score)-eval_(b.score)).map(s=>`<div class="py-2 border-b border-white/10 text-sm">Set ${s.set}, ${s.score}, ${team(s.t).short_name}: <span class="text-emerald-400">${s.in}</span> za <span class="text-red-400">${s.out}</span></div>`).join('')}</div>`:''}`;
  }
  if(S.sub==='pbp'){
@@ -518,7 +534,7 @@ function statystyki(){
  const sel=(v,key,first,opts)=>`<select aria-label="${first}" onchange="S.${key}=this.value;draw()"><option value="">${first}</option>${opts.map(([val,l])=>`<option value="${val}" ${v===val?'selected':''}>${l}</option>`).join('')}</select>`;
  const who=P.map(p=>[p.k,`${p.n} (${team(p.t).short_name})`]),a=P.find(p=>p.k===S.a),b=P.find(p=>p.k===S.b);
  const wart=p=>(avg?dz(val(p)):p[k])+(k==='att'||k==='rec'?'%':''),pod=top.length>=3;
- const podium=pod?`<div class="podium">${[1,0,2].map(i=>{const p=top[i];return `<button class="schodek m${i+1}" onclick="${gracz_(p.t,p.n)}">${koszulka(nrZaw(p.t,p.n)??p.rows?.at(-1).jersey_number,p.n,team(p.t),i?56:78)}<b class="d text-lg sm:text-2xl leading-tight">${p.n}</b><span class="text-xs">${kl(p.t,22)}</span><div class="blok">${wart(p)}<small>${i+1}. miejsce</small></div></button>`}).join('')}</div>`:'';
+ const podium=pod?`<div class="podium">${[1,0,2].map(i=>{const p=top[i];return `<button class="schodek m${i+1}" onclick="${gracz_(p.t,p.n)}">${koszulka(nrZaw(p.t,p.n)??p.rows?.at(-1).jersey_number,p.n,p.t,i?56:78)}<b class="d text-lg sm:text-2xl leading-tight">${p.n}</b><span class="text-xs">${kl(p.t,22)}</span><div class="blok">${wart(p)}<small>${i+1}. miejsce</small></div></button>`}).join('')}</div>`:'';
  return `<div class="row">${C.map((c,i)=>btn(c[1],`S.cat=${i}`,S.cat===i)).join('')}</div><div class="row">${count?btn('Średnio na set','S.avg=true',S.avg)+btn('Razem','S.avg=false',!S.avg):''}${sel(S.pos,'pos','Każda pozycja',[...new Set(P.map(p=>p.pos).filter(Boolean))].map(x=>[x,x]))}${sel(S.fc,'fc','Każdy klub',S.teams.map(t=>[t.name,t.short_name]))}</div>
  <div class="card">${podium}${top.slice(pod?3:0).map((p,i)=>`<div class="flex gap-3 items-center py-2 border-b border-white/10"><b class="d text-amber-400 w-5">${i+(pod?4:1)}</b>${herb(p.t,28)}<span class="mr-auto">${osoba(p.t,p.n)}</span><b class="m">${wart(p)}</b></div>`).join('')||(pod?'':'Brak zawodników dla tych filtrów.')}<p class="text-xs text-slate-400 mt-2">${note}</p></div>${k==='mvp'?'':info}${druzynaKolejki()}
  <div class="card"><b class="d text-xl">Porównaj 2 zawodników</b><div class="grid grid-cols-2 gap-2 my-2">${sel(S.a,'a','Pierwszy',who)}${sel(S.b,'b','Drugi',who)}</div>${a&&b?[['Pkt na set','pts',1],['Atak %','att'],['Bloki na set','blk',1],['Asy na set','ace',1],['Przyjęcie %','rec']].map(([l,f,per])=>{const v=[a,b].map(p=>per?+(p[f]/p.sets).toFixed(2):p[f]),mx=Math.max(...v,.01);return `<div class="flex justify-between text-sm mt-2"><b>${String(v[0]).replace('.',',')}</b><span>${l}</span><b>${String(v[1]).replace('.',',')}</b></div><div class="grid grid-cols-2 gap-1"><div class="flex justify-end"><div class="bar bg-amber-400" style="width:${100*v[0]/mx}%"></div></div><div class="bar bg-emerald-500" style="width:${100*v[1]/mx}%"></div></div>`}).join(''):''}</div>`+clubs;
@@ -531,12 +547,11 @@ pobierzDruzyny();setInterval(pobierzDruzyny,1800000);
 function druzynaKolejki(){
  const R=Object.keys(S.druzyny).map(Number).sort((a,b)=>a-b),r=R.includes(S.dk)?S.dk:R.at(-1);
  if(!r)return '';
- const{url,sklad}=S.druzyny[r],kto=(i,t)=>{const z={...sklad[i],imie:nazwisko(sklad[i].imie)},m=S.matches.find(m=>m.round===r&&[m.home_team,m.away_team].includes(z.klub)),x=S.stats.find(s=>s.match_id===m?.id&&s.team_name===z.klub&&s.player_name===z.imie);
-  return `<button class="gwiazda" onclick="${gracz_(z.klub,z.imie)}">${koszulka(z.numer,z.imie,t||team(z.klub),54)}<span>${samoNazwisko(z.imie)}</span><span>${team(z.klub).short_name}${x&&i%7&&i%7<6?`, ${x.points_total} pkt`:''}</span></button>`};
- const bialy={primary_color:'#FFFFFF',secondary_color:'#111111'};
+ const{url,sklad}=S.druzyny[r],kto=i=>{const z={...sklad[i],imie:nazwisko(sklad[i].imie)},m=S.matches.find(m=>m.round===r&&[m.home_team,m.away_team].includes(z.klub)),x=S.stats.find(s=>s.match_id===m?.id&&s.team_name===z.klub&&s.player_name===z.imie);
+  return `<button class="gwiazda" onclick="${gracz_(z.klub,z.imie)}">${koszulka(z.numer,z.imie,z.klub,54,i%7===6)}<span>${samoNazwisko(z.imie)}</span><span>${team(z.klub).short_name}${x&&i%7&&i%7<6?`, ${x.points_total} pkt`:''}</span></button>`};
  return `<div class="card"><div class="flex items-center justify-between gap-2"><b class="d text-xl">Drużyna kolejki</b><select aria-label="Kolejka" onchange="S.dk=+this.value;draw()">${R.map(x=>`<option value="${x}" ${x===r?'selected':''}>Kolejka ${x}</option>`).join('')}</select></div>
- <div class="hala mt-3"><div class="court"><div class="net" aria-hidden="true" style="margin-top:0"><i></i><i></i><b></b><b></b></div><div class="szostka">${[1,2,3,4,5,0].map(i=>kto(i)).join('')}</div></div></div><div class="flex justify-center items-center gap-3 mb-3"><span class="text-sm text-slate-300">Libero</span>${kto(6,bialy)}</div>
- <b class="d text-lg">Rezerwowi</b><div class="grid grid-cols-4 sm:grid-cols-7 gap-y-3 gap-x-1 mt-2">${[7,8,9,10,11,12].map(i=>kto(i)).join('')}${kto(13,bialy)}</div>
+ <div class="hala mt-3"><div class="court"><div class="net" aria-hidden="true" style="margin-top:0"><i></i><i></i><b></b><b></b></div><div class="szostka">${[1,2,3,4,5,0].map(i=>kto(i)).join('')}</div></div></div><div class="flex justify-center items-center gap-3 mb-3"><span class="text-sm text-slate-300">Libero</span>${kto(6)}</div>
+ <b class="d text-lg">Rezerwowi</b><div class="grid grid-cols-4 sm:grid-cols-7 gap-y-3 gap-x-1 mt-2">${[7,8,9,10,11,12].map(i=>kto(i)).join('')}${kto(13)}</div>
  <p class="text-xs text-slate-400 mt-3">Wybór redakcji ligi: <a class="underline underline-offset-4" target="_blank" rel="noopener" href="${url}">${r}. kolejka na tauronliga.pl</a></p></div>`;
 }
 
