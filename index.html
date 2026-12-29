@@ -143,6 +143,11 @@ h1,h2,.d{text-wrap:balance}p{text-wrap:pretty}
 @media(hover:hover){.kafel{transition:transform .15s,border-color .15s}.kafel:hover{transform:translateY(-3px);border-color:#FF7A2E}}
 @media(hover:hover){article[tabindex]:hover{border-color:#F59E0B88}}
 @media(min-width:900px){.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}}
+/* lista klubów z herbami na górnym pasku */
+#favl{position:absolute;z-index:5;right:0;top:52px;width:236px;margin:0;padding:8px;display:grid;grid-template-columns:1fr 1fr;gap:2px;box-shadow:0 16px 40px #0007}
+.klubik{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 10px;border-radius:10px;font-size:14px;font-weight:600}
+.klubik[aria-selected=true]{background:#FF7A2E;color:#061A3A}.klubik.caly{grid-column:1/-1}
+@media(hover:hover){.klubik:not([aria-selected=true]):hover{background:#7F97BF40}}
 /* ekran ustawień */
 .motywy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
 .probka{padding:8px 8px 10px;border-radius:14px;border:2px solid #7F97BF66;font-size:13px;font-weight:600}
@@ -196,7 +201,7 @@ h1,h2,.d{text-wrap:balance}p{text-wrap:pretty}
    <div class="text-xs font-sans font-normal text-slate-400 flex items-center gap-1"><i id="led" class="w-2 h-2 rounded-full shrink-0 bg-slate-500"></i><span id="cd">Łączenie…</span></div></div>
   <button class="pill" aria-label="Odśwież" onclick="load('all')"><i data-lucide="refresh-cw"></i></button>
   <button class="pill" aria-label="Szukaj" onclick="$('so').classList.toggle('hidden');$('sq').focus()"><i data-lucide="search"></i></button>
-  <select id="fav" aria-label="Ulubiony klub" class="w-20 text-sm max-sm:hidden" onchange="ulubiony(this.value)"></select>
+  <div id="favw" class="relative max-sm:hidden"><button id="fav" class="pill" aria-label="Ulubiony klub" aria-haspopup="listbox" aria-expanded="false" onclick="listaKlubow()"></button><div id="favl" class="card hidden" role="listbox" aria-label="Kluby"></div></div>
   <button class="pill" aria-label="Ustawienia" onclick="S.tab==='ustawienia'?back('mecze'):go('ustawienia')"><i data-lucide="settings"></i></button>
  </div>
  <div id="so" class="hidden max-w-5xl mx-auto pt-2"><input id="sq" class="w-full" aria-label="Szukaj klubu lub zawodnika" placeholder="Szukaj klubu lub zawodnika" oninput="search(this.value)"><div id="sr" class="max-h-64 overflow-auto"></div></div>
@@ -556,7 +561,10 @@ function gracz(){
 }
 
 /* ---------- mój klub ---------- */
-function ulubiony(n){localStorage.fav=n;draw()}
+function ulubiony(n){localStorage.fav=n;listaKlubow(false);draw()}
+function listaKlubow(on=$('favl').classList.contains('hidden')){$('favl').classList.toggle('hidden',!on);$('fav').setAttribute('aria-expanded',on)}
+addEventListener('click',e=>{if(!$('favw').contains(e.target))listaKlubow(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('fav').getAttribute('aria-expanded')==='true'){listaKlubow(false);$('fav').focus()}});
 function moj(){
  if(!S.ready)return empty('Wczytuję…');
  const t=S.teams.find(x=>x.name===localStorage.fav);
@@ -613,7 +621,9 @@ function draw(){
  const sc=()=>document.querySelectorAll('#app .row,#app .overflow-x-auto'),x=same?[...sc()].map(e=>e.scrollLeft):[];
  $('app').innerHTML=baner()+(S.player?gracz():S.tab==='ustawienia'?ustawienia():TABS.find(t=>t[0]===S.tab)[3]());
  $('nav').innerHTML=TABS.map(([k,l,i])=>`<button class="min-h-[56px] gap-1 rounded-2xl text-xs flex flex-col items-center justify-center ${S.tab===k?'bg-amber-500 text-black font-bold':''}" ${S.tab===k?'aria-current="page"':''} onclick="go('${k}')"><i data-lucide="${i}"></i>${l}</button>`).join('');
- if(document.activeElement!==$('fav'))$('fav').innerHTML='<option value="">★ Klub</option>'+S.teams.map(t=>`<option value="${t.name}" ${t.name===localStorage.fav?'selected':''}>${t.short_name}</option>`).join('');
+ const f=S.teams.find(t=>t.name===localStorage.fav);
+ $('fav').innerHTML=(f?herb(f.name,26)+f.short_name:'★ Klub')+'<i data-lucide="chevron-down"></i>';
+ $('favl').innerHTML=[...S.teams].sort((a,b)=>a.short_name.localeCompare(b.short_name,'pl')).map(t=>`<button class="klubik" role="option" title="${t.name}" aria-selected="${t===f}" onclick="ulubiony('${t.name}')">${herb(t.name,28)}${t.short_name}</button>`).join('')+(f?`<button class="klubik caly justify-center" onclick="ulubiony('')">Bez ulubionego</button>`:'');
  sc().forEach((e,i)=>e.scrollLeft=x[i]||0);
  if(!same){const row=document.querySelector('[data-rounds]'),b=row&&[...row.children].find(e=>e.classList.contains('on')||/Kolejka/.test(e.textContent));if(b)row.scrollLeft=b.offsetLeft-row.offsetLeft-60}
  if(!same&&localStorage.animacje!=='0')$('app').animate([{opacity:0},{opacity:1}],220);
