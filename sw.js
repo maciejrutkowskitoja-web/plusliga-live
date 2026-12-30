@@ -1,7 +1,7 @@
 /* PlusLiga Live Pro: otwieranie aplikacji bez internetu. Dane meczów trzyma sama aplikacja. */
 const CACHE = 'plusliga-2';
 const PLIKI = [
-  './', 'hala.webp', 'ikona-192.png',
+  './', 'hala.webp', 'ikona-192.png', 'jezyki.js?v=1',
   'https://cdn.tailwindcss.com/3.4.17',
   'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js',
   'https://cdn.jsdelivr.net/npm/lucide@0.453.0/dist/umd/lucide.min.js',
@@ -42,5 +42,5 @@ self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET') return;
   if (e.request.mode === 'navigate' && u.origin === location.origin) e.respondWith(strona(e.request));
-  else if (STALE.includes(u.host) || u.origin === location.origin && /\.(webp|png)$/.test(u.pathname)) e.respondWith(biblioteka(e.request));
+  else if (STALE.includes(u.host) || u.origin === location.origin && /\.(webp|png|js)$/.test(u.pathname)) e.respondWith(biblioteka(e.request));
 });
