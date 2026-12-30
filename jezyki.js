@@ -152,9 +152,9 @@ Liczba przy klubie to wygrane mecze w serii. {}.~The number next to a club shows
 {}. {}, wygrane mecze: {#}~{}. {}, wins: {#}~{}. {}, Siege: {#}~{}. {}, victorias: {#}
 Pary według obecnej tabeli. Zmieniają się po każdej kolejce.~Pairings based on the current table. They change after every round.~Paarungen nach aktueller Tabelle. Sie ändern sich nach jedem Spieltag.~Cruces según la tabla actual. Cambian después de cada jornada.
 wynik~score~Ergebnis~resultado
-Małe punkty i forma nie są symulowane.~Rally points and form are not simulated.~Ballpunkte und Form werden nicht simuliert.~Los tantos y la forma no se simulan.
+Małe punkty i forma nie są symulowane.~Points won and form are not simulated.~Ballpunkte und Form werden nicht simuliert.~Los tantos y la forma no se simulan.
 Wyczyść wyniki~Clear scores~Ergebnisse löschen~Borrar resultados
-Małe pkt~Rally pts~Ballpunkte~Tantos
+Małe pkt~Points won~Ballpunkte~Tantos
 Złoty: play-off (1–8). Czerwony: spadek. M – mecze, Z – zwycięstwa, P – porażki.~Gold: play-offs (1–8). Red: relegation. MP – matches played, W – wins, L – losses.~Gold: Play-offs (1–8). Rot: Abstieg. Sp. – Spiele, S – Siege, N – Niederlagen.~Dorado: play-off (1–8). Rojo: descenso. PJ – partidos jugados, V – victorias, D – derrotas.
 +/- – punkty minus błędy. Indeks – punkty plus +/-. As/Bł – asy i błędy zagrywki. Poz% i Perf% – przyjęcie pozytywne i perfekcyjne. • – pierwszy skład.~+/- – points minus errors. Index – points plus +/-. Ace/Err – aces and serve errors. Pos% and Perf% – positive and perfect reception. • – starting line-up.~+/- – Punkte minus Fehler. Index – Punkte plus +/-. Ass/F. – Asse und Aufschlagfehler. Pos% und Perf% – positive und perfekte Annahme. • – Startaufstellung.~+/- – puntos menos errores. Índice – puntos más +/-. Ace/Err. – aces y errores de saque. Pos% y Perf% – recepción positiva y perfecta. • – alineación inicial.
 As/Bł – asy i błędy zagrywki.~Ace/Err – aces and serve errors.~Ass/F. – Asse und Aufschlagfehler.~Ace/Err. – aces y errores de saque.
