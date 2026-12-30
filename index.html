@@ -148,6 +148,9 @@ h1,h2,.d{text-wrap:balance}p{text-wrap:pretty}
 .klubik{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 10px;border-radius:10px;font-size:14px;font-weight:600}
 .klubik[aria-selected=true]{background:#FF7A2E;color:#061A3A}.klubik.caly{grid-column:1/-1}
 @media(hover:hover){.klubik:not([aria-selected=true]):hover{background:#7F97BF40}}
+/* forma: pięć kropek zawsze w jednym rzędzie */
+.forma{display:inline-flex;gap:2px;vertical-align:middle}.forma i{flex:none;width:18px;height:18px;border-radius:50%;font:600 11px/18px Inter,sans-serif;text-align:center}
+[data-tekst="2"] .forma,[data-tekst="3"] .forma{gap:1px}[data-tekst="2"] .forma i,[data-tekst="3"] .forma i{width:15px;height:15px;font-size:10px;line-height:15px}
 /* ekran ustawień */
 .motywy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
 .probka{padding:8px 8px 10px;border-radius:14px;border:2px solid #7F97BF66;font-size:13px;font-weight:600}
@@ -482,7 +485,7 @@ function clubStats(n){
   c.streak=w?Math.max(c.streak,0)+1:Math.min(c.streak,0)-1});
  return c;
 }
-const form=f=>[...(f||'')].map(x=>`<i class="inline-block w-5 h-5 rounded-full not-italic text-xs text-center leading-5 ${x==='W'?'bg-emerald-600':'bg-red-600'}">${x==='W'?'Z':'P'}</i>`).join(' ');
+const form=f=>`<span class="forma">${[...(f||'')].map(x=>`<i class="${x==='W'?'bg-emerald-600':'bg-red-600'}">${x==='W'?'Z':'P'}</i>`).join('')}</span>`;
 const streak=n=>n?`${Math.abs(n)} ${n>0?'Z':'P'}`:'–';
 function duel(names){
  const v=names.map(n=>({s:S.standings.find(x=>x.team_name===n)||{},c:clubStats(n)}));
