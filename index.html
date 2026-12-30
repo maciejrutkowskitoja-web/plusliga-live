@@ -151,6 +151,8 @@ h1,h2,.d{text-wrap:balance}p{text-wrap:pretty}
 /* forma: pięć kropek zawsze w jednym rzędzie */
 .forma{display:inline-flex;gap:2px;vertical-align:middle}.forma i{flex:none;width:18px;height:18px;border-radius:50%;font:600 11px/18px Inter,sans-serif;text-align:center}
 [data-tekst="2"] .forma,[data-tekst="3"] .forma{gap:1px}[data-tekst="2"] .forma i,[data-tekst="3"] .forma i{width:15px;height:15px;font-size:10px;line-height:15px}
+/* nazwa klubu: gdy przy dużym tekście brakuje miejsca, następny element schodzi niżej */
+.nazwa{flex:1 1 0;min-width:min-content}
 /* ekran ustawień */
 .motywy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
 .probka{padding:8px 8px 10px;border-radius:14px;border:2px solid #7F97BF66;font-size:13px;font-weight:600}
@@ -617,7 +619,7 @@ function moj(){
  const days=nx&&Math.round((new Date(dayKey(nx.match_date))-new Date(dayKey()))/864e5);
  const P=players().filter(p=>p.t===t.name),got=coverage().by[t.name].got||1,best=(l,k,f,v)=>{const p=P.filter(f).sort((a,b)=>v(b)-v(a))[0];return p?`<div class="flex gap-3 py-2 border-b border-white/10"><span class="text-slate-400 w-28 shrink-0">${l}</span><span class="mr-auto">${osoba(p.t,p.n)}</span><b class="m">${k(p)}</b></div>`:''};
  const reg=p=>p.rows.length>=got/2,ps=k=>[p=>(p[k]/p.sets).toFixed(2),reg,p=>p[k]/p.sets],A=awards(players()).filter(x=>x.t===t.name).sort((a,b)=>b.mvp-a.mvp)[0];
- return `<div class="card" style="border-top:5px solid ${t.primary_color}"><div class="flex items-center gap-3">${herb(t.name,64)}<b class="d text-2xl sm:text-3xl leading-tight mr-auto">${t.name}</b><button class="pill" onclick="ulubiony('')">Zmień</button></div>${s?`<div class="grid grid-cols-3 gap-2 mt-3">${kafel('Miejsce',s.position)}${kafel('Punkty',s.points)}${kafel('Seria',streak(c.streak))}</div><div class="mt-3 text-sm">Forma: ${form(s.form)}</div>`:''}</div>
+ return `<div class="card" style="border-top:5px solid ${t.primary_color}"><div class="flex flex-wrap items-center gap-3">${herb(t.name,64)}<b class="nazwa d text-2xl sm:text-3xl leading-tight">${t.name}</b><button class="pill" onclick="ulubiony('')">Zmień</button></div>${s?`<div class="grid grid-cols-3 gap-2 mt-3">${kafel('Miejsce',s.position)}${kafel('Punkty',s.points)}${kafel('Seria',streak(c.streak))}</div><div class="mt-3 text-sm">Forma: ${form(s.form)}</div>`:''}</div>
  ${nx?`<h2 class="d text-lg font-extrabold px-1 mb-2 text-amber-400">${live?'Gra teraz':days<=0?'Najbliższy mecz: dziś':days===1?'Najbliższy mecz: jutro':`Najbliższy mecz za ${days} dni`}</h2>${card(nx)}${live?'':duel([nx.home_team,nx.away_team])}`:''}
  <div class="grid2"><div>${fin[0]?`<h2 class="d text-lg font-extrabold px-1 mb-2">Ostatni mecz</h2>${card(fin[0])}`:''}</div>
  <div>${s?`<h2 class="d text-lg font-extrabold px-1 mb-2">Sytuacja w tabeli</h2><div class="card"><table><tr><th class="fix">Klub</th><th>M</th><th>Pkt</th><th>Z-P</th></tr>${T.slice(from,from+5).map(x=>`<tr class="${x===s?'text-amber-300':''}"><td class="fix"><span class="inline-block w-6 text-slate-400">${x.position}</span>${kl(x.team_name)}</td><td>${x.matches_played}</td><td><b>${x.points}</b></td><td>${x.wins}-${x.losses}</td></tr>`).join('')}</table></div>`:''}</div></div>
@@ -633,7 +635,7 @@ function kluby(){
  const year=new Date().getFullYear(),R=S.rosters.filter(r=>r.team_name===t.name),M=S.matches.filter(m=>[m.home_team,m.away_team].includes(t.name));
  const cols=[['Nr',r=>r.jersey_number],['Zawodnik',r=>osoba(r.team_name,r.player_name),1],['Pozycja',r=>r.position],['cm',r=>r.height_cm],['Wiek',r=>r.birth_year&&year-r.birth_year],['Kraj',r=>r.nationality]].filter(([,f])=>R.some(r=>f(r)!=null));
  const s=S.standings.find(x=>x.team_name===t.name);
- return `<div class="row"><button class="pill" onclick="back('kluby')">Wróć</button></div><div class="card" style="border-top:5px solid ${t.primary_color}"><div class="flex items-center gap-4 mb-3">${herb(t.name,84)}<b class="d text-3xl leading-tight">${t.name}</b></div><div class="text-sm">Miasto: ${t.city||'–'}<br>Hala: ${t.arena||'–'}<br>Trener: ${t.coach||'–'}</div>${s?`<div class="text-sm mt-2">Miejsce ${s.position}, ${s.points} pkt ${form(s.form)}</div>`:''}</div>
+ return `<div class="row"><button class="pill" onclick="back('kluby')">Wróć</button></div><div class="card" style="border-top:5px solid ${t.primary_color}"><div class="flex flex-wrap items-center gap-4 mb-3">${herb(t.name,84)}<b class="nazwa d text-3xl leading-tight">${t.name}</b></div><div class="text-sm">Miasto: ${t.city||'–'}<br>Hala: ${t.arena||'–'}<br>Trener: ${t.coach||'–'}</div>${s?`<div class="text-sm mt-2">Miejsce ${s.position}, ${s.points} pkt ${form(s.form)}</div>`:''}</div>
  <div class="grid2"><div><b>Najbliższe mecze</b>${M.filter(m=>m.status!=='FINISHED').slice(0,3).map(m=>card(m)).join('')||empty('Brak zaplanowanych meczów.')}</div><div><b>Ostatnie wyniki</b>${M.filter(m=>m.status==='FINISHED').slice(-3).reverse().map(m=>card(m)).join('')||empty('Brak wyników.')}</div></div>
  <div class="card overflow-x-auto"><b class="d text-xl">Skład</b><table><tr>${cols.map(c=>`<th class="${c[2]?'fix':''}">${c[0]}</th>`).join('')}</tr>${R.map(r=>`<tr>${cols.map(([,f,x])=>`<td class="${x?'fix':''}">${f(r)??'–'}</td>`).join('')}</tr>`).join('')}</table></div>`;
 }
