@@ -18,7 +18,7 @@ function wyglad(){
 }
 wyglad();matchMedia('(prefers-color-scheme: light)').addEventListener('change',wyglad);
 </script>
-<script src="jezyki.js?v=2"></script>
+<script src="jezyki.js?v=3"></script>
 <title>TAURON Liga Mężczyzn LIVE PRO</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#061A3A">
@@ -149,8 +149,10 @@ h1,h2,.d{text-wrap:balance}p{text-wrap:pretty}
 .klubik{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 10px;border-radius:10px;font-size:14px;font-weight:600}
 .klubik[aria-selected=true]{background:#FF7A2E;color:#061A3A}.klubik.caly{grid-column:1/-1}
 @media(hover:hover){.klubik:not([aria-selected=true]):hover{background:#7F97BF40}}
+/* odstęp od krawędzi pola; Tailwind go zeruje */
+:is(#app,header) :is(select,input){padding:0 12px}
 /* forma: pięć kropek zawsze w jednym rzędzie */
-.forma{display:inline-flex;gap:2px;vertical-align:middle}.forma i{flex:none;width:18px;height:18px;border-radius:50%;font:600 11px/18px Inter,sans-serif;text-align:center}
+.forma{display:inline-flex;gap:2px;vertical-align:middle}.forma i{flex:none;width:18px;height:18px;border-radius:50%;font:600 11px/18px Inter,sans-serif;text-align:center;color:#fff}
 [data-tekst="2"] .forma,[data-tekst="3"] .forma{gap:1px}[data-tekst="2"] .forma i,[data-tekst="3"] .forma i{width:15px;height:15px;font-size:10px;line-height:15px}
 @media(max-width:340px){.liga{overflow-x:auto}}
 /* nazwa klubu: gdy przy dużym tekście brakuje miejsca, następny element schodzi niżej */
