@@ -378,6 +378,10 @@ function route(){
  draw();scrollTo(0,0);if(S.match&&S.ready)load();
 }
 addEventListener('hashchange',route);
+/* ekran startowy z ustawień: po włączeniu aplikacji i po powrocie do niej po pół godzinie; linki do meczu, klubu i gracza zostają */
+function naStart(){const s=localStorage.start;if(TABS.some(x=>x[0]===s)&&!/^#(mecz|klub|gracz)\//.test(location.hash))history.replaceState(null,'','#'+s)}
+let ukryta=0;
+addEventListener('visibilitychange',()=>{if(document.hidden)ukryta=Date.now();else if(ukryta&&Date.now()-ukryta>18e5){const h=location.hash;naStart();if(h!==location.hash)route()}});
 
 /* ---------- mecze ---------- */
 function card(m){
@@ -688,7 +692,7 @@ async function install(){
 if(!db)failed=true;
 baza.get().then(c=>{
  if(c?.matches?.length&&c.teams?.length&&!S.ready){POLA.forEach(k=>S[k]=c[k]);savedAt=c.savedAt;S.ready=true;S.matches.forEach(m=>{prev[m.id]=JSON.stringify([m.home_sets,m.away_sets,m.current_set_points?.home,m.current_set_points?.away])})}
- route();load(true);
+ naStart();route();load(true);
 });
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
