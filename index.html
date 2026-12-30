@@ -226,6 +226,9 @@ let weszli='',last='',net=false,savedAt=0,prev={},flash={},busy=false,again=fals
 /* ---------- skróty klubów (od miast), można je tu dowolnie zmieniać ---------- */
 const SKROTY={'BOGDANKA LUK Lublin':'LBN','Aluron CMC Warta Zawiercie':'ZAW','ZAKSA Kędzierzyn-Koźle':'KED','PGE Projekt Warszawa':'WAW','Asseco Resovia Rzeszów':'RZE','PGE GiEK Skra Bełchatów':'BEL','GKS Katowice':'KAT','Ślepsk Malow Suwałki':'SUW','Energa Indykpol AZS Olsztyn':'OLS','Energa Trefl Gdańsk':'GDA','Podziemia Kredowe ChKS Chełm':'CHE','Cuprum Stilon Gorzów':'GOR','NEONET Norwid Częstochowa':'CZE','Jastrzębie Barkom':'JAS'};
 
+/* barwy klubów według herbów i strojów, gdy w bazie jest zły kolor */
+const BARWY={LBN:'#E3A73C',WAW:'#24408E',CHE:'#17803F',GOR:'#2A9FDB'};
+
 /* oficjalne herby ze strony ligi; gdy któryś się nie wczyta, widać skrót na kolorze klubu */
 const HERBY={LBN:'724983/inline/scalecrop=100x100/4ede7c/bogdanka_luk',ZAW:'724980/inline/scalecrop=100x100/d7e7c0/aluron_cmc',KED:'724993/inline/scalecrop=100x100/416fbd/zaksa',WAW:'728192/inline/scalecrop=100x100/e8bac3/pge_projekt_warszawa-1',RZE:'724981/inline/scalecrop=100x100/2806ab/asseco_resovia',BEL:'724989/inline/scalecrop=100x100/53e6ce/pge_giek_skra',KAT:'724988/inline/scalecrop=100x100/035f7d/gks_katowice',SUW:'724992/inline/scalecrop=100x100/a2d2c3/slepsk_malow',OLS:'724986/inline/scalecrop=100x100/5ae916/energa_indykpol_azsolsztyn',GDA:'724987/inline/scalecrop=100x100/8ed289/energa_trefl_gdansk',CHE:'724984/inline/scalecrop=100x100/922a55/chks_chelm',GOR:'728510/inline/scalecrop=100x100/16b98c/stilon_gorzow',CZE:'724991/inline/scalecrop=100x100/5c2059/steam_hemarpol',JAS:'727772/inline/scalecrop=100x100/71cb1c/jastrzebie_barkom'};
 const herb=(n,s=36)=>{const t=team(n),h=HERBY[SKROTY[n]];return `<span class="herb" style="--s:${s}px;--k:${t.primary_color}" aria-hidden="true">${t.short_name}${h?`<img src="https://www.tauronliga.pl/dl/${h}.png" alt="" width="100" height="100" decoding="sync" onerror="this.remove()">`:''}</span>`};
@@ -313,7 +316,7 @@ async function load(full=false){
   const[matches,standings,teams,rosters,stats,lineups,mine]=await Promise.all([
    get('matches',q=>full?(S.up&&!all?q.gte('updated_at',new Date(new Date(S.up)-12e4).toISOString()):q).order('match_date'):q.gte('match_date',near(-12)).lte('match_date',near(12))),
    full?get('standings',q=>q.order('position')):S.standings,
-   net?S.teams:get('teams').then(x=>x.map(t=>({...t,short_name:SKROTY[t.name]||t.short_name}))),net&&!all?S.rosters:getAll('rosters').then(x=>x.filter(r=>r.team_name)),
+   net?S.teams:get('teams').then(x=>x.map(t=>({...t,short_name:SKROTY[t.name]||t.short_name,primary_color:BARWY[SKROTY[t.name]]||t.primary_color}))),net&&!all?S.rosters:getAll('rosters').then(x=>x.filter(r=>r.team_name)),
    full?statsy(all):S.stats,
    open?get('match_lineups',q=>q.eq('match_id',open)):[],
    open&&!full?get('player_match_stats',q=>q.eq('match_id',open)):null]);
