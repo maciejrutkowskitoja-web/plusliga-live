@@ -18,7 +18,7 @@ function wyglad(){
 }
 wyglad();matchMedia('(prefers-color-scheme: light)').addEventListener('change',wyglad);
 </script>
-<script src="jezyki.js?v=1"></script>
+<script src="jezyki.js?v=2"></script>
 <title>TAURON Liga Mężczyzn LIVE PRO</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#061A3A">
@@ -155,6 +155,7 @@ h1,h2,.d{text-wrap:balance}p{text-wrap:pretty}
 @media(max-width:340px){.liga{overflow-x:auto}}
 /* nazwa klubu: gdy przy dużym tekście brakuje miejsca, następny element schodzi niżej */
 .nazwa{flex:1 1 0;min-width:min-content}
+h2::first-letter{text-transform:uppercase}
 /* ekran ustawień */
 .motywy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
 .probka{padding:8px 8px 10px;border-radius:14px;border:2px solid #7F97BF66;font-size:13px;font-weight:600}
@@ -259,7 +260,7 @@ const dz=x=>x.toFixed(2).replace('.',',');
 function baner(){
  if(!S.ready||S.match||S.club||S.player)return '';
  const today=dayKey(),n=S.matches.filter(m=>dayKey(m.match_date)===today).length,nx=S.matches.find(m=>m.status!=='FINISHED'&&dayKey(m.match_date)>=today),y=new Date(S.matches[0]?.match_date||Date.now()).getFullYear();
- const b={mecze:[nx?runda(nx):'Mecze',n?`Dziś ${n} ${n===1?'mecz':n<5?'mecze':'meczów'}`:nx?'Najbliższy mecz: '+dayName(dayKey(nx.match_date)):''],tabela:['Tabela',`Sezon ${y}/${y+1}`],staty:['Statystyki','Najlepsi zawodnicy ligi'],kluby:['Kluby',`${S.teams.length} drużyn TAURON Ligi Mężczyzn`],moj:S.teams.some(t=>t.name===localStorage.fav)?0:['Mój klub','Wybierz drużynę, której kibicujesz']}[S.tab];
+ const b={mecze:[nx?runda(nx):'Mecze',n?`Dziś ${n} ${n===1?'mecz':n<5?'mecze':'meczów'}`:nx?'Najbliższy mecz: '+dayName(dayKey(nx.match_date)):''],tabela:['Tabela',`Sezon ${y}/${y+1}`],staty:['Statystyki','Najlepsi zawodnicy ligi'],kluby:['Kluby',`${S.teams.length} drużyn TAURON Ligi Mężczyzn`],moj:S.teams.some(t=>t.name===localStorage.fav)?0:['Mój klub','Wybierz klub, któremu kibicujesz']}[S.tab];
  return b?`<div class="baner"><h1 class="d text-4xl sm:text-6xl font-extrabold leading-none">${b[0]}</h1><p class="text-sm sm:text-base mt-1">${b[1]}</p></div>`:'';
 }
 
@@ -416,7 +417,7 @@ function mecze(){
  const cur=(S.matches.find(m=>m.status!=='FINISHED'&&key(m)>=today)||S.matches.at(-1))?.round;
  const pick=(l,w)=>btn(l,`S.when='${w}';S.round=null;S.all=false`,!S.round&&S.when===w);
  return `<div class="row">${pick('Najbliższe','now')}${pick('Wyniki','done')}${nLive?pick(`Na żywo (${nLive})`,'live'):''}</div>
- <div class="row" data-rounds>${[...new Set(S.matches.filter(m=>!wPO(m)).map(m=>m.round))].sort((a,b)=>a-b).map(i=>btn((i===cur?'Kolejka ':'')+i,`S.round=${S.round===i?null:i}`,S.round===i)).join('')}${po?btn('Play-Off',"S.round='PO'",S.round==='PO'):''}</div>
+ <div class="row" data-rounds>${[...new Set(S.matches.filter(m=>!wPO(m)).map(m=>m.round))].sort((a,b)=>a-b).map(i=>btn((i===cur?'Kolejka ':'')+i,`S.round=${S.round===i?null:i}`,S.round===i)).join('')}${po?btn('Play-off',"S.round='PO'",S.round==='PO'):''}</div>
  ${[...groups].map(([k,ms])=>`<h2 class="d text-lg font-extrabold mt-2 mb-2 px-1 ${k===today?'text-amber-400':'text-slate-300'}">${dayName(k)}</h2><div class="grid2">${ms.sort((a,b)=>fav(b)-fav(a)).map(m=>card(m)).join('')}</div>`).join('')}
  ${list.length?'':empty('Brak meczów. Wybierz „Wyniki” albo inną kolejkę.')}${total>list.length?btn(`Pokaż wszystkie (${total})`,'S.all=true'):''}`;
 }
@@ -440,7 +441,7 @@ function detail(){
   const named=(m.point_by_point||[]).some(s=>s.points.some(p=>p.player));if(!named)S.set=0; /* bez nazwisk w przebiegu nie da się podzielić statystyk na sety */
   const pts=(m.point_by_point||[]).find(s=>s.set===S.set)?.points||[];
   body=`${named?`<div class="row">${[0,1,2,3,4,5].map(n=>btn(n?'Set '+n:'Cały mecz',`S.set=${n}`,S.set===n)).join('')}</div>`:''}${S.set?'<p class="text-xs text-slate-400 mb-2">Dla pojedynczego seta baza zawiera punkty, asy i bloki.</p>':''}`+
-  names.map((n,i)=>`<div class="card overflow-x-auto"><b class="d text-xl kl">${herb(n,34)}${n}</b><table><tr><th class="fix">Zawodnik</th><th>Pkt</th>${S.set?'<th>Asy</th><th>Blok</th>':'<th>+/-</th><th>Index</th><th>Atak</th><th>%</th><th>Blok</th><th>As/Bł</th><th>Poz%</th><th>Perf%</th>'}</tr>${[...st[i]].sort((a,b)=>b.is_starter-a.is_starter||b.points_total-a.points_total).map(p=>{const mine=pts.filter(e=>e.player===p.player_name&&e.team===sides[i]&&['attack','block','ace'].includes(e.type));return `<tr><td class="fix">${p.jersey_number??''} ${osoba(p.team_name,p.player_name)}${p.is_starter?' •':''}</td>${S.set?`<td><b>${mine.length}</b></td><td>${mine.filter(e=>e.type==='ace').length}</td><td>${mine.filter(e=>e.type==='block').length}</td>`:`<td><b>${p.points_total}</b></td><td>${p.balance}</td><td>${p.points_total+p.balance}</td><td>${p.attack_points}/${p.attack_total}</td><td>${p.attack_pct}</td><td>${p.block_points}</td><td>${p.serve_aces}/${p.serve_errors}</td><td>${p.reception_pos_pct}</td><td>${p.reception_perf_pct}</td>`}</tr>`}).join('')}</table></div>`).join('');
+  names.map((n,i)=>`<div class="card overflow-x-auto"><b class="d text-xl kl">${herb(n,34)}${n}</b><table><tr><th class="fix">Zawodnik</th><th>Pkt</th>${S.set?'<th>Asy</th><th>Blok</th>':'<th>+/-</th><th>Indeks</th><th>Atak</th><th>%</th><th>Blok</th><th>As/Bł</th><th>Poz%</th><th>Perf%</th>'}</tr>${[...st[i]].sort((a,b)=>b.is_starter-a.is_starter||b.points_total-a.points_total).map(p=>{const mine=pts.filter(e=>e.player===p.player_name&&e.team===sides[i]&&['attack','block','ace'].includes(e.type));return `<tr><td class="fix">${p.jersey_number??''} ${osoba(p.team_name,p.player_name)}${p.is_starter?' •':''}</td>${S.set?`<td><b>${mine.length}</b></td><td>${mine.filter(e=>e.type==='ace').length}</td><td>${mine.filter(e=>e.type==='block').length}</td>`:`<td><b>${p.points_total}</b></td><td>${p.balance}</td><td>${p.points_total+p.balance}</td><td>${p.attack_points}/${p.attack_total}</td><td>${p.attack_pct}</td><td>${p.block_points}</td><td>${p.serve_aces}/${p.serve_errors}</td><td>${p.reception_pos_pct}</td><td>${p.reception_perf_pct}</td>`}</tr>`}).join('')}</table></div>`).join('')+(S.set?'':'<p class="text-xs text-slate-400 px-1 mb-3">+/- – punkty minus błędy. Indeks – punkty plus +/-. As/Bł – asy i błędy zagrywki. Poz% i Perf% – przyjęcie pozytywne i perfekcyjne. • – pierwszy skład.</p>');
  }
  if(S.sub==='boisko'){
   const wejscie=weszli!==m.id;weszli=m.id; /* wejście na boisko tylko po otwarciu, nie przy każdym odświeżeniu */
@@ -462,7 +463,7 @@ function detail(){
  const c=m.current_set_points||{};
  return `<div><div class="row"><button class="pill" onclick="back('mecze')">Wróć</button>${m.status!=='LIVE'?'':btn(S.sound?'Dźwięk przy punkcie: wł.':'Dźwięk przy punkcie: wył.',"S.sound=!S.sound;localStorage.sound=S.sound?1:0;S.sound&&ping()",S.sound)}</div>${transmisja(m)}
  ${m.timeouts_used||m.challenges_left?`<div class="grid grid-cols-2 gap-2 mb-3 text-xs">${sides.map((s,i)=>`<div class="card !mb-0">${kl(names[i])}<div>Przerwy ${[0,1].map(k=>k<(to.set===c.set?to[s]||0:0)?'●':'○').join(' ')}</div><div>Challenge: ${ch[s]??'–'}</div></div>`).join('')}</div>`:''}
- <div class="row">${[['sum','Podsumowanie'],['gracze','Statystyki graczy'],['boisko','Ustawienie'],['pbp','Przebieg punktowy'],['info','H2H i info']].filter(([k])=>has[k]).map(([k,l])=>btn(l,`S.sub='${k}'`,S.sub===k)).join('')}</div>${body}</div>`;
+ <div class="row">${[['sum','Podsumowanie'],['gracze','Statystyki zawodników'],['boisko','Ustawienie'],['pbp','Przebieg punktowy'],['info','Informacje']].filter(([k])=>has[k]).map(([k,l])=>btn(l,`S.sub='${k}'`,S.sub===k)).join('')}</div>${body}</div>`;
 }
 /* nagłówek meczu jak w transmisji */
 function transmisja(m){
@@ -479,7 +480,7 @@ function transmisja(m){
 }
 /* play-off: bot zapisuje rundę w competition_stage, np. "Play-Off: Ćwierćfinał (do 2 zwycięstw)" */
 const wPO=m=>/play/i.test(m.competition_stage||'');
-const runda=m=>wPO(m)?(m.competition_stage.match(/^Play-Off: ([^(]+)/i)?.[1]||'Play-Off').trim().replace(/^Mecze/,'Mecz'):'Kolejka '+m.round;
+const runda=m=>wPO(m)?(m.competition_stage.match(/^Play-Off: ([^(]+)/i)?.[1]||'Play-off').trim().replace(/^Mecze/,'Mecz'):'Kolejka '+m.round;
 /* serie: kto z kim i ile kto wygrał meczów */
 function serie(){
  const l=[];
@@ -515,7 +516,7 @@ function table_(){
   open.forEach(m=>{const r=S.sim[m.id];if(!r)return;const[h,a]=r.split(':').map(Number);[[m.home_team,h,a],[m.away_team,a,h]].forEach(([n,w,l])=>{const t=T.find(x=>x.team_name===n);if(!t)return;t.matches_played++;t.sets_won+=w;t.sets_lost+=l;if(w===3){t.wins++;t.points+=l===2?2:3}else{t.losses++;t.points+=w===2?1:0}})});
   if(open.some(m=>S.sim[m.id]))T.sort((a,b)=>b.points-a.points||b.wins-a.wins||b.sets_won/(b.sets_lost||1)-a.sets_won/(a.sets_lost||1)).forEach((t,i)=>t.position=i+1);
  }
- const tabs=`<div class="row">${[['tab','Tabela'],['sim','Symulator (co jeśli)'],['po','Drabinka Play-Off']].map(([k,l])=>btn(l,`S.view='${k}'`,S.view===k)).join('')}</div>`;
+ const tabs=`<div class="row">${[['tab','Tabela'],['sim','Symulator (co, jeśli…)'],['po','Drabinka play-off']].map(([k,l])=>btn(l,`S.view='${k}'`,S.view===k)).join('')}</div>`;
  if(S.view==='po'){
   const L=serie(),msc=n=>T.findIndex(t=>t.team_name===n)+1;
   const klub=(n,x,s)=>n?`<button class="miejsce ${n===localStorage.fav?'text-amber-300':''} ${s?.wygral&&s.wygral!==n?'opacity-50':''}" aria-label="${msc(n)}. ${n}${s?', wygrane mecze: '+s.w[n]:''}" onclick="go('klub/${S.teams.find(t=>t.name===n)?.id}')"><span class="text-xs text-slate-400 w-2 shrink-0 ${s?'max-sm:hidden':''}">${msc(n)}</span>${herb(n,28)}<b class="d text-lg leading-tight min-w-0"><span class="sm:hidden">${team(n).short_name}</span><span class="max-sm:hidden">${n}</span></b>${s?`<b class="d text-2xl ml-auto">${s.w[n]}</b>`:''}</button>`:`<div class="miejsce text-xs text-slate-300">Zwycięzca ${x}</div>`;
@@ -533,7 +534,7 @@ function table_(){
   ${L.length?`<div class="row mt-3"><button class="pill" onclick="S.round='PO';go('mecze')">Wszystkie mecze play-off</button></div><p class="text-xs text-slate-400">Liczba przy klubie to wygrane mecze w serii. ${[...new Map(L.map(s=>[s.r,s.do]))].map(([r,d])=>`${r}: do ${d} zwycięstw`).join(', ')}.</p>`:'<p class="text-xs text-slate-400 mt-3">Pary według obecnej tabeli. Zmieniają się po każdej kolejce.</p>'}`;
  }
  const sim=S.view==='sim'?`<div class="card">${open.map(m=>`<label class="flex flex-wrap justify-between items-center gap-2 text-sm py-1"><span class="flex items-center gap-2">${kl(m.home_team)} – ${kl(m.away_team)}</span><select onchange="S.sim['${m.id}']=this.value;draw()">${['','3:0','3:1','3:2','2:3','1:3','0:3'].map(v=>`<option value="${v}" ${S.sim[m.id]===v?'selected':''}>${v||'wynik'}</option>`).join('')}</select></label>`).join('')}<p class="text-xs text-slate-400">Małe punkty i forma nie są symulowane.</p>${open.some(m=>S.sim[m.id])?btn('Wyczyść wyniki','S.sim={}'):''}</div>`:'';
- return tabs+sim+`<div class="card liga"><table><tr><th class="fix">Klub</th><th>M</th><th>Pkt</th><th>Z-P</th><th>Sety</th><th class="max-sm:hidden">Małe pkt</th><th>Forma</th></tr>${T.map(t=>`<tr class="${t.team_name===localStorage.fav?'text-amber-300':''}"><td class="fix" style="border-left:4px solid ${t.position<=8?'#FFD21F':t.position===14?'#EF4444':'transparent'}"><span class="inline-block w-6 text-slate-400">${t.position}</span>${kl(t.team_name,28)}</td><td>${t.matches_played}</td><td><b>${t.points}</b></td><td>${t.wins}-${t.losses}</td><td>${t.sets_won}:${t.sets_lost}</td><td class="max-sm:hidden">${t.small_points_won??'–'}:${t.small_points_lost??'–'}</td><td>${form(t.form)}</td></tr>`).join('')}</table><p class="text-xs text-slate-400 mt-2">Złoty: Play-Off (1–8). Czerwony: spadek.</p></div>`;
+ return tabs+sim+`<div class="card liga"><table><tr><th class="fix">Klub</th><th>M</th><th>Pkt</th><th>Z-P</th><th>Sety</th><th class="max-sm:hidden">Małe pkt</th><th>Forma</th></tr>${T.map(t=>`<tr class="${t.team_name===localStorage.fav?'text-amber-300':''}"><td class="fix" style="border-left:4px solid ${t.position<=8?'#FFD21F':t.position===14?'#EF4444':'transparent'}"><span class="inline-block w-6 text-slate-400">${t.position}</span>${kl(t.team_name,28)}</td><td>${t.matches_played}</td><td><b>${t.points}</b></td><td>${t.wins}-${t.losses}</td><td>${t.sets_won}:${t.sets_lost}</td><td class="max-sm:hidden">${t.small_points_won??'–'}:${t.small_points_lost??'–'}</td><td>${form(t.form)}</td></tr>`).join('')}</table><p class="text-xs text-slate-400 mt-2">Złoty: play-off (1–8). Czerwony: spadek. M – mecze, Z – zwycięstwa, P – porażki.</p></div>`;
 }
 
 /* ---------- statystyki ---------- */
@@ -565,7 +566,7 @@ function statystyki(){
  const P=players(),C=[['pts','Punkty'],['blk','Bloki'],['ace','Asy'],['rec','Przyjęcie %'],['att','Atak %'],['mvp','Nagrody MVP']],k=C[S.cat][0],cov=coverage(),count=['pts','blk','ace'].includes(k),avg=S.avg&&count;
  const val=p=>avg?p[k]/p.sets:p[k],need=p=>cov.by[p.t]?.got||1;
  const top=(k==='mvp'?awards(P):P).filter(p=>(!S.pos||p.pos===S.pos)&&(!S.fc||p.t===S.fc)&&(k!=='att'||p.an>=3*need(p))&&(k!=='rec'||p.rn>=3*need(p))&&(!avg||p.rows.length>=need(p)/2)).sort((a,b)=>val(b)-val(a)).slice(0,10);
- const note=k==='mvp'?'Liczba meczów, w których zawodnik dostał nagrodę MVP.':k==='att'?'Zawodnicy z co najmniej 3 atakami na mecz drużyny.':k==='rec'?'Zawodnicy z co najmniej 3 przyjęciami na mecz drużyny.':avg?'Średnia na set w meczach, w których zawodnik grał. Pokazani są grający w co najmniej połowie meczów drużyny.':'Suma z meczów, które mają statystyki.';
+ const note=k==='mvp'?'Liczba meczów, w których zawodnik dostał nagrodę MVP.':k==='att'?'Zawodnicy z co najmniej 3 atakami na mecz drużyny.':k==='rec'?'Zawodnicy z co najmniej 3 przyjęciami na mecz drużyny.':avg?'Średnia na set w meczach, w których zawodnik grał. Pokazujemy tylko tych, którzy zagrali w co najmniej połowie meczów drużyny.':'Suma z meczów, które mają statystyki.';
  const low=S.teams.filter(t=>{const c=cov.by[t.name];return c.all&&c.got/c.all<.7}).map(t=>`${t.short_name} ${cov.by[t.name].got} z ${cov.by[t.name].all}`);
  const info=cov.got<cov.all?`<div class="card text-sm">Statystyki zawodników mamy z <b>${cov.got} z ${cov.all}</b> meczów.${low.length?` Najwięcej brakuje: ${low.join(', ')}.`:''}${count&&!avg?' Sumy zawodników tych klubów są przez to zaniżone.':''}</div>`:'';
  const sel=(v,key,first,opts)=>`<select aria-label="${first}" onchange="S.${key}=this.value;draw()"><option value="">${first}</option>${opts.map(([val,l])=>`<option value="${val}" ${v===val?'selected':''}>${l}</option>`).join('')}</select>`;
@@ -608,8 +609,8 @@ function gracz(){
  const rywN=m=>m.home_team===t.name?m.away_team:m.home_team,rywal=m=>team(rywN(m)).short_name;
  const wynik=m=>{const h=m.home_team===t.name,f=h?m.home_sets:m.away_sets,g=h?m.away_sets:m.home_sets;return `<span class="${f>g?'text-emerald-400':'text-red-400'}">${f}:${g}</span>`};
  return wroc+head+`<div class="card"><div class="grid grid-cols-3 sm:grid-cols-6 gap-2">${kafel('Mecze',G.length)}${kafel('Punkty',p.pts)}${kafel('Punkty na set',dz(srednia(G)))}${p.an?kafel('Atak',p.att+'%'):''}${p.rn>=10?kafel('Przyjęcie',p.rec+'%'):''}${kafel('Bloki',p.blk)}${kafel('Asy',p.ace)}${kafel('Nagrody MVP',mvp)}</div>${cov.got<cov.all?`<p class="text-xs text-slate-400 mt-2">Dane z ${cov.got} z ${cov.all} meczów klubu.</p>`:''}</div>
- ${p.pts?`<div class="card"><b class="d text-xl">Forma</b><p class="text-sm text-slate-300">${G.length>5?`W ostatnich 5 meczach ${dz(srednia(five))} punktu na set. To ${Math.abs(d)<.15?'tyle, ile zwykle':d>0?'lepiej niż średnia sezonu':'słabiej niż średnia sezonu'} (${dz(srednia(G))}).`:'Punkty w kolejnych meczach.'}</p><div class="flex items-end gap-1 h-32 mt-3" role="img" aria-label="Punkty w ostatnich meczach: ${last.map(x=>x.s.points_total).join(', ')}">${last.map(({s,m})=>`<button class="flex-1 min-w-0 flex flex-col items-center justify-end h-full" onclick="go('mecz/${m.id}')" aria-label="${rywal(m)}, ${s.points_total} pkt"><b class="text-xs">${s.points_total}</b><i class="w-full rounded-t bg-amber-500" style="height:${Math.max(75*s.points_total/mx,2)}%"></i><span class="mt-1">${herb(rywN(m),22)}</span></button>`).join('')}</div></div>`:''}
- <div class="card overflow-x-auto"><b class="d text-xl">Mecz po meczu</b><table><tr><th class="fix">Rywal</th><th>Wynik</th><th>Pkt</th><th>Atak</th><th>%</th><th>Blok</th><th>As/Bł</th><th>Przyj. %</th><th>Data</th></tr>${G.map(({s,m})=>`<tr><td class="fix"><button class="underline decoration-white/30 underline-offset-4" onclick="go('mecz/${m.id}')">${kl(rywN(m))}</button>${m.mvp===n?' <span class="text-amber-400" title="MVP meczu">★</span>':''}</td><td>${wynik(m)}</td><td><b>${s.points_total}</b></td><td>${s.attack_points}/${s.attack_total}</td><td>${s.attack_total?s.attack_pct:'–'}</td><td>${s.block_points}</td><td>${s.serve_aces}/${s.serve_errors}</td><td>${s.reception_total?s.reception_pos_pct:'–'}</td><td>${fmt(m.match_date,{day:'2-digit',month:'2-digit'})}</td></tr>`).join('')}</table>${mvp?'<p class="text-xs text-slate-400 mt-2">★ MVP meczu</p>':''}</div>`;
+ ${p.pts?`<div class="card"><b class="d text-xl">Forma</b><p class="text-sm text-slate-300">${G.length>5?`W ostatnich 5 meczach ${dz(srednia(five))} punktu na set. To ${Math.abs(d)<=.1*srednia(G)?'tyle, ile zwykle':d>0?'lepiej niż średnia sezonu':'słabiej niż średnia sezonu'} (${dz(srednia(G))}).`:'Punkty w kolejnych meczach.'}</p><div class="flex items-end gap-1 h-32 mt-3" role="img" aria-label="Punkty w ostatnich meczach: ${last.map(x=>x.s.points_total).join(', ')}">${last.map(({s,m})=>`<button class="flex-1 min-w-0 flex flex-col items-center justify-end h-full" onclick="go('mecz/${m.id}')" aria-label="${rywal(m)}, ${s.points_total} pkt"><b class="text-xs">${s.points_total}</b><i class="w-full rounded-t bg-amber-500" style="height:${Math.max(75*s.points_total/mx,2)}%"></i><span class="mt-1">${herb(rywN(m),22)}</span></button>`).join('')}</div></div>`:''}
+ <div class="card overflow-x-auto"><b class="d text-xl">Mecz po meczu</b><table><tr><th class="fix">Rywal</th><th>Wynik</th><th>Pkt</th><th>Atak</th><th>%</th><th>Blok</th><th>As/Bł</th><th>Przyj. %</th><th>Data</th></tr>${G.map(({s,m})=>`<tr><td class="fix"><button class="underline decoration-white/30 underline-offset-4" onclick="go('mecz/${m.id}')">${kl(rywN(m))}</button>${m.mvp===n?' <span class="text-amber-400" title="MVP meczu">★</span>':''}</td><td>${wynik(m)}</td><td><b>${s.points_total}</b></td><td>${s.attack_points}/${s.attack_total}</td><td>${s.attack_total?s.attack_pct:'–'}</td><td>${s.block_points}</td><td>${s.serve_aces}/${s.serve_errors}</td><td>${s.reception_total?s.reception_pos_pct:'–'}</td><td>${fmt(m.match_date,{day:'2-digit',month:'2-digit'})}</td></tr>`).join('')}</table><p class="text-xs text-slate-400 mt-2">As/Bł – asy i błędy zagrywki.</p>${mvp?'<p class="text-xs text-slate-400">★ MVP meczu</p>':''}</div>`;
 }
 
 /* ---------- mój klub ---------- */
@@ -655,7 +656,7 @@ async function odNowa(){indexedDB.deleteDatabase('plusliga');if(window.caches)fo
 function domyslne(){['motyw','tekst','animacje','start','sound'].forEach(k=>localStorage.removeItem(k));S.sound=false;wyglad();draw()}
 function ustawienia(){
  const u=(k,d)=>localStorage[k]||d,karta=(t,x)=>`<div class="card"><h2 class="d text-xl font-extrabold">${t}</h2>${x}</div>`;
- const lista=(k,d,o)=>`<select class="text-sm shrink-0 w-36 sm:w-auto" aria-label="${k}" onchange="${k==='fav'?'ulubiony(this.value)':`ustaw('${k}',this.value)`}">${o.map(([v,l])=>`<option value="${v}" ${u(k,d)===v?'selected':''}>${l}</option>`).join('')}</select>`;
+ const lista=(k,d,o)=>`<select class="text-sm shrink-0 w-36 sm:w-auto" aria-label="${{jezyk:'Język aplikacji',tekst:'Rozmiar tekstu',fav:'Ulubiony klub',start:'Ekran startowy'}[k]}" onchange="${k==='fav'?'ulubiony(this.value)':`ustaw('${k}',this.value)`}">${o.map(([v,l])=>`<option value="${v}" ${u(k,d)===v?'selected':''}>${l}</option>`).join('')}</select>`;
  const wiersz=(t,o,x)=>`<div class="opcja"><span class="min-w-0"><b>${t}</b><small>${o}</small></span>${x}</div>`;
  const przel=(t,o,on,f)=>`<button class="opcja" role="switch" aria-checked="${on}" onclick="${f}"><span class="min-w-0"><b>${t}</b><small>${o}</small></span><i class="przel"></i></button>`;
  return `<div class="max-w-2xl mx-auto"><div class="row"><button class="pill" onclick="back('mecze')">Wróć</button></div><h1 class="d text-4xl font-extrabold px-1 mb-3">Ustawienia</h1>`
@@ -691,7 +692,7 @@ addEventListener('click',e=>{if(!e.target.closest('header'))szukaj_(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape')szukaj_(false)});
 function search(q){
  q=q.toLowerCase();const w=plain(q),hit=q.length<2?[]:[...S.teams.map(t=>[t.name,`go('klub/${t.id}')`,t.name]),...S.rosters.map(r=>[`${r.player_name} (${team(r.team_name).short_name})`,gracz_(r.team_name,r.player_name),r.team_name])].filter(x=>w.every(v=>plain(x[0]).some(y=>y.startsWith(v)))).slice(0,12);
- $('sr').innerHTML=hit.map(([l,c,k])=>`<button class="pill w-full !justify-start mt-1" onclick="$('so').classList.add('hidden');${c}">${herb(k,28)}${l}</button>`).join('');
+ $('sr').innerHTML=hit.map(([l,c,k])=>`<button class="pill w-full !justify-start mt-1" onclick="$('so').classList.add('hidden');${c}">${herb(k,28)}${l}</button>`).join('')||(q.length>1?'<p class="text-sm text-slate-300 px-2 py-3">Brak wyników.</p>':'');
 }
 const icon=n=>new URL(`ikona-${n}.png`,location.href.split('#')[0]).href;
 const link=(rel,href)=>{const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)};
