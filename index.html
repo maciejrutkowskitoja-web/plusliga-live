@@ -336,9 +336,10 @@ async function load(full=false){
  finally{busy=false;nextAt=Date.now()+(failed||hot()?1e4:6e4);status_();if(again){const f=again==='quick'?false:again;again=false;load(f)}}
 }
 function status_(){
- const n=S.matches.filter(m=>m.status==='LIVE').length,up=S.matches.reduce((a,m)=>m.updated_at>a?m.updated_at:a,'');
+ const n=S.matches.filter(m=>m.status==='LIVE').length;
  $('led').className='w-2 h-2 rounded-full shrink-0 '+(failed?'bg-red-500':n?'bg-emerald-500 animate-pulse':'bg-slate-500');
- $('cd').textContent=failed?(S.ready&&savedAt?`Bez internetu, dane z ${dayKey(savedAt)===dayKey()?fmt(savedAt,HM):date(savedAt)}`:'Brak połączenia, ponawiam'):!S.ready?'Łączenie…':n?`Na żywo: ${n}`:up?`Dane z ${dayKey(up)===dayKey()?fmt(up,HM):date(up)}`:'';
+ $('cd').textContent=failed?(S.ready?'Bez internetu':'Brak połączenia, ponawiam'):!S.ready?'Łączenie…':n?`Na żywo: ${n}`:'';
+ $('cd').parentElement.classList.toggle('hidden',!$('cd').textContent);
 }
 addEventListener('online',()=>load(true));
 setInterval(()=>{if(db&&!document.hidden&&!busy&&Date.now()>=nextAt)load()},1000);
