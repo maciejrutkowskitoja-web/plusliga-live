@@ -18,6 +18,7 @@ function wyglad(){
 }
 wyglad();matchMedia('(prefers-color-scheme: light)').addEventListener('change',wyglad);
 </script>
+<script src="jezyki.js?v=1"></script>
 <title>TAURON Liga Mężczyzn LIVE PRO</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#061A3A">
@@ -357,7 +358,8 @@ const jasnosc=h=>[1,3,5].reduce((a,i,k)=>{const v=parseInt(h.substr(i,2),16)/255
 const kontrast=(a,b)=>{const[x,y]=[jasnosc(a),jasnosc(b)].sort((p,q)=>q-p);return(x+.05)/(y+.05)};
 const numer=(bg,fg)=>kontrast(bg,fg)>=3?fg:kontrast(bg,'#FFFFFF')>=3?'#FFFFFF':'#061A3A';
 const HM={hour:'2-digit',minute:'2-digit'};
-const fmt=(d,o)=>new Date(d).toLocaleString('pl-PL',{timeZone:'Europe/Warsaw',...o});
+const lok=()=>typeof JEZYKI==='undefined'?'pl-PL':JEZYKI[jezyk()][1]; /* bez pliku jezyki.js aplikacja działa po polsku */
+const fmt=(d,o)=>new Date(d).toLocaleString(lok(),{timeZone:'Europe/Warsaw',...o});
 const date=(d,o={day:'2-digit',month:'2-digit',...HM})=>fmt(d,o);
 const dayKey=(d=Date.now())=>new Date(d).toLocaleDateString('sv-SE',{timeZone:'Europe/Warsaw'});
 /* liga wpisuje północ, gdy godzina meczu nie jest jeszcze ustalona */
@@ -623,7 +625,7 @@ function moj(){
  const s=S.standings.find(x=>x.team_name===t.name),T=S.standings,i=T.indexOf(s),from=Math.max(0,Math.min(i-2,T.length-5)),c=clubStats(t.name);
  const days=nx&&Math.round((new Date(dayKey(nx.match_date))-new Date(dayKey()))/864e5);
  const P=players().filter(p=>p.t===t.name),got=coverage().by[t.name].got||1,best=(l,k,f,v)=>{const p=P.filter(f).sort((a,b)=>v(b)-v(a))[0];return p?`<div class="flex gap-3 py-2 border-b border-white/10"><span class="text-slate-400 w-28">${l}</span><span class="mr-auto">${osoba(p.t,p.n)}</span><b class="m">${k(p)}</b></div>`:''};
- const reg=p=>p.rows.length>=got/2,ps=k=>[p=>(p[k]/p.sets).toFixed(2),reg,p=>p[k]/p.sets],A=awards(players()).filter(x=>x.t===t.name).sort((a,b)=>b.mvp-a.mvp)[0];
+ const reg=p=>p.rows.length>=got/2,ps=k=>[p=>dz(p[k]/p.sets),reg,p=>p[k]/p.sets],A=awards(players()).filter(x=>x.t===t.name).sort((a,b)=>b.mvp-a.mvp)[0];
  return `<div class="card" style="border-top:5px solid ${t.primary_color}"><div class="flex flex-wrap items-center gap-3">${herb(t.name,64)}<b class="nazwa d text-2xl sm:text-3xl leading-tight">${t.name}</b><button class="pill" onclick="ulubiony('')">Zmień</button></div>${s?`<div class="grid grid-cols-3 gap-2 mt-3">${kafel('Miejsce',s.position)}${kafel('Punkty',s.points)}${kafel('Seria',streak(c.streak))}</div><div class="mt-3 text-sm">Forma: ${form(s.form)}</div>`:''}</div>
  ${nx?`<h2 class="d text-lg font-extrabold px-1 mb-2 text-amber-400">${live?'Gra teraz':days<=0?'Najbliższy mecz: dziś':days===1?'Najbliższy mecz: jutro':`Najbliższy mecz za ${days} dni`}</h2>${card(nx)}${live?'':duel([nx.home_team,nx.away_team])}`:''}
  <div class="grid2"><div>${fin[0]?`<h2 class="d text-lg font-extrabold px-1 mb-2">Ostatni mecz</h2>${card(fin[0])}`:''}</div>
@@ -646,7 +648,7 @@ function kluby(){
 }
 
 /* ---------- ustawienia: zapisane w telefonie, osobno na każdym urządzeniu ---------- */
-function ustaw(k,v){localStorage[k]=v;wyglad();draw()}
+function ustaw(k,v){localStorage[k]=v;if(k==='jezyk')tlum.ustaw();wyglad();draw()}
 function dzwiek(){S.sound=!S.sound;localStorage.sound=S.sound?1:0;if(S.sound)ping();draw()}
 async function udostepnij(b){const url=location.href.split(/[?#]/)[0];try{if(navigator.share)await navigator.share({title:document.title,url});else{await navigator.clipboard.writeText(url);b.textContent='Skopiowano link'}}catch(e){}}
 async function odNowa(){indexedDB.deleteDatabase('plusliga');if(window.caches)for(const k of await caches.keys())await caches.delete(k);location.reload()}
@@ -657,6 +659,7 @@ function ustawienia(){
  const wiersz=(t,o,x)=>`<div class="opcja"><span class="min-w-0"><b>${t}</b><small>${o}</small></span>${x}</div>`;
  const przel=(t,o,on,f)=>`<button class="opcja" role="switch" aria-checked="${on}" onclick="${f}"><span class="min-w-0"><b>${t}</b><small>${o}</small></span><i class="przel"></i></button>`;
  return `<div class="max-w-2xl mx-auto"><div class="row"><button class="pill" onclick="back('mecze')">Wróć</button></div><h1 class="d text-4xl font-extrabold px-1 mb-3">Ustawienia</h1>`
+ +(typeof JEZYKI==='undefined'?'':karta('Język',wiersz('Język aplikacji','Language · Sprache · Idioma',lista('jezyk','pl',Object.entries(JEZYKI).map(([k,x])=>[k,x[0]])))))
  +karta('Motyw',`<div class="motywy">${[['ciemny','Ciemny','#061A3A','#0D2C5C'],['jasny','Jasny','#EAF0FA','#FFFFFF']].map(([k,l,t,c])=>`<button class="probka" aria-pressed="${wybrany()===k}" onclick="ustaw('motyw','${k}')" style="--t:${t};--c:${c}"><span><i></i><i></i></span>${l}</button>`).join('')}</div>${wybrany()?'':'<p class="text-xs text-slate-400 mt-3">Teraz: automatyczny, taki jak w telefonie lub komputerze. Wyłączy się, gdy wybierzesz motyw.</p>'}`)
  +karta('Wygląd',wiersz('Rozmiar tekstu','Powiększa treść wszystkich ekranów',lista('tekst','1',[['1','Normalny'],['2','Większy'],['3','Duży']]))+przel('Animacje','Płynne przejścia i ruch na boisku',u('animacje','1')!=='0',`ustaw('animacje',${u('animacje','1')==='0'?1:0})`))
  +karta('Moja aplikacja',wiersz('Ulubiony klub','Jego mecze są pierwsze na liście',lista('fav','',[['','Nie wybrano'],...S.teams.map(t=>[t.name,t.name])]))+wiersz('Ekran startowy','Otwiera się po włączeniu aplikacji',lista('start','mecze',TABS.map(([k,l])=>[k,l])))+przel('Dźwięk przy punkcie','Gra, gdy zmieni się wynik na żywo',S.sound,'dzwiek()'))
@@ -668,7 +671,7 @@ const TABS=[['mecze','Mecze','calendar',mecze],['tabela','Tabela','trophy',table
 let view='';
 function draw(){
  const key=[S.tab,S.match,S.sub,S.club,S.player,S.view,S.ready].join(),same=key===view;view=key;
- const sc=()=>document.querySelectorAll('#app .row,#app .overflow-x-auto'),x=same?[...sc()].map(e=>e.scrollLeft):[],on=e=>e.querySelector(':scope>.on'),byl=same?[...sc()].map(e=>on(e)?.textContent):[];
+ const sc=()=>document.querySelectorAll('#app .row,#app .overflow-x-auto'),x=same?[...sc()].map(e=>e.scrollLeft):[],on=e=>e.querySelector(':scope>.on'),byl=same?[...sc()].map(e=>on(e)?.getAttribute('onclick')):[];
  $('app').innerHTML=baner()+(S.player?gracz():S.tab==='ustawienia'?ustawienia():TABS.find(t=>t[0]===S.tab)[3]());
  $('nav').innerHTML=TABS.map(([k,l,i])=>`<button class="min-h-[56px] gap-1 rounded-2xl text-xs flex flex-col items-center justify-center ${S.tab===k?'bg-amber-500 text-black font-bold':''}" ${S.tab===k?'aria-current="page"':''} onclick="go('${k}')"><i data-lucide="${i}"></i>${l}</button>`).join('');
  const f=S.teams.find(t=>t.name===localStorage.fav);
@@ -677,7 +680,7 @@ function draw(){
  sc().forEach((e,i)=>{
   e.scrollLeft=x[i]||0;
   /* świeżo wybrana zakładka ma być widoczna w całości */
-  const b=on(e);if(b&&!e.matches('[data-rounds]')&&b.textContent!==byl[i]){const l=b.offsetLeft-e.offsetLeft;e.scrollLeft=Math.max(Math.min(e.scrollLeft,l-8),l+b.offsetWidth+8-e.clientWidth)}
+  const b=on(e);if(b&&!e.matches('[data-rounds]')&&b.getAttribute('onclick')!==byl[i]){const l=b.offsetLeft-e.offsetLeft;e.scrollLeft=Math.max(Math.min(e.scrollLeft,l-8),l+b.offsetWidth+8-e.clientWidth)}
  });
  if(!same){const row=document.querySelector('[data-rounds]'),b=row&&[...row.children].find(e=>e.classList.contains('on')||/Kolejka|Play/.test(e.textContent));if(b)row.scrollLeft=b.offsetLeft-row.offsetLeft-60}
  if(!same&&localStorage.animacje!=='0')$('app').animate([{opacity:0},{opacity:1}],220);
