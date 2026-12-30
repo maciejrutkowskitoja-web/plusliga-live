@@ -35,7 +35,8 @@ Kolejka~Round~Spieltag~Jornada
 Ćwierćfinał~Quarter-final~Viertelfinale~Cuartos de final
 Półfinał~Semi-final~Halbfinale~Semifinal
 Finał~Final~Finale~Final
-Mecz o {#}. miejsce~Match for place {#}~Spiel um Platz {#}~Partido por el {#}.º puesto
+Mecz o 3. miejsce~3rd-place match~Spiel um Platz 3~Partido por el 3.er puesto
+Mecz o {#}. miejsce~{#}th-place match~Spiel um Platz {#}~Partido por el {#}.º puesto
 Najbliższy mecz: {}~Next match: {}~Nächstes Spiel: {}~Próximo partido: {}
 dziś~today~heute~hoy
 jutro~tomorrow~morgen~mañana
@@ -44,14 +45,14 @@ Dziś {#} mecze~{#} matches today~Heute {#} Spiele~Hoy {#} partidos
 Dziś {#} meczów~{#} matches today~Heute {#} Spiele~Hoy {#} partidos
 Sezon {}~Season {}~Saison {}~Temporada {}
 Najlepsi zawodnicy ligi~The league's best players~Die besten Spieler der Liga~Los mejores jugadores de la liga
-{#} drużyn TAURON Ligi Mężczyzn~{#} teams of TAURON Liga Mężczyzn~{#} Teams der TAURON Liga Mężczyzn~{#} equipos de la TAURON Liga Mężczyzn
-Wybierz drużynę, której kibicujesz~Choose the team you support~Wähle dein Team~Elige el equipo que apoyas
+{#} drużyn TAURON Ligi Mężczyzn~{#} teams in TAURON Liga Mężczyzn~{#} Teams der TAURON Liga Mężczyzn~{#} equipos de la TAURON Liga Mężczyzn
+Wybierz klub, któremu kibicujesz~Choose the club you support~Wähle deinen Klub~Elige el club que apoyas
 Najbliższe~Upcoming~Nächste~Próximos
 Wyniki~Results~Ergebnisse~Resultados
 Na żywo ({#})~Live ({#})~Live ({#})~En directo ({#})
 Na żywo: {#}~Live: {#}~Live: {#}~En directo: {#}
 Pokaż wszystkie ({#})~Show all ({#})~Alle anzeigen ({#})~Mostrar todos ({#})
-Koniec~Final~Beendet~Final
+Koniec~Finished~Beendet~Finalizado
 Czeka na wynik~Awaiting result~Ergebnis folgt~Esperando resultado
 Ostatni znany wynik~Last known score~Letzter bekannter Stand~Último resultado conocido
 Przed meczem~Upcoming~Vor dem Spiel~Por jugar
@@ -72,10 +73,10 @@ Nie ma takiego meczu.~There is no such match.~Dieses Spiel gibt es nicht.~Ese pa
 Wszystkie mecze~All matches~Alle Spiele~Todos los partidos
 Wróć~Back~Zurück~Volver
 Podsumowanie~Summary~Übersicht~Resumen
-Statystyki graczy~Player stats~Spielerstatistik~Estadísticas de jugadores
+Statystyki zawodników~Player stats~Spielerstatistik~Estadísticas de jugadores
 Ustawienie~Line-up~Aufstellung~Alineación
 Przebieg punktowy~Point by point~Punktverlauf~Punto a punto
-H2H i info~H2H and info~Duelle und Infos~Duelos e info
+Informacje~Info~Infos~Información
 Atak %~Attack %~Angriff %~Ataque %
 Bloki~Blocks~Blocks~Bloqueos
 Asy~Aces~Asse~Aces
@@ -90,7 +91,7 @@ Set {#}~Set {#}~Satz {#}~Set {#}
 Dla pojedynczego seta baza zawiera punkty, asy i bloki.~For a single set we have points, aces and blocks.~Für einzelne Sätze gibt es Punkte, Asse und Blocks.~De cada set solo hay puntos, aces y bloqueos.
 Zawodnik~Player~Spieler~Jugador
 Pkt~Pts~Pkt.~Pts.
-Index~Index~Index~Índice
+Indeks~Index~Index~Índice
 Atak~Attack~Angriff~Ataque
 Blok~Block~Block~Bloqueo
 As/Bł~Ace/Err~Ass/F.~Ace/Err.
@@ -116,10 +117,10 @@ Bezpośrednie mecze~Head-to-head matches~Direkte Duelle~Enfrentamientos directos
 W bazie nie ma innych meczów tej pary.~There are no other matches between these teams.~Es gibt keine weiteren Spiele dieser Teams.~No hay más partidos entre estos equipos.
 Dźwięk przy punkcie: wł.~Sound on each point: on~Ton bei jedem Punkt: an~Sonido en cada punto: sí
 Dźwięk przy punkcie: wył.~Sound on each point: off~Ton bei jedem Punkt: aus~Sonido en cada punto: no
-Przerwy {}~Time-outs {}~Auszeiten {}~Tiempos {}
-Miejsce: {}~Position: {}~Platz: {}~Puesto: {}
-Miejsce {}, {} pkt~Position {}, {} pts~Platz {}, {} Pkt.~Puesto {}, {} pts.
-Miejsce~Position~Platz~Puesto
+Przerwy {}~Time-outs {}~Auszeiten {}~Tiempos muertos {}
+Miejsce: {}~Place: {}~Platz: {}~Puesto: {}
+Miejsce {}, {} pkt~Place {}, {} pts~Platz {}, {} Pkt.~Puesto {}, {} pts.
+Miejsce~Place~Platz~Puesto
 Sety {#} do {#}~Sets {#} to {#}~Sätze {#} zu {#}~Sets {#} a {#}
 Razem~Total~Gesamt~Total
 Z~W~S~V
@@ -127,7 +128,7 @@ P~L~N~D
 {#} Z~{#} W~{#} S~{#} V
 {#} P~{#} L~{#} N~{#} D
 Z-P~W-L~S-N~V-D
-M~GP~Sp.~PJ
+M~MP~Sp.~PJ
 Porównanie~Comparison~Vergleich~Comparación
 U siebie~Home~Zuhause~En casa
 Na wyjeździe~Away~Auswärts~Fuera
@@ -135,8 +136,9 @@ Wyjazd~Away~Auswärts~Fuera
 Tie-breaki~Tie-breaks~Tie-Breaks~Tie-breaks
 Forma~Form~Form~Forma
 Forma:~Form:~Form:~Forma:
-Symulator (co jeśli)~Simulator (what if)~Simulator (was wäre wenn)~Simulador (y si…)
-Drabinka Play-Off~Play-off bracket~Play-off-Baum~Cuadro de play-off
+Symulator (co, jeśli…)~Simulator (what if…)~Was-wäre-wenn-Simulator~Simulador (¿y si…?)
+Play-off~Play-offs~Play-offs~Play-off
+Drabinka play-off~Play-off bracket~Play-off-Baum~Cuadro de play-off
 Ćwierćfinały~Quarter-finals~Viertelfinale~Cuartos
 Półfinały~Semi-finals~Halbfinale~Semifinales
 ĆF{#}~QF{#}~VF{#}~CF{#}
@@ -146,24 +148,26 @@ Zwycięzca {}~Winner {}~Sieger {}~Ganador {}
 🏆 Mistrz: {}~🏆 Champion: {}~🏆 Meister: {}~🏆 Campeón: {}
 Wszystkie mecze play-off~All play-off matches~Alle Play-off-Spiele~Todos los partidos de play-off
 Liczba przy klubie to wygrane mecze w serii. {}.~The number next to a club shows its wins in the series. {}.~Die Zahl neben dem Klub zeigt die Siege in der Serie. {}.~El número junto al club indica sus victorias en la serie. {}.
-{}: do {#} zwycięstw~{}: first to {#} wins~{}: bis {#} Siege~{}: a {#} victorias
+{}: do {#} zwycięstw~{}: first to {#} wins~{}: {#} Siege nötig~{}: a {#} victorias
 {}. {}, wygrane mecze: {#}~{}. {}, wins: {#}~{}. {}, Siege: {#}~{}. {}, victorias: {#}
 Pary według obecnej tabeli. Zmieniają się po każdej kolejce.~Pairings based on the current table. They change after every round.~Paarungen nach aktueller Tabelle. Sie ändern sich nach jedem Spieltag.~Cruces según la tabla actual. Cambian después de cada jornada.
 wynik~score~Ergebnis~resultado
 Małe punkty i forma nie są symulowane.~Rally points and form are not simulated.~Ballpunkte und Form werden nicht simuliert.~Los tantos y la forma no se simulan.
 Wyczyść wyniki~Clear scores~Ergebnisse löschen~Borrar resultados
 Małe pkt~Rally pts~Ballpunkte~Tantos
-Złoty: Play-Off (1–8). Czerwony: spadek.~Gold: play-offs (1–8). Red: relegation.~Gold: Play-offs (1–8). Rot: Abstieg.~Dorado: play-off (1–8). Rojo: descenso.
+Złoty: play-off (1–8). Czerwony: spadek. M – mecze, Z – zwycięstwa, P – porażki.~Gold: play-offs (1–8). Red: relegation. MP – matches played, W – wins, L – losses.~Gold: Play-offs (1–8). Rot: Abstieg. Sp. – Spiele, S – Siege, N – Niederlagen.~Dorado: play-off (1–8). Rojo: descenso. PJ – partidos jugados, V – victorias, D – derrotas.
++/- – punkty minus błędy. Indeks – punkty plus +/-. As/Bł – asy i błędy zagrywki. Poz% i Perf% – przyjęcie pozytywne i perfekcyjne. • – pierwszy skład.~+/- – points minus errors. Index – points plus +/-. Ace/Err – aces and serve errors. Pos% and Perf% – positive and perfect reception. • – starting line-up.~+/- – Punkte minus Fehler. Index – Punkte plus +/-. Ass/F. – Asse und Aufschlagfehler. Pos% und Perf% – positive und perfekte Annahme. • – Startaufstellung.~+/- – puntos menos errores. Índice – puntos más +/-. Ace/Err. – aces y errores de saque. Pos% y Perf% – recepción positiva y perfecta. • – alineación inicial.
+As/Bł – asy i błędy zagrywki.~Ace/Err – aces and serve errors.~Ass/F. – Asse und Aufschlagfehler.~Ace/Err. – aces y errores de saque.
 Bilans klubów~Club records~Klubbilanz~Balance de los clubes
 Seria~Streak~Serie~Racha
 Wygrane 3:0~3:0 wins~3:0-Siege~Victorias 3:0
 Z – zwycięstwa, P – porażki. Liczone z zakończonych meczów w bazie.~W – wins, L – losses. Based on finished matches.~S – Siege, N – Niederlagen. Aus beendeten Spielen berechnet.~V – victorias, D – derrotas. Según los partidos terminados.
 Rankingi zawodników pojawią się, gdy w bazie będą ich statystyki.~Player rankings will appear once their stats are available.~Die Spielerranglisten erscheinen, sobald Statistiken vorliegen.~Las clasificaciones de jugadores aparecerán cuando haya estadísticas.
-Nagrody MVP~MVP awards~MVP-Titel~Premios MVP
+Nagrody MVP~MVP awards~MVP-Ehrungen~Premios MVP
 Liczba meczów, w których zawodnik dostał nagrodę MVP.~Number of matches in which the player was named MVP.~Anzahl der Spiele, in denen der Spieler MVP wurde.~Partidos en los que el jugador fue elegido MVP.
-Zawodnicy z co najmniej 3 atakami na mecz drużyny.~Players with at least 3 attacks per team match.~Spieler mit mindestens 3 Angriffen pro Teamspiel.~Jugadores con al menos 3 ataques por partido del equipo.
-Zawodnicy z co najmniej 3 przyjęciami na mecz drużyny.~Players with at least 3 receptions per team match.~Spieler mit mindestens 3 Annahmen pro Teamspiel.~Jugadores con al menos 3 recepciones por partido del equipo.
-Średnia na set w meczach, w których zawodnik grał. Pokazani są grający w co najmniej połowie meczów drużyny.~Average per set in matches the player appeared in. Only players from at least half of the team's matches are shown.~Durchschnitt pro Satz in den Spielen des Spielers. Gezeigt werden Spieler mit Einsätzen in mindestens der Hälfte der Teamspiele.~Media por set en los partidos que jugó. Solo aparecen jugadores con al menos la mitad de los partidos del equipo.
+Zawodnicy z co najmniej 3 atakami na mecz drużyny.~Players with at least 3 attacks per team match.~Spieler mit mindestens 3 Angriffen pro Spiel ihres Teams.~Jugadores con al menos 3 ataques por partido del equipo.
+Zawodnicy z co najmniej 3 przyjęciami na mecz drużyny.~Players with at least 3 receptions per team match.~Spieler mit mindestens 3 Annahmen pro Spiel ihres Teams.~Jugadores con al menos 3 recepciones por partido del equipo.
+Średnia na set w meczach, w których zawodnik grał. Pokazujemy tylko tych, którzy zagrali w co najmniej połowie meczów drużyny.~Average per set in the matches a player appeared in. Only players who appeared in at least half of their team's matches are shown.~Durchschnitt pro Satz in den Spielen, in denen der Spieler eingesetzt wurde. Gezeigt werden nur Spieler, die in mindestens der Hälfte der Spiele ihres Teams dabei waren.~Media por set en los partidos que jugó. Solo aparecen los jugadores que han disputado al menos la mitad de los partidos de su equipo.
 Suma z meczów, które mają statystyki.~Total from matches with stats.~Summe aus Spielen mit Statistik.~Total de los partidos con estadísticas.
 Statystyki zawodników mamy z~We have player stats from~Spielerstatistik liegt vor für~Tenemos estadísticas de jugadores de
 {#} z {#}~{#} of {#}~{#} von {#}~{#} de {#}
@@ -173,7 +177,9 @@ Najwięcej brakuje: {}. Sumy zawodników tych klubów są przez to zaniżone.~Mo
 Najwięcej brakuje: {}.~Most are missing for: {}.~Am meisten fehlt bei: {}.~Faltan sobre todo de: {}.
 Sumy zawodników tych klubów są przez to zaniżone.~The totals of these clubs' players are therefore too low.~Die Summen dieser Spieler sind daher zu niedrig.~Por eso los totales de sus jugadores son más bajos.
 {} {#} z {#}~{} {#} of {#}~{} {#} von {#}~{} {#} de {#}
-{#}. miejsce~Place {#}~Platz {#}~{#}.º puesto
+1. miejsce~1st place~Platz 1~1.er puesto
+2. miejsce~2nd place~Platz 2~2.º puesto
+3. miejsce~3rd place~Platz 3~3.er puesto
 Średnio na set~Average per set~Schnitt pro Satz~Media por set
 Każda pozycja~Any position~Jede Position~Cualquier posición
 Każdy klub~Any club~Jeder Klub~Cualquier club
@@ -248,11 +254,11 @@ Normalny~Normal~Normal~Normal
 Większy~Larger~Größer~Más grande
 Duży~Large~Groß~Grande
 Animacje~Animations~Animationen~Animaciones
-Płynne przejścia i ruch na boisku~Smooth transitions and movement on the court~Weiche Übergänge und Bewegung auf dem Feld~Transiciones suaves y movimiento en la pista
+Płynne przejścia i ruch na boisku~Smooth transitions and movement on the court~Flüssige Übergänge und Bewegung auf dem Feld~Transiciones fluidas y movimiento en la pista
 Moja aplikacja~My app~Meine App~Mi aplicación
 Jego mecze są pierwsze na liście~Its matches come first in the list~Seine Spiele stehen oben in der Liste~Sus partidos salen primero en la lista
 Nie wybrano~Not selected~Nicht gewählt~Sin elegir
-Ekran startowy~Start screen~Startseite~Pantalla de inicio
+Ekran startowy~Start screen~Startseite~Pantalla inicial
 Otwiera się po włączeniu aplikacji~Opens when you start the app~Öffnet sich beim Start der App~Se abre al iniciar la aplicación
 Dźwięk przy punkcie~Sound on each point~Ton bei jedem Punkt~Sonido en cada punto
 Gra, gdy zmieni się wynik na żywo~Plays when a live score changes~Ertönt, wenn sich ein Live-Ergebnis ändert~Suena cuando cambia un resultado en directo
