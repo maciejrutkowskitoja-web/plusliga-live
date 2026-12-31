@@ -18,8 +18,8 @@ function wyglad(){
 }
 wyglad();matchMedia('(prefers-color-scheme: light)').addEventListener('change',wyglad);
 </script>
-<script src="jezyki2.js?v=5"></script>
-<script src="jezyki.js?v=9"></script>
+<script src="jezyki2.js?v=6"></script>
+<script src="jezyki.js?v=10"></script>
 <title>TAURON Liga Mężczyzn LIVE PRO</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#061A3A">
@@ -170,6 +170,9 @@ h2::first-letter{text-transform:uppercase}
 .opcja{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:6px 0;text-align:left;width:100%}
 .opcja+.opcja{border-top:1px solid #7F97BF40}
 .komunikat{margin-top:8px;padding:10px 12px;border-left:4px solid #FF7A2E;border-radius:10px;background:#FF7A2E24;font-size:14px;font-weight:600}.komunikat small{display:block;margin-top:4px;font-size:12px;font-weight:400;opacity:.75;overflow-wrap:anywhere}.komunikat ol{list-style:decimal;margin:6px 0 0 20px;font-weight:400}.komunikat li{margin-top:4px}
+.szansa{display:flex;align-items:center;gap:8px;margin:8px 0 2px;font-size:13px}.szansa span{flex:1;height:6px;border-radius:9px;background:#5B8DEF;overflow:hidden}.szansa i{display:block;height:100%;background:#FF7A2E;border-right:2px solid #fff}.szansa b{min-width:34px;font-weight:500;opacity:.75}.szansa b:last-child{text-align:right}.szansa .fw{font-weight:800;opacity:1}
+.slupki{display:flex;align-items:flex-end;gap:3px;margin-top:6px}.slupki div{flex:1;min-width:0;text-align:center;font-size:11px;line-height:1.35}.slupki i{display:block;border-radius:4px 4px 0 0}.slupki small{display:block;font-size:11px;min-height:15px}.slupki span{display:block;border-top:1px solid #7F97BF80;padding-top:2px;white-space:nowrap}
+.szanse td small{margin-left:4px;font-size:11px}.szanse .slupki small{margin:0}.liga .szanse td .slupki i{width:100%;margin:0}.szanse{table-layout:fixed}.szanse th{white-space:normal;hyphens:auto;overflow-wrap:anywhere;line-height:1.25;vertical-align:bottom}.szanse th:first-child{width:31%}.szanse th:last-child{width:23%}.kafle3>div{min-width:0;padding-left:4px;padding-right:4px;hyphens:auto;overflow-wrap:anywhere}.belka{display:block;height:4px;margin-top:3px;border-radius:9px;background:#7F97BF40;overflow:hidden}.belka i{display:block;height:100%;background:#FFB81F}.szanse .wiecej{white-space:normal;text-align:left;padding:10px 4px 16px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 .opcja small{display:block;font-size:12px;opacity:.75}
 .przel{flex-shrink:0;width:50px;height:30px;padding:3px;border-radius:99px;background:#7F97BF80}
 .przel::after{content:'';display:block;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s}
@@ -413,7 +416,7 @@ function card(m){
  const line=(side,n)=>`<div class="linia ${zywo?'zywo':''}">${herb(n,42)}<div class="druz min-w-0"><b class="d block text-xl leading-tight ${E&&m[side+'_sets']<3?'text-slate-400':''} ${n===localStorage.fav?'text-amber-300':''}">${n}${L&&c.serving===side?' 🏐':''}</b>${E&&!q.length?'':`<span class="partie">${E?'':`<u>#${rank(n)}</u>`}${q.map(s=>`<i class="${s[side]>s[inna[side]]?'w':''}">${s[side]}</i>`).join('')}</span>`}</div><b class="d text-4xl leading-none ${E&&m[side+'_sets']<3?'text-slate-400':''}">${m.status!=='SCHEDULED'?m[side+'_sets']:'–'}</b>${zywo?`<b class="pkt">${c[side]}</b>`:''}</div>`;
  return `<article class="card ${L?'!border-amber-500 !border-2':''} ${flash[m.id]?'flash':''} cursor-pointer" tabindex="0" role="button" onclick="open_('${m.id}')" onkeydown="if(event.key==='Enter')this.click()">
  <div class="text-xs text-slate-400 flex justify-between gap-2"><span>${runda(m)}</span><span class="${L?'text-emerald-400 font-bold':''}">${L?(failed?'Ostatni znany wynik':`LIVE${c.set?', set '+c.set:''}`):E?'Koniec':late(m)?'Czeka na wynik':tbd(m)?'godz. do ustalenia':fmt(m.match_date,HM)}</span></div>
- ${zywo?'<div class="linia zywo opis"><span></span><span></span><span>Sety</span><span>Punkty</span></div>':''}${line('home',m.home_team)}<div class="siatka"></div>${line('away',m.away_team)}
+ ${zywo?'<div class="linia zywo opis"><span></span><span></span><span>Sety</span><span>Punkty</span></div>':''}${line('home',m.home_team)}<div class="siatka"></div>${line('away',m.away_team)}${pasek(m)}
  <div class="text-xs text-slate-400">${[when(m),m.venue,m.tv_broadcast?.replace(/ /g,'\u00a0')].filter(Boolean).join(' | ')}${m.mvp?`<div class="text-amber-400">★ MVP: ${m.mvp}</div>`:''}</div></article>`;
 }
 function mecze(){
@@ -474,7 +477,7 @@ function detail(){
   body=`<div class="card text-sm">Termin: ${when(m)}<br>${czasPL(m)?czasPL(m)+'<br>':''}Hala: ${m.venue||'brak danych'}<br>Transmisja: ${m.tv_broadcast||'brak danych'}</div>${m.status==='SCHEDULED'?'':duel(names)}<b>Bezpośrednie mecze</b>${h2h.map(x=>card(x)).join('')||empty('W bazie nie ma innych meczów tej pary.')}`;
  }
  const c=m.current_set_points||{};
- return `<div><div class="row"><button class="pill" onclick="back('mecze')">Wróć</button>${m.status!=='LIVE'?'':btn(S.sound?'Dźwięk przy punkcie: wł.':'Dźwięk przy punkcie: wył.',"S.sound=!S.sound;localStorage.sound=S.sound?1:0;S.sound&&ping()",S.sound)}</div>${transmisja(m)}
+ return `<div><div class="row"><button class="pill" onclick="back('mecze')">Wróć</button>${m.status!=='LIVE'?'':btn(S.sound?'Dźwięk przy punkcie: wł.':'Dźwięk przy punkcie: wył.',"S.sound=!S.sound;localStorage.sound=S.sound?1:0;S.sound&&ping()",S.sound)}</div>${transmisja(m)}${pasek(m,true)}
  ${m.timeouts_used||m.challenges_left?`<div class="grid grid-cols-2 gap-2 mb-3 text-xs">${sides.map((s,i)=>`<div class="card !mb-0">${kl(names[i])}<div>Przerwy ${[0,1].map(k=>k<(to.set===c.set?to[s]||0:0)?'●':'○').join(' ')}</div><div>Challenge: ${ch[s]??'–'}</div></div>`).join('')}</div>`:''}
  <div class="row">${[['sum','Podsumowanie'],['gracze','Statystyki zawodników'],['boisko','Ustawienie'],['pbp','Przebieg punktowy'],['info','Informacje']].filter(([k])=>has[k]).map(([k,l])=>btn(l,`S.sub='${k}'`,S.sub===k)).join('')}</div>${body}</div>`;
 }
@@ -529,7 +532,8 @@ function table_(){
   open.forEach(m=>{const r=S.sim[m.id];if(!r)return;const[h,a]=r.split(':').map(Number);[[m.home_team,h,a],[m.away_team,a,h]].forEach(([n,w,l])=>{const t=T.find(x=>x.team_name===n);if(!t)return;t.matches_played++;t.sets_won+=w;t.sets_lost+=l;if(w===3){t.wins++;t.points+=l===2?2:3}else{t.losses++;t.points+=w===2?1:0}})});
   if(open.some(m=>S.sim[m.id]))T.sort((a,b)=>b.points-a.points||b.wins-a.wins||b.sets_won/(b.sets_lost||1)-a.sets_won/(a.sets_lost||1)).forEach((t,i)=>t.position=i+1);
  }
- const tabs=`<div class="row">${[['tab','Tabela'],['sim','Symulator (co, jeśli…)'],['po','Drabinka play-off']].map(([k,l])=>btn(l,`S.view='${k}'`,S.view===k)).join('')}</div>`;
+ const tabs=`<div class="row">${[['tab','Tabela'],['sz','Szanse'],['sim','Symulator (co, jeśli…)'],['po','Drabinka play-off']].map(([k,l])=>btn(l,`S.view='${k}'`,S.view===k)).join('')}</div>`;
+ if(S.view==='sz')return tabs+ekranSzans();
  if(S.view==='po'){
   const L=serie(),msc=n=>T.findIndex(t=>t.team_name===n)+1;
   const klub=(n,x,s)=>n?`<button class="miejsce ${n===localStorage.fav?'text-amber-300':''} ${s?.wygral&&s.wygral!==n?'opacity-50':''}" aria-label="${msc(n)}. ${n}${s?', wygrane mecze: '+s.w[n]:''}" onclick="go('klub/${S.teams.find(t=>t.name===n)?.id}')"><span class="text-xs text-slate-400 w-2 shrink-0 ${s?'max-sm:hidden':''}">${msc(n)}</span>${herb(n,28)}<b class="d text-lg leading-tight min-w-0"><span class="sm:hidden">${team(n).short_name}</span><span class="max-sm:hidden">${n}</span></b>${s?`<b class="d text-2xl ml-auto">${s.w[n]}</b>`:''}</button>`:`<div class="miejsce text-xs text-slate-300">Zwycięzca ${x}</div>`;
@@ -548,6 +552,95 @@ function table_(){
  }
  const sim=S.view==='sim'?`<div class="card">${open.map(m=>`<label class="flex flex-wrap justify-between items-center gap-2 text-sm py-1"><span class="flex items-center gap-2">${kl(m.home_team)} – ${kl(m.away_team)}</span><select onchange="S.sim['${m.id}']=this.value;draw()">${['','3:0','3:1','3:2','2:3','1:3','0:3'].map(v=>`<option value="${v}" ${S.sim[m.id]===v?'selected':''}>${v||'wynik'}</option>`).join('')}</select></label>`).join('')}<p class="text-xs text-slate-400">Małe punkty i forma nie są symulowane.</p>${open.some(m=>S.sim[m.id])?btn('Wyczyść wyniki','S.sim={}'):''}</div>`:'';
  return tabs+sim+`<div class="card liga"><table><tr><th class="fix">Klub</th><th>M</th><th>Pkt</th><th>Z-P</th><th>Sety</th><th class="max-sm:hidden">Małe pkt</th><th>Forma</th></tr>${T.map(t=>`<tr class="${t.team_name===localStorage.fav?'text-amber-300':''}"><td class="fix" style="border-left:4px solid ${t.position<=8?'#FFD21F':t.position===14?'#EF4444':'transparent'}"><span class="inline-block w-6 text-slate-400">${t.position}</span>${kl(t.team_name,28)}</td><td>${t.matches_played}</td><td><b>${t.points}</b></td><td>${t.wins}-${t.losses}</td><td>${t.sets_won}:${t.sets_lost}</td><td class="max-sm:hidden">${t.small_points_won??'–'}:${t.small_points_lost??'–'}</td><td>${form(t.form)}</td></tr>`).join('')}</table><p class="text-xs text-slate-400 mt-2">Złoty: play-off (1–8). Czerwony: spadek. M – mecze, Z – zwycięstwa, P – porażki.</p></div>`;
+}
+
+/* ---------- szanse klubów: siła z wyników setów (regresja logistyczna), potem losowanie reszty sezonu ---------- */
+const SZ={},SZN=1e4,koniecZas=()=>S.matches.filter(m=>m.status==='FINISHED'&&m.home_sets+m.away_sets>2);
+/* siła każdego klubu i przewaga własnej hali; w = wartości, C = niepewność (kowariancja) */
+function sily(M,K){
+ const n=K.length,ix=Object.fromEntries(K.map((k,i)=>[k,i])),kara=i=>i<n?2:20,w=Array(n+1).fill(0);w[n]=.1;let C;
+ for(let it=0;it<12;it++){
+  const g=w.map((v,i)=>-kara(i)*(i<n?v:v-.1)),A=w.map((_,i)=>w.map((_,j)=>i===j?kara(i):0));
+  M.forEach(m=>{const h=ix[m.home_team],a=ix[m.away_team];if(h==null||a==null)return;
+   const N=m.home_sets+m.away_sets,p=1/(1+Math.exp(w[a]-w[h]-w[n])),e=m.home_sets-N*p,q=N*p*(1-p),v=[[h,1],[a,-1],[n,1]];
+   v.forEach(([i,s])=>{g[i]+=s*e;v.forEach(([j,t])=>A[i][j]+=q*s*t)})});
+  const B=A.map((r,i)=>[...r,...r.map((_,j)=>+(i===j))]);
+  for(let i=0;i<=n;i++){const d=B[i][i];B[i]=B[i].map(v=>v/d);for(let k=0;k<=n;k++)if(k!==i){const f=B[k][i];B[k]=B[k].map((v,j)=>v-f*B[i][j])}}
+  C=B.map(r=>r.slice(n+1));w.forEach((_,i)=>w[i]+=C[i].reduce((s,c,j)=>s+c*g[j],0));
+ }
+ return{w,C,ix,n};
+}
+const wyniki5=p=>{const q=1-p;return[p**3,3*p**3*q,6*p**3*q*q,6*q**3*p*p,3*q**3*p,q**3]}; // 3:0 3:1 3:2 2:3 1:3 0:3
+/* szanse na każdy wynik meczu, uśrednione po niepewności siły */
+function prognoza(X,h,a){
+ const i=X.ix[h],j=X.ix[a],n=X.n,C=X.C;if(i==null||j==null)return null;
+ const mu=X.w[i]-X.w[j]+X.w[n],sd=Math.sqrt(C[i][i]+C[j][j]+C[n][n]-2*C[i][j]+2*C[i][n]-2*C[j][n]),o=[0,0,0,0,0,0];let W=0;
+ for(let z=-3;z<=3;z+=.25){const f=Math.exp(-z*z/2);W+=f;wyniki5(1/(1+Math.exp(-mu-z*sd))).forEach((v,k)=>o[k]+=f*v)}
+ return{w:o.map(v=>v/W),h:(o[0]+o[1]+o[2])/W};
+}
+function silyTeraz(){const M=koniecZas(),k=M.map(m=>m.id+m.home_sets+m.away_sets).join();if(SZ.k!==k){Object.keys(SZ).forEach(x=>delete SZ[x]);SZ.k=k;SZ.M=M;SZ.K=S.teams.map(t=>t.name);SZ.X=M.length>=14?sily(M,SZ.K):null}return SZ}
+/* losowanie: M = mecze, których wynik znamy; reszta fazy zasadniczej jest losowana ile razy; zwraca udział miejsc każdego klubu */
+function losuj(M,ile,korekta){
+ const K=S.teams.map(t=>t.name),X=sily(M,K),n=K.length,znane=new Set(M.map(m=>m.id)),P=Array(n).fill(0),Z=Array(n).fill(0),W=Array(n).fill(0),L=Array(n).fill(0);
+ const dodaj=(i,s,t,P,Z,W,L)=>{W[i]+=s;L[i]+=t;if(s===3){Z[i]++;P[i]+=t===2?2:3}else P[i]+=s===2?1:0};
+ const liga=S.matches.filter(m=>!wPO(m)&&X.ix[m.home_team]!=null&&X.ix[m.away_team]!=null);
+ liga.filter(m=>znane.has(m.id)).forEach(m=>{const h=X.ix[m.home_team],a=X.ix[m.away_team];dodaj(h,m.home_sets,m.away_sets,P,Z,W,L);dodaj(a,m.away_sets,m.home_sets,P,Z,W,L)});
+ if(korekta)S.standings.forEach(s=>{const i=X.ix[s.team_name];if(i!=null&&s.wins===Z[i]&&s.sets_won===W[i])P[i]=s.points}); // np. odjęte punkty
+ const R=liga.filter(m=>!znane.has(m.id)).map(m=>[X.ix[m.home_team],X.ix[m.away_team]]);
+ let ziarno=2166136261;for(const c of M.map(m=>m.id+m.home_sets+m.away_sets).join())ziarno=Math.imul(ziarno^c.charCodeAt(0),16777619);
+ const los=()=>{ziarno=ziarno+0x6D2B79F5|0;let t=Math.imul(ziarno^ziarno>>>15,1|ziarno);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+ const T=X.C.map(r=>r.map(()=>0));for(let i=0;i<=n;i++)for(let j=0;j<=i;j++){let s=X.C[i][j];for(let k=0;k<j;k++)s-=T[i][k]*T[j][k];T[i][j]=i===j?Math.sqrt(Math.max(s,0)):s/T[j][j]} // Cholesky
+ const m=K.map(()=>Array(n).fill(0)),SETY=[[3,0],[3,1],[3,2],[2,3],[1,3],[0,3]];
+ for(let r=0;r<(R.length?ile:1);r++){
+  const g=T.map(()=>Math.sqrt(-2*Math.log(1-los()))*Math.cos(6.283185307*los())),w=X.w.map((v,i)=>{for(let k=0;k<=i;k++)v+=T[i][k]*g[k];return v});
+  const p=P.slice(),z=Z.slice(),sw=W.slice(),sl=L.slice();
+  for(const[h,a]of R){const x=1/(1+Math.exp(w[a]-w[h]-w[n])),q=1-x;let u=los(),k=0;const A=x*x*x,B=q*q*q,pr=[A,3*A*q,6*A*q*q,6*B*x*x,3*B*x];while(k<5&&(u-=pr[k])>0)k++;dodaj(h,SETY[k][0],SETY[k][1],p,z,sw,sl);dodaj(a,SETY[k][1],SETY[k][0],p,z,sw,sl)}
+  const klucz=p.map((v,i)=>v*1e4+z[i]*100+Math.min(sw[i]/(sl[i]||1),90)+los()*1e-6);
+  klucz.map((_,i)=>i).sort((a,b)=>klucz[b]-klucz[a]).forEach((i,poz)=>m[i][poz]++);
+ }
+ const razem=R.length?ile:1;return{zostalo:R.length,kluby:Object.fromEntries(K.map((k,i)=>{const o=m[i].map(v=>v/razem);return[k,{o,pierwszy:o[0],po:sum8(o),spadek:o[n-1],sr:o.reduce((s,v,j)=>s+v*(j+1),0)}]}))};
+}
+const sum8=o=>o.slice(0,8).reduce((a,b)=>a+b,0);
+/* liczenie w tle, żeby ekran od razu się pokazał */
+function szanse(){
+ const Q=silyTeraz();if(!Q.X)return null;
+ if(!Q.wynik&&!Q.trwa){Q.trwa=true;setTimeout(()=>{
+  if(SZ.k!==Q.k)return;Q.wynik=losuj(Q.M,SZN,true);
+  const R=Math.max(0,...Q.M.filter(m=>!wPO(m)).map(m=>m.round)),przed=Q.M.filter(m=>!wPO(m)&&m.round<R);if(przed.length>=14)Q.przed=losuj(przed,4000).kluby;
+  /* sprawdzian: każdy z ostatnich meczów przewidziany tylko z wcześniejszych */
+  const M=Q.M,od=Math.max(42,M.length-60);Q.spr=[0,0];for(let i=od;i<M.length;i++){const p=prognoza(sily(M.slice(0,i),Q.K),M[i].home_team,M[i].away_team);if(p){Q.spr[0]++;Q.spr[1]+=(p.h>.5)===(M[i].home_sets>M[i].away_sets)}}
+  if(S.view==='sz'&&S.tab==='tabela'||S.tab==='moj')draw();
+ },60)}
+ return Q.wynik?Q:null;
+}
+function historia(){ // szansa na play-off po każdej kolejce
+ if(SZ.his)return SZ.his;const M=SZ.M.filter(m=>!wPO(m)),R=[...new Set(M.map(m=>m.round))].sort((a,b)=>a-b).filter(r=>r>=4);
+ return SZ.his=R.map((r,i)=>[r,i===R.length-1?SZ.wynik.kluby:losuj(M.filter(m=>m.round<=r),1500).kluby]);
+}
+const pct=(v,pewne)=>pewne?Math.round(v*100)+'%':v<.005?'<1%':v>.995?'>99%':Math.round(v*100)+'%';
+/* pasek przy zaplanowanym meczu */
+function pasek(m,duzy){
+ if(m.status!=='SCHEDULED')return'';const X=silyTeraz().X,p=X&&prognoza(X,m.home_team,m.away_team);if(!p)return'';
+ const h=Math.min(99,Math.max(1,Math.round(p.h*100))),a=100-h,kol=n=>S.teams.find(t=>t.name===n)?.primary_color;
+ const belka=`<div class="szansa" role="img" aria-label="Szanse na wygraną: ${team(m.home_team).short_name} ${h}%, ${team(m.away_team).short_name} ${a}%"><b class="${h>=a?'fw':''}">${h}%</b><span><i style="width:${h}%"></i></span><b class="${a>h?'fw':''}">${a}%</b></div>`;
+ if(!duzy)return belka;
+ const W=['3:0','3:1','3:2','2:3','1:3','0:3'],mx=Math.max(...p.w);
+ return `<div class="card"><h2 class="d text-xl font-extrabold">Szanse na wygraną</h2><div class="flex justify-between gap-3 text-sm mt-1"><span>${kl(m.home_team)}</span><span>${kl(m.away_team)}</span></div>${belka}<p class="text-xs text-slate-400 mt-3">Możliwe wyniki w setach, szanse w %</p>${slupki(p.w.map((v,i)=>[W[i],v,i<3?'#FF7A2E':'#5B8DEF']),mx)}<button class="pill mt-3" onclick="S.view='sz';S.szjak=true;go('tabela')">Jak to liczymy?</button></div>`;
+}
+const slupki=(D,mx=Math.max(...D.map(d=>d[1])))=>`<div class="slupki">${D.map(([l,v,c])=>`<div><small>${v<.005?'':Math.round(v*100)}</small><i style="height:${Math.max(2,Math.round(v/(mx||1)*70))}px;background:${c}"></i><span>${l}</span></div>`).join('')}</div>`;
+function ekranSzans(){
+ if(!silyTeraz().X)return empty('Za mało meczów, żeby policzyć szanse.');
+ const Q=szanse();if(!Q)return empty('Liczę szanse…');
+ const kon=!Q.wynik.zostalo,K=Object.entries(Q.wynik.kluby).sort((a,b)=>a[1].sr-b[1].sr),kolor=i=>i<8?'#FFB81F':i===K.length-1?'#EF4444':'#7F97BF';
+ const zm=(n,v)=>{const d=Q.przed&&!kon?Math.round(v*100)-Math.round(Q.przed[n].po*100):0;return Math.abs(d)<2?'':`<small class="${d>0?'text-emerald-400':'text-red-400'}">${d>0?'▲':'▼'}${Math.abs(d)}</small>`};
+ return `<div class="card liga"><h2 class="d text-xl font-extrabold">Szanse na koniec fazy zasadniczej</h2><p class="text-xs text-slate-400 mb-2">${kon?'Faza zasadnicza jest zakończona.':'Dotknij klubu, żeby zobaczyć więcej.'}</p>
+ <table class="szanse"><tr><th class="fix">Klub</th><th>1. miejsce</th><th>Play-off</th><th>Spadek</th></tr>${K.map(([n,x])=>`<tr class="${n===localStorage.fav?'text-amber-300':''}"><td class="fix"><button class="flex items-center gap-2 min-h-[44px]" aria-expanded="${S.szk===n}" onclick="S.szk=S.szk==='${n}'?'':'${n}';draw()">${herb(n,28)}<b>${team(n).short_name}</b><span class="text-slate-400">${S.szk===n?'▴':'▾'}</span></button></td><td class="${x.pierwszy<.005?'opacity-50':''}">${pct(x.pierwszy,kon)}</td><td><b>${pct(x.po,kon)}</b>${zm(n,x.po)}<span class="belka"><i style="width:${x.po*100}%"></i></span></td><td class="${x.spadek<.005?'opacity-50':x.spadek>=.3?'text-red-400 font-bold':''}">${pct(x.spadek,kon)}</td></tr>${S.szk===n?`<tr><td colspan="4" class="wiecej"><b class="nazwa">${n}</b><p class="text-xs text-slate-400 mt-2">Miejsce na koniec, szanse w %</p>${slupki(x.o.map((v,i)=>[i+1,v,kolor(i)]))}${kon?'':`<p class="text-xs text-slate-400 mt-3">Szansa na play-off po kolejnych kolejkach, w %</p>${slupki(historia().map(([r,k])=>[r,k[n].po,'#FF7A2E']),1)}`}<button class="pill mt-3" onclick="go('klub/${S.teams.find(t=>t.name===n).id}')">Strona klubu</button></td></tr>`:''}`).join('')}</table>
+ <p class="text-xs text-slate-400 mt-2">▲▼ – zmiana po ostatniej kolejce.</p></div>
+ <details class="card text-sm" ${S.szjak?'open':''} ontoggle="S.szjak=this.open"><summary class="d text-xl font-extrabold">Jak to liczymy?</summary><p class="mt-2">Z wyników setów liczymy siłę każdego klubu. Potem 10 000 razy losujemy wyniki pozostałych meczów i za każdym razem układamy końcową tabelę. Procent mówi, jak często klub kończył na danym miejscu.</p><p class="mt-2">Liczą się tylko sety i to, kto gra u siebie. Nie bierzemy pod uwagę kontuzji ani zmian w składzie. To prawdopodobieństwo, a nie pewna prognoza.</p>${Q.spr[0]>=10?`<p class="mt-2">Sprawdzian: na ostatnie ${Q.spr[0]} meczów faworyt wygrał ${Q.spr[1]} razy.</p>`:''}</details>`;
+}
+function szanseKlubu(n){
+ const Q=szanse(),x=Q?.wynik.kluby[n];if(!x||!Q.wynik.zostalo)return'';
+ return `<h2 class="d text-lg font-extrabold px-1 mb-2">Szanse klubu</h2><div class="card"><div class="grid grid-cols-3 gap-2 kafle3">${kafel('1. miejsce',pct(x.pierwszy))}${kafel('Play-off',pct(x.po))}${kafel('Spadek',pct(x.spadek))}</div><button class="pill mt-3" onclick="S.view='sz';S.szk='${n}';go('tabela')">Zobacz wszystkie kluby</button></div>`;
 }
 
 /* ---------- statystyki ---------- */
@@ -644,7 +737,7 @@ function moj(){
  ${nx?`<h2 class="d text-lg font-extrabold px-1 mb-2 text-amber-400">${live?'Gra teraz':days<=0?'Najbliższy mecz: dziś':days===1?'Najbliższy mecz: jutro':`Najbliższy mecz za ${days} dni`}</h2>${card(nx)}${live?'':duel([nx.home_team,nx.away_team])}`:''}
  <div class="grid2"><div>${fin[0]?`<h2 class="d text-lg font-extrabold px-1 mb-2">Ostatni mecz</h2>${card(fin[0])}`:''}</div>
  <div>${s?`<h2 class="d text-lg font-extrabold px-1 mb-2">Sytuacja w tabeli</h2><div class="card"><table><tr><th class="fix">Klub</th><th>M</th><th>Pkt</th><th>Z-P</th></tr>${T.slice(from,from+5).map(x=>`<tr class="${x===s?'text-amber-300':''}"><td class="fix"><span class="inline-block w-6 text-slate-400">${x.position}</span>${kl(x.team_name)}</td><td>${x.matches_played}</td><td><b>${x.points}</b></td><td>${x.wins}-${x.losses}</td></tr>`).join('')}</table></div>`:''}</div></div>
- ${P.length?`<h2 class="d text-lg font-extrabold px-1 mb-2">Liderzy klubu</h2><div class="card text-sm">${best('Punkty na set',...ps('pts'))}${best('Bloki na set',...ps('blk'))}${best('Asy na set',...ps('ace'))}${best('Atak',p=>p.att+'%',p=>p.an>=3*got,p=>p.att)}${best('Przyjęcie',p=>p.rec+'%',p=>p.rn>=3*got,p=>p.rec)}${A?`<div class="flex gap-3 py-2"><span class="text-slate-400 w-28">Nagrody MVP</span><span class="mr-auto">${osoba(A.t,A.n)}</span><b class="m">${A.mvp}</b></div>`:''}</div>`:''}
+ ${szanseKlubu(t.name)}${P.length?`<h2 class="d text-lg font-extrabold px-1 mb-2">Liderzy klubu</h2><div class="card text-sm">${best('Punkty na set',...ps('pts'))}${best('Bloki na set',...ps('blk'))}${best('Asy na set',...ps('ace'))}${best('Atak',p=>p.att+'%',p=>p.an>=3*got,p=>p.att)}${best('Przyjęcie',p=>p.rec+'%',p=>p.rn>=3*got,p=>p.rec)}${A?`<div class="flex gap-3 py-2"><span class="text-slate-400 w-28">Nagrody MVP</span><span class="mr-auto">${osoba(A.t,A.n)}</span><b class="m">${A.mvp}</b></div>`:''}</div>`:''}
  ${up.length>(live?0:1)?`<h2 class="d text-lg font-extrabold px-1 mb-2">Kolejne mecze</h2><div class="grid2">${up.slice(live?0:1,live?3:4).map(m=>card(m)).join('')}</div>`:''}<button class="pill" onclick="go('klub/${t.id}')">Skład i pełna strona klubu</button>`;
 }
 
