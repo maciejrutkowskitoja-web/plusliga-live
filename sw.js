@@ -1,7 +1,7 @@
 /* PlusLiga Live Pro: otwieranie aplikacji bez internetu. Dane meczów trzyma sama aplikacja. */
 const CACHE = 'plusliga-2';
 const PLIKI = [
-  './', 'hala.webp', 'ikona-192.png', 'jezyki2.js?v=1', 'jezyki.js?v=5',
+  './', 'hala.webp', 'ikona-192.png', 'jezyki2.js?v=2', 'jezyki.js?v=6',
   'https://cdn.tailwindcss.com/3.4.17',
   'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js',
   'https://cdn.jsdelivr.net/npm/lucide@0.453.0/dist/umd/lucide.min.js',
@@ -43,4 +43,22 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   if (e.request.mode === 'navigate' && u.origin === location.origin) e.respondWith(strona(e.request));
   else if (STALE.includes(u.host) || u.origin === location.origin && /\.(webp|png|js)$/.test(u.pathname)) e.respondWith(biblioteka(e.request));
+});
+
+/* powiadomienie od bota: pokaż je, a po dotknięciu otwórz mecz */
+self.addEventListener('push', e => {
+  const d = e.data ? e.data.json() : {};
+  e.waitUntil(self.registration.showNotification(d.title || 'TAURON Liga Mężczyzn LIVE PRO', {
+    body: d.body, icon: 'ikona-192.png', tag: d.tag, renotify: !!d.tag, data: d.link || '',
+  }));
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const adres = self.registration.scope + (/^#mecz\/[\w-]+$/.test(e.notification.data) ? e.notification.data : '');
+  e.waitUntil((async () => {
+    const okno = (await self.clients.matchAll({ type: 'window', includeUncontrolled: true })).find(o => o.url.startsWith(self.registration.scope));
+    if (!okno) return self.clients.openWindow(adres);
+    await okno.focus();
+    okno.postMessage({ otworz: new URL(adres).hash.slice(1) });
+  })());
 });

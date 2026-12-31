@@ -18,8 +18,8 @@ function wyglad(){
 }
 wyglad();matchMedia('(prefers-color-scheme: light)').addEventListener('change',wyglad);
 </script>
-<script src="jezyki2.js?v=1"></script>
-<script src="jezyki.js?v=5"></script>
+<script src="jezyki2.js?v=2"></script>
+<script src="jezyki.js?v=6"></script>
 <title>TAURON Liga Mężczyzn LIVE PRO</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#061A3A">
@@ -626,7 +626,7 @@ function gracz(){
 }
 
 /* ---------- mój klub ---------- */
-function ulubiony(n){localStorage.fav=n;listaKlubow(false);draw()}
+function ulubiony(n){localStorage.fav=n;powiadInfo='';listaKlubow(false);draw();powiadSync()}
 function listaKlubow(on=$('favl').classList.contains('hidden')){$('favl').classList.toggle('hidden',!on);$('fav').setAttribute('aria-expanded',on)}
 addEventListener('click',e=>{if(!$('favw').contains(e.target))listaKlubow(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('fav').getAttribute('aria-expanded')==='true'){listaKlubow(false);$('fav').focus()}});
@@ -661,11 +661,11 @@ function kluby(){
 }
 
 /* ---------- ustawienia: zapisane w telefonie, osobno na każdym urządzeniu ---------- */
-function ustaw(k,v){localStorage[k]=v;if(k==='jezyk')tlum.ustaw();wyglad();draw()}
+function ustaw(k,v){localStorage[k]=v;if(k==='jezyk')tlum.ustaw();wyglad();draw();powiadSync()}
 function dzwiek(){S.sound=!S.sound;localStorage.sound=S.sound?1:0;if(S.sound)ping();draw()}
 async function udostepnij(b){const url=location.href.split(/[?#]/)[0];try{if(navigator.share)await navigator.share({title:document.title,url});else{await navigator.clipboard.writeText(url);b.textContent='Skopiowano link'}}catch(e){}}
 async function odNowa(){indexedDB.deleteDatabase('plusliga');if(window.caches)for(const k of await caches.keys())await caches.delete(k);location.reload()}
-function domyslne(){['motyw','tekst','animacje','start','sound','czas'].forEach(k=>localStorage.removeItem(k));S.sound=false;wyglad();draw()}
+function domyslne(){['motyw','tekst','animacje','start','sound','czas'].forEach(k=>localStorage.removeItem(k));S.sound=false;if(powiadOn())powiadKolej(powiadWylacz);wyglad();draw()}
 function ustawienia(){
  const u=(k,d)=>localStorage[k]||d,karta=(t,x)=>`<div class="card"><h2 class="d text-xl font-extrabold">${t}</h2>${x}</div>`;
  const lista=(k,d,o)=>`<select class="text-sm shrink-0 w-36 sm:w-auto" aria-label="${{jezyk:'Język aplikacji',tekst:'Rozmiar tekstu',fav:'Ulubiony klub',start:'Ekran startowy',czas:'Godziny meczów'}[k]}" onchange="${k==='fav'?'ulubiony(this.value)':`ustaw('${k}',this.value)`}">${o.map(([v,l])=>`<option value="${v}" ${u(k,d)===v?'selected':''}>${l}</option>`).join('')}</select>`;
@@ -676,7 +676,53 @@ function ustawienia(){
  +karta('Motyw',`<div class="motywy">${[['ciemny','Ciemny','#061A3A','#0D2C5C'],['jasny','Jasny','#EAF0FA','#FFFFFF']].map(([k,l,t,c])=>`<button class="probka" aria-pressed="${wybrany()===k}" onclick="ustaw('motyw','${k}')" style="--t:${t};--c:${c}"><span><i></i><i></i></span>${l}</button>`).join('')}</div>${wybrany()?'':'<p class="text-xs text-slate-400 mt-3">Teraz: automatyczny, taki jak w telefonie lub komputerze. Wyłączy się, gdy wybierzesz motyw.</p>'}`)
  +karta('Wygląd',wiersz('Rozmiar tekstu','Powiększa treść wszystkich ekranów',lista('tekst','1',[['1','Normalny'],['2','Większy'],['3','Duży']]))+przel('Animacje','Płynne przejścia i ruch na boisku',u('animacje','1')!=='0',`ustaw('animacje',${u('animacje','1')==='0'?1:0})`))
  +karta('Moja aplikacja',wiersz('Ulubiony klub','Jego mecze są pierwsze na liście',lista('fav','',[['','Nie wybrano'],...S.teams.map(t=>[t.name,t.name])]))+wiersz('Ekran startowy','Otwiera się po włączeniu aplikacji',lista('start','mecze',TABS.map(([k,l])=>[k,l])))+wiersz('Godziny meczów','Ważne, gdy jesteś poza Polską',lista('czas','moj',[['moj','Mój czas'],['pl','Czas polski']]))+przel('Dźwięk przy punkcie','Gra, gdy zmieni się wynik na żywo',S.sound,'dzwiek()'))
+ +karta('Powiadomienia',przel('Powiadomienia o meczach','Dotyczą ulubionego klubu',powiadOn(),'powiadomienia()')+(powiadOn()?przel('Początek meczu','Około 15 minut przed początkiem',powiadCo('start'),"powiadWybor('start')")+przel('Wynik meczu','Zaraz po zakończeniu',powiadCo('result'),"powiadWybor('result')"):'')+`<p class="text-sm font-semibold" role="status">${powiadInfo}</p>`)
  +karta('Aplikacja',wiersz('Udostępnij','Wyślij link znajomym','<button class="pill" onclick="udostepnij(this)">Udostępnij</button>')+(installed?'':wiersz('Ekran główny','Otwieraj jak zwykłą aplikację','<button class="pill" onclick="install()">Zainstaluj</button>'))+wiersz('Pobierz dane od nowa','Pomaga, gdy coś się źle wyświetla','<button class="pill" onclick="odNowa()">Pobierz</button>')+wiersz('Ustawienia domyślne','Motyw znów będzie automatyczny','<button class="pill" onclick="domyslne()">Przywróć</button>'))+'</div>';
+}
+
+/* ---------- powiadomienia o meczach ulubionego klubu; wysyła je bot, także gdy aplikacja jest zamknięta ---------- */
+const BOT_P='https://plusliga-bot.onrender.com/powiadomienia';
+let powiadInfo='',powiadKolejka=Promise.resolve();
+const powiadOn=()=>localStorage.powiad==='1',powiadCo=k=>localStorage['powiad_'+k]!=='0';
+const powiadStan=()=>({club:localStorage.fav,lang:typeof jezyk==='undefined'?'pl':jezyk(),tz:strefa(),start:powiadCo('start'),result:powiadCo('result')});
+const powiadPisz=t=>{powiadInfo=t;if(S.tab==='ustawienia')draw()};
+const powiadSw=()=>Promise.race([navigator.serviceWorker.ready,new Promise((_,z)=>setTimeout(()=>z(Error('sw')),1e4))]);
+async function doBota(b){const r=await fetch(BOT_P,b&&{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});if(!r.ok)throw Error('bot '+r.status);return r.json()}
+async function powiadZapisz(){
+ const{key}=await doBota(),pm=(await powiadSw()).pushManager,k=Uint8Array.from(atob(key.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+ let s=await pm.getSubscription();
+ if(s&&String(new Uint8Array(s.options.applicationServerKey))!==String(k)){await s.unsubscribe();s=null}
+ s=s||await pm.subscribe({userVisibleOnly:true,applicationServerKey:k});
+ const x=s.toJSON(),stan=powiadStan();
+ await doBota({endpoint:x.endpoint,p256dh:x.keys.p256dh,auth:x.keys.auth,...stan});
+ localStorage.powiadStan=JSON.stringify(stan);localStorage.powiadKiedy=Date.now();
+}
+async function powiadWylacz(){
+ ['powiad','powiad_start','powiad_result','powiadStan','powiadKiedy'].forEach(k=>localStorage.removeItem(k));powiadPisz('');
+ try{const s=await(await powiadSw()).pushManager.getSubscription();if(s){const e=s.endpoint;await s.unsubscribe();await doBota({endpoint:e,off:true})}}catch(e){console.warn(e.message)}
+}
+async function powiadWlacz(){
+ const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+ if(!localStorage.fav)return powiadPisz('Najpierw wybierz ulubiony klub.');
+ if(!('PushManager' in window&&'Notification' in window&&'serviceWorker' in navigator))return powiadPisz(ios&&!installed?'Na iPhonie najpierw dodaj aplikację do ekranu głównego i otwórz ją stamtąd.':'Ta przeglądarka nie obsługuje powiadomień.');
+ const zgoda=await Notification.requestPermission();
+ if(zgoda!=='granted')return powiadPisz(zgoda==='denied'?'Powiadomienia są zablokowane. Odblokuj je w ustawieniach telefonu lub przeglądarki.':'');
+ powiadPisz('Włączam powiadomienia…');
+ try{await powiadZapisz();localStorage.powiad='1';powiadPisz('Zapisane. Zaraz przyjdzie pierwsze powiadomienie.')}
+ catch(e){console.warn(e.message);powiadPisz('Nie udało się włączyć powiadomień. Spróbuj ponownie za chwilę.')}
+}
+const powiadKolej=f=>powiadKolejka=powiadKolejka.then(f).catch(e=>console.warn(e.message));
+const powiadomienia=()=>powiadOn()?powiadKolej(powiadWylacz):powiadWlacz();
+function powiadWybor(k){localStorage['powiad_'+k]=powiadCo(k)?0:1;powiadPisz('');powiadCo('start')||powiadCo('result')?powiadSync():powiadKolej(powiadWylacz)}
+/* zmiana klubu, języka albo strefy czasowej; po starcie aplikacji także sprawdzenie, czy telefon nie zgubił zgody */
+function powiadSync(start){
+ if(!powiadOn())return;
+ powiadKolej(async()=>{
+  if(!powiadOn())return;
+  if(!localStorage.fav||!('Notification' in window)||Notification.permission!=='granted')return powiadWylacz();
+  const jest=!start||await(await powiadSw()).pushManager.getSubscription();
+  if(!jest||localStorage.powiadStan!==JSON.stringify(powiadStan())||Date.now()-localStorage.powiadKiedy>7*864e5)await powiadZapisz();
+ });
 }
 
 /* ---------- powłoka, wyszukiwarka, PWA ---------- */
@@ -711,7 +757,7 @@ function search(q){
 const icon=n=>new URL(`ikona-${n}.png`,location.href.split('#')[0]).href;
 const link=(rel,href)=>{const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)};
 link('icon',icon(192));link('apple-touch-icon',icon(192));
-link('manifest',URL.createObjectURL(new Blob([JSON.stringify({name:'TAURON Liga Mężczyzn LIVE PRO',short_name:'TAURON Liga Mężczyzn LIVE PRO',start_url:location.href.split('#')[0],display:'standalone',background_color:'#061A3A',theme_color:'#061A3A',icons:[192,512].map(n=>({src:icon(n),sizes:`${n}x${n}`,type:'image/png'}))})],{type:'application/manifest+json'})));
+link('manifest','manifest.json');
 const installed=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 if(!installed&&Date.now()-(+localStorage.inst||0)>7*864e5){localStorage.inst=Date.now();$('inst').classList.remove('hidden');setTimeout(()=>$('inst').classList.add('hidden'),12000)}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt_=e});
@@ -724,9 +770,10 @@ async function install(){
 if(!db)failed=true;
 baza.get().then(c=>{
  if(c?.matches?.length&&c.teams?.length&&!S.ready){POLA.forEach(k=>S[k]=c[k]);savedAt=c.savedAt;S.ready=true;S.matches.forEach(m=>{prev[m.id]=JSON.stringify([m.home_sets,m.away_sets,m.current_set_points?.home,m.current_set_points?.away])})}
- naStart();route();load(true);
+ naStart();route();load(true);powiadSync(true);
 });
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+navigator.serviceWorker?.addEventListener('message',e=>{if(e.data?.otworz)go(e.data.otworz)});
 </script>
 </body>
 </html>
