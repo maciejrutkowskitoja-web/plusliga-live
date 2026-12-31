@@ -1,7 +1,11 @@
 /* Języki aplikacji. Każdy wiersz słownika: polski ~ angielski ~ niemiecki ~ hiszpański ~ włoski ~ francuski ~ rosyjski.
+   Ukraiński, japoński i czeski są w pliku jezyki2.js, wiersz pod wierszem w tej samej kolejności.
    {} to dowolny tekst, {#} to liczba. Po zmianie pliku podnieś numer przy jezyki.js?v= w index.html. */
-const JEZYKI={pl:['Polski','pl-PL'],en:['English','en-GB'],de:['Deutsch','de-DE'],es:['Español','es-ES'],it:['Italiano','it-IT'],fr:['Français','fr-FR'],ru:['Русский','ru-RU']};
-const jezyk=()=>JEZYKI[localStorage.jezyk]?localStorage.jezyk:'pl';
+const JEZYKI={pl:['Polski','pl-PL'],en:['English','en-GB'],de:['Deutsch','de-DE'],es:['Español','es-ES'],it:['Italiano','it-IT'],fr:['Français','fr-FR'],ru:['Русский','ru-RU'],
+ ...(typeof SLOWA2==='undefined'?{}:{uk:['Українська','uk-UA'],ja:['日本語','ja-JP'],cs:['Čeština','cs-CZ']})};
+/* bez wyboru w ustawieniach: język telefonu, a gdy go nie mamy, angielski */
+const TEL=(navigator.languages||[navigator.language||'pl']).map(x=>x.toLowerCase().split('-')[0]).find(x=>JEZYKI[x])||'en';
+const jezyk=()=>JEZYKI[localStorage.jezyk]?localStorage.jezyk:TEL;
 
 const SLOWA=`Mecze~Matches~Spiele~Partidos~Partite~Matchs~Матчи
 Tabela~Table~Tabelle~Tabla~Classifica~Classement~Таблица
@@ -278,11 +282,17 @@ Motyw znów będzie automatyczny~The theme will be automatic again~Das Design is
 Przywróć~Restore~Zurücksetzen~Restablecer~Ripristina~Rétablir~Сбросить
 Język~Language~Sprache~Idioma~Lingua~Langue~Язык
 Język aplikacji~App language~Sprache der App~Idioma de la aplicación~Lingua dell’app~Langue de l’application~Язык приложения
-iPhone: w Safari wybierz Udostępnij, potem „Do ekranu początkowego”. Android: menu przeglądarki, potem „Dodaj do ekranu głównego”.~iPhone: in Safari choose Share, then “Add to Home Screen”. Android: browser menu, then “Add to Home screen”.~iPhone: in Safari „Teilen“ wählen, dann „Zum Home-Bildschirm“. Android: Browsermenü, dann „Zum Startbildschirm hinzufügen“.~iPhone: en Safari elige Compartir y luego «Añadir a pantalla de inicio». Android: menú del navegador y luego «Añadir a pantalla de inicio».~iPhone: in Safari scegli Condividi, poi «Aggiungi alla schermata Home». Android: menu del browser, poi «Aggiungi a schermata Home».~iPhone : dans Safari, choisis Partager, puis « Sur l’écran d’accueil ». Android : menu du navigateur, puis « Ajouter à l’écran d’accueil ».~iPhone: в Safari выбери «Поделиться», затем «На экран „Домой“». Android: меню браузера, затем «Добавить на главный экран».`;
+iPhone: w Safari wybierz Udostępnij, potem „Do ekranu początkowego”. Android: menu przeglądarki, potem „Dodaj do ekranu głównego”.~iPhone: in Safari choose Share, then “Add to Home Screen”. Android: browser menu, then “Add to Home screen”.~iPhone: in Safari „Teilen“ wählen, dann „Zum Home-Bildschirm“. Android: Browsermenü, dann „Zum Startbildschirm hinzufügen“.~iPhone: en Safari elige Compartir y luego «Añadir a pantalla de inicio». Android: menú del navegador y luego «Añadir a pantalla de inicio».~iPhone: in Safari scegli Condividi, poi «Aggiungi alla schermata Home». Android: menu del browser, poi «Aggiungi a schermata Home».~iPhone : dans Safari, choisis Partager, puis « Sur l’écran d’accueil ». Android : menu du navigateur, puis « Ajouter à l’écran d’accueil ».~iPhone: в Safari выбери «Поделиться», затем «На экран „Домой“». Android: меню браузера, затем «Добавить на главный экран».
+Czas polski: {}~Polish time: {}~Polnische Zeit: {}~Hora de Polonia: {}~Ora polacca: {}~Heure de Pologne : {}~Польское время: {}
+Czas polski~Polish time~Polnische Zeit~Hora de Polonia~Ora polacca~Heure de Pologne~Польское время
+Mój czas~My time~Meine Zeit~Mi hora~La mia ora~Mon heure~Моё время
+Godziny meczów~Match times~Spielbeginn~Horario de los partidos~Orari delle partite~Horaires des matchs~Время матчей
+Ważne, gdy jesteś poza Polską~Useful when you are outside Poland~Praktisch, wenn du nicht in Polen bist~Útil si estás fuera de Polonia~Utile se sei fuori dalla Polonia~Utile si tu n’es pas en Pologne~Пригодится, если ты не в Польше
+Godziny meczów w Twoim czasie, nie w polskim.~Match times are shown in your time, not Polish time.~Spielbeginn in deiner Ortszeit, nicht in polnischer Zeit.~Los horarios están en tu hora local, no en la de Polonia.~Gli orari sono nella tua ora locale, non in quella polacca.~Les horaires sont à ton heure locale, pas à l’heure de Pologne.~Время матчей – по твоему часовому поясу, а не по польскому.`;
 
 /* tekst z ekranu -> tekst w wybranym języku; czego nie ma w słowniku, zostaje po polsku */
 const tlum=(()=>{
- const KOLEJNOSC=['pl','en','de','es','it','fr','ru'],ATR=['aria-label','placeholder','title'],bylo=new WeakMap(),byloA=new WeakMap();
+ const KOLEJNOSC=['pl','en','de','es','it','fr','ru','uk','ja','cs'],ATR=['aria-label','placeholder','title'],bylo=new WeakMap(),byloA=new WeakMap();
  let L='pl',dokl,wzory,pam;
  function przygotuj(){
   L=jezyk();dokl=new Map();wzory=[];pam=new Map();if(L==='pl')return;
@@ -292,8 +302,9 @@ const tlum=(()=>{
    const a=new Intl.DisplayNames('pl',{type:'region'}),b=new Intl.DisplayNames(L,{type:'region'}),A='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
    for(const x of A)for(const y of A){const n=a.of(x+y);if(n!==x+y&&!dokl.has(n))dokl.set(n,b.of(x+y))}
   }catch(e){}
-  SLOWA.split('\n').forEach(w=>{
-   const c=w.split('~');if(c.length!==7)return;
+  const W2=typeof SLOWA2==='undefined'?[]:SLOWA2.split('\n');
+  SLOWA.split('\n').forEach((w,n)=>{
+   const c=(w+'~'+(W2[n]||'')).split('~');if(!c[i])return;
    if(!/\{#?\}/.test(c[0])){dokl.set(c[0],c[i]);return}
    wzory.push([new RegExp('^'+c[0].replace(/[.*+?^$()|[\]\\]/g,'\\$&').replace(/\{#\}/g,'(\\d+)').replace(/\{\}/g,'(.+?)')+'$'),c[i]]);
   });
@@ -303,8 +314,8 @@ const tlum=(()=>{
   let o=pam.get(s);if(o!==undefined)return o;
   o=dokl.get(s);
   if(o===undefined)for(const [r,w] of wzory){const m=s.match(r);if(m){let i=1;o=w.replace(/\{#?\}/g,()=>t(m[i++]));break}}
-  if(o===undefined&&s.includes(', '))o=s.split(', ').map(t).join(', ');
-  if(o===undefined)o=L==='en'?s.replace(/^(\d+),(\d\d)$/,'$1.$2'):s;
+  if(o===undefined&&s.includes(', '))o=s.split(', ').map(t).join(L==='ja'?'、':', ');
+  if(o===undefined)o=L==='en'||L==='ja'?s.replace(/^(\d+),(\d\d)$/,'$1.$2'):s;
   pam.set(s,o);return o;
  }
  /* pamiętamy polski oryginał, żeby dało się wrócić i nie tłumaczyć dwa razy */
