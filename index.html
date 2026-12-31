@@ -19,7 +19,8 @@ function wyglad(){
 wyglad();matchMedia('(prefers-color-scheme: light)').addEventListener('change',wyglad);
 </script>
 <script src="jezyki2.js?v=8"></script>
-<script src="jezyki.js?v=12"></script>
+<script src="jezyki3.js?v=1"></script>
+<script src="jezyki.js?v=13"></script>
 <title>TAURON Liga Mężczyzn LIVE PRO</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#061A3A">
@@ -182,6 +183,7 @@ h2::first-letter{text-transform:uppercase}
 .pewni{border-top:1px solid #7F97BF33;padding:12px 0 0;margin-bottom:10px}.pewni small{font-size:13px}.pewni p{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:6px;font-weight:700}
 .wazny{display:block;width:100%;padding:12px 0;border-top:1px solid #7F97BF33;text-align:left}
 #app .mapa{width:100%;min-width:236px;table-layout:fixed;border-collapse:separate;border-spacing:1px}#app .mapa :is(td,th){padding:0;border:0;height:26px;text-align:center;font-size:11px}#app .mapa th:first-child{width:30px}[data-tekst="2"] #app .mapa :is(td,th),[data-tekst="3"] #app .mapa :is(td,th){font-size:9px;letter-spacing:-.3px}.mapa td{border-radius:3px!important;background:color-mix(in srgb,var(--c) var(--v),#7F97BF1c)!important}.mapa .ciemne{color:#061A3A}#app .mapa .prog{box-shadow:-2px 0 0 -0.5px currentColor}
+html:is([lang=nl],[lang=bg]):not([lang=pl]) #nav button{font-size:10.5px;letter-spacing:-.05em}
 .segment{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:2px 0 14px;padding:4px;border-radius:16px;background:#7F97BF2e}.segment button{min-height:44px;padding:4px;border-radius:12px;font-size:14px;font-weight:700;line-height:1.2}.segment [aria-pressed=true]{background:#FF7A2E;color:#061A3A;box-shadow:0 2px 8px #0004}
 .wybor{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));justify-items:center;gap:6px 0;margin-bottom:12px}.wybor button{display:grid;place-items:center;width:44px;height:44px;border-radius:14px}.wybor [aria-pressed=true]{box-shadow:0 0 0 3px #FF7A2E}@media(min-width:760px){.wybor{grid-template-columns:repeat(14,minmax(0,1fr))}}
 .card.bezramki{padding:0;overflow:hidden}.barwy.mecz{margin:0;border:0;border-radius:0;padding:16px;color:#fff;background:linear-gradient(110deg,var(--h),#0000 62%),radial-gradient(70% 90% at 100% 0,#1B4FB8,#0000),#0A2450}.barwy.mecz::before{background:#061A3A66}.barwy .glowna{text-align:left}.barwy .glowna p{border-color:#ffffff33}.barwy .glowna small{color:#fff!important;font-weight:700}.barwy .herb{box-shadow:0 0 0 2px #fff}.wnetrze{padding:2px 16px 16px}.barwy .pierscien circle:first-child{stroke:#ffffff30}
@@ -876,7 +878,7 @@ function ustawienia(){
  const wiersz=(t,o,x)=>`<div class="opcja"><span class="min-w-0"><b>${t}</b><small>${o}</small></span>${x}</div>`;
  const przel=(t,o,on,f)=>`<button class="opcja" role="switch" aria-checked="${on}" onclick="${f}"><span class="min-w-0"><b>${t}</b><small>${o}</small></span><i class="przel"></i></button>`;
  return `<div class="max-w-2xl mx-auto"><div class="row"><button class="pill" onclick="back('mecze')">Wróć</button></div><h1 class="d text-4xl font-extrabold px-1 mb-3">Ustawienia</h1>`
- +(typeof JEZYKI==='undefined'?'':karta('Język',wiersz('Język aplikacji','Language · Sprache · Idioma · Lingua · Langue · Язык · Мова · 言語 · Jazyk',lista('jezyk',jezyk(),Object.entries(JEZYKI).map(([k,x])=>[k,x[0]])))))
+ +(typeof JEZYKI==='undefined'?'':karta('Język',wiersz('Język aplikacji','Language · Sprache · Idioma · Lingua · Langue · Язык · Мова · 言語 · Jazyk · Taal · Dil · Език',lista('jezyk',jezyk(),Object.entries(JEZYKI).map(([k,x])=>[k,x[0]])))))
  +karta('Motyw',`<div class="motywy">${[['ciemny','Ciemny','#061A3A','#0D2C5C'],['jasny','Jasny','#EAF0FA','#FFFFFF']].map(([k,l,t,c])=>`<button class="probka" aria-pressed="${wybrany()===k}" onclick="ustaw('motyw','${k}')" style="--t:${t};--c:${c}"><span><i></i><i></i></span>${l}</button>`).join('')}</div>${wybrany()?'':'<p class="text-xs text-slate-400 mt-3">Teraz: automatyczny, taki jak w telefonie lub komputerze. Wyłączy się, gdy wybierzesz motyw.</p>'}`)
  +karta('Wygląd',wiersz('Rozmiar tekstu','Powiększa treść wszystkich ekranów',lista('tekst','1',[['1','Normalny'],['2','Większy'],['3','Duży']]))+przel('Animacje','Płynne przejścia i ruch na boisku',u('animacje','1')!=='0',`ustaw('animacje',${u('animacje','1')==='0'?1:0})`))
  +karta('Moja aplikacja',wiersz('Ulubiony klub','Jego mecze są pierwsze na liście',lista('fav','',[['','Nie wybrano'],...S.teams.map(t=>[t.name,t.name])]))+wiersz('Ekran startowy','Otwiera się po włączeniu aplikacji',lista('start','mecze',TABS.map(([k,l])=>[k,l])))+wiersz('Godziny meczów','Ważne, gdy jesteś poza Polską',lista('czas','moj',[['moj','Mój czas'],['pl','Czas polski']]))+przel('Dźwięk przy punkcie','Gra, gdy zmieni się wynik na żywo',S.sound,'dzwiek()'))

@@ -1,8 +1,9 @@
 /* Języki aplikacji. Każdy wiersz słownika: polski ~ angielski ~ niemiecki ~ hiszpański ~ włoski ~ francuski ~ rosyjski.
-   Ukraiński, japoński i czeski są w pliku jezyki2.js, wiersz pod wierszem w tej samej kolejności.
+   Ukraiński, japoński i czeski są w pliku jezyki2.js, a portugalski, niderlandzki, turecki, słowacki i bułgarski w jezyki3.js, wiersz pod wierszem w tej samej kolejności.
    {} to dowolny tekst, {#} to liczba. Po zmianie pliku podnieś numer przy jezyki.js?v= w index.html. */
 const JEZYKI={pl:['Polski','pl-PL'],en:['English','en-GB'],de:['Deutsch','de-DE'],es:['Español','es-ES'],it:['Italiano','it-IT'],fr:['Français','fr-FR'],ru:['Русский','ru-RU'],
- ...(typeof SLOWA2==='undefined'?{}:{uk:['Українська','uk-UA'],ja:['日本語','ja-JP'],cs:['Čeština','cs-CZ']})};
+ ...(typeof SLOWA2==='undefined'?{}:{uk:['Українська','uk-UA'],ja:['日本語','ja-JP'],cs:['Čeština','cs-CZ']}),
+ ...(typeof SLOWA3==='undefined'?{}:{pt:['Português','pt-BR'],nl:['Nederlands','nl-NL'],tr:['Türkçe','tr-TR'],sk:['Slovenčina','sk-SK'],bg:['Български','bg-BG']})};
 /* bez wyboru w ustawieniach: język telefonu, a gdy go nie mamy, angielski */
 const TEL=(navigator.languages||[navigator.language||'pl']).map(x=>x.toLowerCase().split('-')[0]).find(x=>JEZYKI[x])||'en';
 const jezyk=()=>JEZYKI[localStorage.jezyk]?localStorage.jezyk:TEL;
@@ -372,7 +373,7 @@ Wybierz klub~Choose a club~Klub wählen~Elige un club~Scegli un club~Choisis un 
 
 /* tekst z ekranu -> tekst w wybranym języku; czego nie ma w słowniku, zostaje po polsku */
 const tlum=(()=>{
- const KOLEJNOSC=['pl','en','de','es','it','fr','ru','uk','ja','cs'],ATR=['aria-label','placeholder','title'],bylo=new WeakMap(),byloA=new WeakMap();
+ const KOLEJNOSC=['pl','en','de','es','it','fr','ru','uk','ja','cs','pt','nl','tr','sk','bg'],ATR=['aria-label','placeholder','title'],bylo=new WeakMap(),byloA=new WeakMap();
  let L='pl',dokl,wzory,pam;
  function przygotuj(){
   L=jezyk();dokl=new Map();wzory=[];pam=new Map();if(L==='pl')return;
@@ -382,9 +383,9 @@ const tlum=(()=>{
    const a=new Intl.DisplayNames('pl',{type:'region'}),b=new Intl.DisplayNames(L,{type:'region'}),A='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
    for(const x of A)for(const y of A){const n=a.of(x+y);if(n!==x+y&&!dokl.has(n))dokl.set(n,b.of(x+y))}
   }catch(e){}
-  const W2=typeof SLOWA2==='undefined'?[]:SLOWA2.split('\n');
+  const W2=typeof SLOWA2==='undefined'?[]:SLOWA2.split('\n'),W3=typeof SLOWA3==='undefined'?[]:SLOWA3.split('\n');
   SLOWA.split('\n').forEach((w,n)=>{
-   const c=(w+'~'+(W2[n]||'')).split('~');if(!c[i])return;
+   const c=(w+'~'+(W2[n]||'~~')+'~'+(W3[n]||'')).split('~');if(!c[i])return;
    if(!/\{#?\}/.test(c[0])){dokl.set(c[0],c[i]);return}
    wzory.push([new RegExp('^'+c[0].replace(/[.*+?^$()|[\]\\]/g,'\\$&').replace(/\{#\}/g,'(\\d+)').replace(/\{\}/g,'(.+?)')+'$'),c[i]]);
   });
@@ -395,7 +396,7 @@ const tlum=(()=>{
   o=dokl.get(s);
   if(o===undefined)for(const [r,w] of wzory){const m=s.match(r);if(m){let i=1;o=w.replace(/\{#?\}/g,()=>t(m[i++]));break}}
   if(o===undefined&&s.includes(', '))o=s.split(', ').map(t).join(L==='ja'?'、':', ');
-  if(o===undefined)o=L==='en'||L==='ja'?s.replace(/^(\d+),(\d\d)$/,'$1.$2'):s;
+  if(o===undefined)o=L==='en'||L==='ja'?s.replace(/^(\d+),(\d\d)$/,'$1.$2'):L==='tr'?s.replace(/^([<>]?)(\d+)%$/,'$1%$2'):s;
   pam.set(s,o);return o;
  }
  /* pamiętamy polski oryginał, żeby dało się wrócić i nie tłumaczyć dwa razy */
