@@ -18,8 +18,8 @@ function wyglad(){
 }
 wyglad();matchMedia('(prefers-color-scheme: light)').addEventListener('change',wyglad);
 </script>
-<script src="jezyki2.js?v=3"></script>
-<script src="jezyki.js?v=7"></script>
+<script src="jezyki2.js?v=4"></script>
+<script src="jezyki.js?v=8"></script>
 <title>TAURON Liga Mężczyzn LIVE PRO</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#061A3A">
@@ -705,11 +705,11 @@ async function powiadWylacz(){
 async function powiadWlacz(){
  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
  if(!localStorage.fav)return powiadPisz('Najpierw wybierz ulubiony klub.');
- if(!('PushManager' in window&&'Notification' in window&&'serviceWorker' in navigator))return powiadPisz(ios&&!installed?'Na iPhonie najpierw dodaj aplikację do ekranu głównego i otwórz ją stamtąd.':'Ta przeglądarka nie obsługuje powiadomień.');
+ if(!('PushManager' in window&&'Notification' in window&&'serviceWorker' in navigator))return powiadPisz(ios?installed?'Usuń aplikację z ekranu głównego i dodaj ją jeszcze raz w Safari. Potrzebny jest iOS 16.4 lub nowszy.':'Na iPhonie najpierw dodaj aplikację do ekranu głównego i otwórz ją stamtąd.':'Ta przeglądarka nie obsługuje powiadomień.');
  const pytanie=Notification.requestPermission();
  if(Notification.permission==='default')powiadPisz('Zgódź się w okienku, które pokaże telefon lub przeglądarka.');
  const zgoda=await pytanie;
- if(zgoda!=='granted')return powiadPisz(zgoda==='denied'?'Powiadomienia są zablokowane. Odblokuj je w ustawieniach telefonu lub przeglądarki.':'Telefon nie dostał zgody na powiadomienia. Dotknij przełącznika jeszcze raz. Jeśli okienko się nie pojawi, włącz powiadomienia dla tej strony w ustawieniach przeglądarki.');
+ if(zgoda!=='granted')return powiadPisz(installed&&/Android/.test(navigator.userAgent)?'Telefon nie pozwala tej aplikacji na powiadomienia. Przytrzymaj jej ikonę, wybierz informacje o aplikacji i włącz powiadomienia. Potem dotknij przełącznika jeszcze raz.':zgoda==='denied'?'Powiadomienia są zablokowane. Odblokuj je w ustawieniach telefonu lub przeglądarki.':'Telefon nie dostał zgody na powiadomienia. Dotknij przełącznika jeszcze raz. Jeśli okienko się nie pojawi, włącz powiadomienia dla tej strony w ustawieniach przeglądarki.');
  powiadPisz('Włączam powiadomienia…');
  try{await powiadZapisz();localStorage.powiad='1';powiadPisz('Zapisane. Zaraz przyjdzie pierwsze powiadomienie.')}
  catch(e){console.warn(e.message);powiadPisz('Nie udało się włączyć powiadomień. Spróbuj ponownie za chwilę.',(e.name+': '+e.message).replace(/[<&]/g,' ').slice(0,120))}
