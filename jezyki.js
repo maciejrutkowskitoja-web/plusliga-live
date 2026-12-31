@@ -1,286 +1,288 @@
-/* Języki aplikacji. Każdy wiersz słownika: polski ~ angielski ~ niemiecki ~ hiszpański.
+/* Języki aplikacji. Każdy wiersz słownika: polski ~ angielski ~ niemiecki ~ hiszpański ~ włoski ~ francuski ~ rosyjski.
    {} to dowolny tekst, {#} to liczba. Po zmianie pliku podnieś numer przy jezyki.js?v= w index.html. */
-const JEZYKI={pl:['Polski','pl-PL'],en:['English','en-GB'],de:['Deutsch','de-DE'],es:['Español','es-ES']};
+const JEZYKI={pl:['Polski','pl-PL'],en:['English','en-GB'],de:['Deutsch','de-DE'],es:['Español','es-ES'],it:['Italiano','it-IT'],fr:['Français','fr-FR'],ru:['Русский','ru-RU']};
 const jezyk=()=>JEZYKI[localStorage.jezyk]?localStorage.jezyk:'pl';
 
-const SLOWA=`Mecze~Matches~Spiele~Partidos
-Tabela~Table~Tabelle~Tabla
-Mój klub~My club~Mein Klub~Mi club
-Statystyki~Stats~Statistik~Estadísticas
-Kluby~Clubs~Klubs~Clubes
-Klub~Club~Klub~Club
-Łączenie…~Connecting…~Verbinden…~Conectando…
-Bez internetu~Offline~Offline~Sin internet
-Brak połączenia, ponawiam~No connection, retrying~Keine Verbindung, neuer Versuch~Sin conexión, reintentando
-Odśwież~Refresh~Aktualisieren~Actualizar
-Szukaj~Search~Suchen~Buscar
-Ulubiony klub~Favourite club~Lieblingsklub~Club favorito
-Ustawienia~Settings~Einstellungen~Ajustes
-Szukaj klubu lub zawodnika~Search for a club or player~Klub oder Spieler suchen~Busca un club o jugador
-Główna nawigacja~Main navigation~Hauptnavigation~Navegación principal
-Dane:~Data:~Daten:~Datos:
-. Wyniki na żywo mogą być opóźnione o kilka minut. Aplikacja nieoficjalna. Herby należą do klubów i pochodzą ze strony ligi.~. Live scores may be a few minutes late. Unofficial app. The crests belong to the clubs and come from the league website.~. Live-Ergebnisse können einige Minuten verzögert sein. Inoffizielle App. Die Wappen gehören den Klubs und stammen von der Website der Liga.~. Los resultados en directo pueden llegar con unos minutos de retraso. Aplicación no oficial. Los escudos pertenecen a los clubes y proceden de la web de la liga.
-Zainstaluj aplikację na ekranie głównym~Install the app on your home screen~App auf dem Startbildschirm installieren~Instala la aplicación en la pantalla de inicio
-★ Klub~★ Club~★ Klub~★ Club
-Bez ulubionego~No favourite~Kein Lieblingsklub~Sin favorito
-Nie udało się pobrać danych. Ponawiam automatycznie.~Could not load the data. Retrying automatically.~Daten konnten nicht geladen werden. Neuer Versuch läuft automatisch.~No se pudieron cargar los datos. Reintentando automáticamente.
-Nie udało się wczytać biblioteki bazy danych. Sprawdź internet i odśwież stronę.~Could not load the database library. Check your internet connection and refresh the page.~Die Datenbank-Bibliothek konnte nicht geladen werden. Prüfe die Internetverbindung und lade die Seite neu.~No se pudo cargar la biblioteca de la base de datos. Comprueba tu conexión y actualiza la página.
-godz. do ustalenia~time TBC~Uhrzeit offen~hora por confirmar
-{} | {}~{} | {}~{} | {}~{} | {}
-Wczoraj~Yesterday~Gestern~Ayer
-Dziś~Today~Heute~Hoy
-Jutro~Tomorrow~Morgen~Mañana
-Kolejka {#}~Round {#}~Spieltag {#}~Jornada {#}
-Kolejka~Round~Spieltag~Jornada
-Ćwierćfinał~Quarter-final~Viertelfinale~Cuartos de final
-Półfinał~Semi-final~Halbfinale~Semifinal
-Finał~Final~Finale~Final
-Mecz o 3. miejsce~3rd-place match~Spiel um Platz 3~Partido por el 3.er puesto
-Mecz o {#}. miejsce~{#}th-place match~Spiel um Platz {#}~Partido por el {#}.º puesto
-Najbliższy mecz: {}~Next match: {}~Nächstes Spiel: {}~Próximo partido: {}
-dziś~today~heute~hoy
-jutro~tomorrow~morgen~mañana
-Dziś {#} mecz~{#} match today~Heute {#} Spiel~Hoy {#} partido
-Dziś {#} mecze~{#} matches today~Heute {#} Spiele~Hoy {#} partidos
-Dziś {#} meczów~{#} matches today~Heute {#} Spiele~Hoy {#} partidos
-Sezon {}~Season {}~Saison {}~Temporada {}
-Najlepsi zawodnicy ligi~The league's best players~Die besten Spieler der Liga~Los mejores jugadores de la liga
-{#} drużyn TAURON Ligi Mężczyzn~{#} teams in TAURON Liga Mężczyzn~{#} Teams der TAURON Liga Mężczyzn~{#} equipos de la TAURON Liga Mężczyzn
-Wybierz klub, któremu kibicujesz~Choose the club you support~Wähle deinen Klub~Elige el club que apoyas
-Najbliższe~Upcoming~Nächste~Próximos
-Wyniki~Results~Ergebnisse~Resultados
-Na żywo ({#})~Live ({#})~Live ({#})~En directo ({#})
-Na żywo: {#}~Live: {#}~Live: {#}~En directo: {#}
-Pokaż wszystkie ({#})~Show all ({#})~Alle anzeigen ({#})~Mostrar todos ({#})
-Koniec~Finished~Beendet~Finalizado
-Czeka na wynik~Awaiting result~Ergebnis folgt~Esperando resultado
-Ostatni znany wynik~Last known score~Letzter bekannter Stand~Último resultado conocido
-Przed meczem~Upcoming~Vor dem Spiel~Por jugar
-NA ŻYWO~LIVE~LIVE~EN DIRECTO
-NA ŻYWO, set {#}~LIVE, set {#}~LIVE, Satz {#}~EN DIRECTO, set {#}
-LIVE, set {#}~LIVE, set {#}~LIVE, Satz {#}~EN DIRECTO, set {#}
-Sety~Sets~Sätze~Sets
-Punkty~Points~Punkte~Puntos
-Brak meczów. Wybierz „Wyniki” albo inną kolejkę.~No matches. Choose “Results” or another round.~Keine Spiele. Wähle „Ergebnisse“ oder einen anderen Spieltag.~No hay partidos. Elige «Resultados» u otra jornada.
-Wczytuję mecze…~Loading matches…~Spiele werden geladen…~Cargando partidos…
-Wczytuję mecz…~Loading match…~Spiel wird geladen…~Cargando partido…
-Wczytuję tabelę…~Loading table…~Tabelle wird geladen…~Cargando tabla…
-Wczytuję statystyki…~Loading stats…~Statistik wird geladen…~Cargando estadísticas…
-Wczytuję zawodnika…~Loading player…~Spieler wird geladen…~Cargando jugador…
-Wczytuję kluby…~Loading clubs…~Klubs werden geladen…~Cargando clubes…
-Wczytuję…~Loading…~Wird geladen…~Cargando…
-Nie ma takiego meczu.~There is no such match.~Dieses Spiel gibt es nicht.~Ese partido no existe.
-Wszystkie mecze~All matches~Alle Spiele~Todos los partidos
-Wróć~Back~Zurück~Volver
-Podsumowanie~Summary~Übersicht~Resumen
-Statystyki zawodników~Player stats~Spielerstatistik~Estadísticas de jugadores
-Ustawienie~Line-up~Aufstellung~Alineación
-Przebieg punktowy~Point by point~Punktverlauf~Punto a punto
-Informacje~Info~Infos~Información
-Atak %~Attack %~Angriff %~Ataque %
-Bloki~Blocks~Blocks~Bloqueos
-Asy~Aces~Asse~Aces
-Błędy własne~Errors~Eigenfehler~Errores propios
-Przyjęcie %~Reception %~Annahme %~Recepción %
-Statystyki zawodników nie dotarły jeszcze do bazy.~Player stats have not arrived yet.~Die Spielerstatistik ist noch nicht da.~Las estadísticas de los jugadores aún no han llegado.
-Dla tego meczu nie ma w bazie statystyk zawodników.~There are no player stats for this match.~Für dieses Spiel gibt es keine Spielerstatistik.~No hay estadísticas de jugadores de este partido.
-Momentum, set {#}~Momentum, set {#}~Momentum, Satz {#}~Momentum, set {#}
-Najdłuższe serie: {}~Longest runs: {}~Längste Serien: {}~Rachas más largas: {}
-Cały mecz~Whole match~Ganzes Spiel~Todo el partido
-Set {#}~Set {#}~Satz {#}~Set {#}
-Dla pojedynczego seta baza zawiera punkty, asy i bloki.~For a single set we have points, aces and blocks.~Für einzelne Sätze gibt es Punkte, Asse und Blocks.~De cada set solo hay puntos, aces y bloqueos.
-Zawodnik~Player~Spieler~Jugador
-Pkt~Pts~Pkt.~Pts.
-Indeks~Index~Index~Índice
-Atak~Attack~Angriff~Ataque
-Blok~Block~Block~Bloqueo
-As/Bł~Ace/Err~Ass/F.~Ace/Err.
-Poz%~Pos%~Pos%~Pos%
-Perf%~Perf%~Perf%~Perf%
-Ustawienie wyjściowe~Starting line-up~Startaufstellung~Alineación inicial
-Siatka~Net~Netz~Red
-Zmiany~Substitutions~Wechsel~Cambios
-Set {#}, {}:~Set {#}, {}:~Satz {#}, {}:~Set {#}, {}:
-za~for~für~por
-AS~ACE~ASS~ACE
-BLOK~BLOCK~BLOCK~BLOQUEO
-atak~attack~Angriff~ataque
-bł. zagr.~serve error~Aufschlagfehler~error de saque
-bł. ataku~attack error~Angriffsfehler~error de ataque
-seria {#}~run of {#}~Serie {#}~racha de {#}
-Brak zapisu punktowego dla tego meczu.~No point-by-point record for this match.~Kein Punktverlauf für dieses Spiel.~No hay registro punto a punto de este partido.
-Termin: {}~Date: {}~Termin: {}~Fecha: {}
-Hala: {}~Arena: {}~Halle: {}~Pabellón: {}
-Transmisja: {}~TV: {}~TV: {}~TV: {}
-brak danych~no data~keine Angabe~sin datos
-Bezpośrednie mecze~Head-to-head matches~Direkte Duelle~Enfrentamientos directos
-W bazie nie ma innych meczów tej pary.~There are no other matches between these teams.~Es gibt keine weiteren Spiele dieser Teams.~No hay más partidos entre estos equipos.
-Dźwięk przy punkcie: wł.~Sound on each point: on~Ton bei jedem Punkt: an~Sonido en cada punto: sí
-Dźwięk przy punkcie: wył.~Sound on each point: off~Ton bei jedem Punkt: aus~Sonido en cada punto: no
-Przerwy {}~Time-outs {}~Auszeiten {}~Tiempos muertos {}
-Miejsce: {}~Place: {}~Platz: {}~Puesto: {}
-Miejsce {}, {} pkt~Place {}, {} pts~Platz {}, {} Pkt.~Puesto {}, {} pts.
-Miejsce~Place~Platz~Puesto
-Sety {#} do {#}~Sets {#} to {#}~Sätze {#} zu {#}~Sets {#} a {#}
-Razem~Total~Gesamt~Total
-Z~W~S~V
-P~L~N~D
-{#} Z~{#} W~{#} S~{#} V
-{#} P~{#} L~{#} N~{#} D
-Z-P~W-L~S-N~V-D
-M~MP~Sp.~PJ
-Porównanie~Comparison~Vergleich~Comparación
-U siebie~Home~Zuhause~En casa
-Na wyjeździe~Away~Auswärts~Fuera
-Wyjazd~Away~Auswärts~Fuera
-Tie-breaki~Tie-breaks~Tie-Breaks~Tie-breaks
-Forma~Form~Form~Forma
-Forma:~Form:~Form:~Forma:
-Symulator (co, jeśli…)~Simulator (what if…)~Was-wäre-wenn-Simulator~Simulador (¿y si…?)
-Play-off~Play-offs~Play-offs~Play-off
-Drabinka play-off~Play-off bracket~Play-off-Baum~Cuadro de play-off
-Ćwierćfinały~Quarter-finals~Viertelfinale~Cuartos
-Półfinały~Semi-finals~Halbfinale~Semifinales
-ĆF{#}~QF{#}~VF{#}~CF{#}
-PF{#}~SF{#}~HF{#}~SF{#}
-Zwycięzca {}~Winner {}~Sieger {}~Ganador {}
-🏆 Finał~🏆 Final~🏆 Finale~🏆 Final
-🏆 Mistrz: {}~🏆 Champion: {}~🏆 Meister: {}~🏆 Campeón: {}
-Wszystkie mecze play-off~All play-off matches~Alle Play-off-Spiele~Todos los partidos de play-off
-Liczba przy klubie to wygrane mecze w serii. {}.~The number next to a club shows its wins in the series. {}.~Die Zahl neben dem Klub zeigt die Siege in der Serie. {}.~El número junto al club indica sus victorias en la serie. {}.
-{}: do {#} zwycięstw~{}: first to {#} wins~{}: {#} Siege nötig~{}: a {#} victorias
-{}. {}, wygrane mecze: {#}~{}. {}, wins: {#}~{}. {}, Siege: {#}~{}. {}, victorias: {#}
-Pary według obecnej tabeli. Zmieniają się po każdej kolejce.~Pairings based on the current table. They change after every round.~Paarungen nach aktueller Tabelle. Sie ändern sich nach jedem Spieltag.~Cruces según la tabla actual. Cambian después de cada jornada.
-wynik~score~Ergebnis~resultado
-Małe punkty i forma nie są symulowane.~Points won and form are not simulated.~Ballpunkte und Form werden nicht simuliert.~Los tantos y la forma no se simulan.
-Wyczyść wyniki~Clear scores~Ergebnisse löschen~Borrar resultados
-Małe pkt~Points won~Ballpunkte~Tantos
-Złoty: play-off (1–8). Czerwony: spadek. M – mecze, Z – zwycięstwa, P – porażki.~Gold: play-offs (1–8). Red: relegation. MP – matches played, W – wins, L – losses.~Gold: Play-offs (1–8). Rot: Abstieg. Sp. – Spiele, S – Siege, N – Niederlagen.~Dorado: play-off (1–8). Rojo: descenso. PJ – partidos jugados, V – victorias, D – derrotas.
-+/- – punkty minus błędy. Indeks – punkty plus +/-. As/Bł – asy i błędy zagrywki. Poz% i Perf% – przyjęcie pozytywne i perfekcyjne. • – pierwszy skład.~+/- – points minus errors. Index – points plus +/-. Ace/Err – aces and serve errors. Pos% and Perf% – positive and perfect reception. • – starting line-up.~+/- – Punkte minus Fehler. Index – Punkte plus +/-. Ass/F. – Asse und Aufschlagfehler. Pos% und Perf% – positive und perfekte Annahme. • – Startaufstellung.~+/- – puntos menos errores. Índice – puntos más +/-. Ace/Err. – aces y errores de saque. Pos% y Perf% – recepción positiva y perfecta. • – alineación inicial.
-As/Bł – asy i błędy zagrywki.~Ace/Err – aces and serve errors.~Ass/F. – Asse und Aufschlagfehler.~Ace/Err. – aces y errores de saque.
-Bilans klubów~Club records~Klubbilanz~Balance de los clubes
-Seria~Streak~Serie~Racha
-Wygrane 3:0~3:0 wins~3:0-Siege~Victorias 3:0
-Z – zwycięstwa, P – porażki. Liczone z zakończonych meczów w bazie.~W – wins, L – losses. Based on finished matches.~S – Siege, N – Niederlagen. Aus beendeten Spielen berechnet.~V – victorias, D – derrotas. Según los partidos terminados.
-Rankingi zawodników pojawią się, gdy w bazie będą ich statystyki.~Player rankings will appear once their stats are available.~Die Spielerranglisten erscheinen, sobald Statistiken vorliegen.~Las clasificaciones de jugadores aparecerán cuando haya estadísticas.
-Nagrody MVP~MVP awards~MVP-Ehrungen~Premios MVP
-Liczba meczów, w których zawodnik dostał nagrodę MVP.~Number of matches in which the player was named MVP.~Anzahl der Spiele, in denen der Spieler MVP wurde.~Partidos en los que el jugador fue elegido MVP.
-Zawodnicy z co najmniej 3 atakami na mecz drużyny.~Players with at least 3 attacks per team match.~Spieler mit mindestens 3 Angriffen pro Spiel ihres Teams.~Jugadores con al menos 3 ataques por partido del equipo.
-Zawodnicy z co najmniej 3 przyjęciami na mecz drużyny.~Players with at least 3 receptions per team match.~Spieler mit mindestens 3 Annahmen pro Spiel ihres Teams.~Jugadores con al menos 3 recepciones por partido del equipo.
-Średnia na set w meczach, w których zawodnik grał. Pokazujemy tylko tych, którzy zagrali w co najmniej połowie meczów drużyny.~Average per set in the matches a player appeared in. Only players who appeared in at least half of their team's matches are shown.~Durchschnitt pro Satz in den Spielen, in denen der Spieler eingesetzt wurde. Gezeigt werden nur Spieler, die in mindestens der Hälfte der Spiele ihres Teams dabei waren.~Media por set en los partidos que jugó. Solo aparecen los jugadores que han disputado al menos la mitad de los partidos de su equipo.
-Suma z meczów, które mają statystyki.~Total from matches with stats.~Summe aus Spielen mit Statistik.~Total de los partidos con estadísticas.
-Statystyki zawodników mamy z~We have player stats from~Spielerstatistik liegt vor für~Tenemos estadísticas de jugadores de
-{#} z {#}~{#} of {#}~{#} von {#}~{#} de {#}
-meczów.~matches.~Spiele.~partidos.
-meczów. {}~matches. {}~Spiele. {}~partidos. {}
-Najwięcej brakuje: {}. Sumy zawodników tych klubów są przez to zaniżone.~Most are missing for: {}. The totals of these clubs' players are therefore too low.~Am meisten fehlt bei: {}. Die Summen dieser Spieler sind daher zu niedrig.~Faltan sobre todo de: {}. Por eso los totales de sus jugadores son más bajos.
-Najwięcej brakuje: {}.~Most are missing for: {}.~Am meisten fehlt bei: {}.~Faltan sobre todo de: {}.
-Sumy zawodników tych klubów są przez to zaniżone.~The totals of these clubs' players are therefore too low.~Die Summen dieser Spieler sind daher zu niedrig.~Por eso los totales de sus jugadores son más bajos.
-{} {#} z {#}~{} {#} of {#}~{} {#} von {#}~{} {#} de {#}
-1. miejsce~1st place~Platz 1~1.er puesto
-2. miejsce~2nd place~Platz 2~2.º puesto
-3. miejsce~3rd place~Platz 3~3.er puesto
-Średnio na set~Average per set~Schnitt pro Satz~Media por set
-Każda pozycja~Any position~Jede Position~Cualquier posición
-Każdy klub~Any club~Jeder Klub~Cualquier club
-Brak zawodników dla tych filtrów.~No players match these filters.~Keine Spieler für diese Filter.~No hay jugadores con estos filtros.
-Porównaj 2 zawodników~Compare 2 players~2 Spieler vergleichen~Compara 2 jugadores
-Pierwszy~First~Erster~Primero
-Drugi~Second~Zweiter~Segundo
-Pkt na set~Pts per set~Pkt. pro Satz~Pts. por set
-Punkty na set~Points per set~Punkte pro Satz~Puntos por set
-Bloki na set~Blocks per set~Blocks pro Satz~Bloqueos por set
-Asy na set~Aces per set~Asse pro Satz~Aces por set
-Drużyna kolejki~Team of the round~Team des Spieltags~Equipo de la jornada
-Rezerwowi~Substitutes~Ersatzspieler~Suplentes
-Wybór redakcji ligi:~Chosen by the league's editors:~Auswahl der Liga-Redaktion:~Elegido por la redacción de la liga:
-{#}. kolejka na tauronliga.pl~round {#} on tauronliga.pl~{#}. Spieltag auf tauronliga.pl~jornada {#} en tauronliga.pl
-{#} pkt~{#} pts~{#} Pkt.~{#} pts.
-Rozgrywający~Setter~Zuspieler~Colocador
-Atakujący~Opposite~Diagonalangreifer~Opuesto
-Przyjmujący~Outside hitter~Außenangreifer~Receptor
-Środkowy~Middle blocker~Mittelblocker~Central
-Libero~Libero~Libero~Líbero
-Pozycja nieznana~Position unknown~Position unbekannt~Posición desconocida
-Nie ma takiego zawodnika.~There is no such player.~Diesen Spieler gibt es nicht.~Ese jugador no existe.
-Nie mamy jeszcze statystyk tego zawodnika.~We have no stats for this player yet.~Für diesen Spieler gibt es noch keine Statistik.~Aún no tenemos estadísticas de este jugador.
-Dane z {#} z {#} meczów klubu.~Data from {#} of the club's {#} matches.~Daten aus {#} von {#} Spielen des Klubs.~Datos de {#} de los {#} partidos del club.
-Przyjęcie~Reception~Annahme~Recepción
-W ostatnich 5 meczach {} punktu na set. To {} ({}).~{} points per set in the last 5 matches. That is {} ({}).~{} Punkte pro Satz in den letzten 5 Spielen. Das ist {} ({}).~{} puntos por set en los últimos 5 partidos. Eso es {} ({}).
-tyle, ile zwykle~about the same as usual~so viel wie sonst~lo mismo que de costumbre
-lepiej niż średnia sezonu~better than the season average~besser als der Saisonschnitt~mejor que la media de la temporada
-słabiej niż średnia sezonu~worse than the season average~schwächer als der Saisonschnitt~peor que la media de la temporada
-Punkty w kolejnych meczach.~Points in each match.~Punkte in den einzelnen Spielen.~Puntos en cada partido.
-Punkty w ostatnich meczach: {}~Points in recent matches: {}~Punkte in den letzten Spielen: {}~Puntos en los últimos partidos: {}
-Mecz po meczu~Match by match~Spiel für Spiel~Partido a partido
-Rywal~Opponent~Gegner~Rival
-Wynik~Result~Ergebnis~Resultado
-Przyj. %~Rec. %~Ann. %~Rec. %
-Data~Date~Datum~Fecha
-MVP meczu~Match MVP~MVP des Spiels~MVP del partido
-★ MVP meczu~★ Match MVP~★ MVP des Spiels~★ MVP del partido
-{}, numer {#}~{}, number {#}~{}, Nummer {#}~{}, número {#}
-{}, numer brak~{}, no number~{}, ohne Nummer~{}, sin número
-Zobaczysz tu jego najbliższy mecz, miejsce w tabeli i najlepszych zawodników.~You will see its next match, table position and best players here.~Hier siehst du das nächste Spiel, den Tabellenplatz und die besten Spieler.~Aquí verás su próximo partido, su puesto en la tabla y sus mejores jugadores.
-Zmień~Change~Ändern~Cambiar
-Gra teraz~Playing now~Spielt gerade~Jugando ahora
-Najbliższy mecz za {#} dni~Next match in {#} days~Nächstes Spiel in {#} Tagen~Próximo partido en {#} días
-Ostatni mecz~Last match~Letztes Spiel~Último partido
-Sytuacja w tabeli~Table position~Lage in der Tabelle~Situación en la tabla
-Liderzy klubu~Club leaders~Beste im Klub~Líderes del club
-Kolejne mecze~Next matches~Weitere Spiele~Siguientes partidos
-Skład i pełna strona klubu~Squad and full club page~Kader und ganze Klubseite~Plantilla y página completa del club
-Nr~No.~Nr.~N.º
-Pozycja~Position~Position~Posición
-Wiek~Age~Alter~Edad
-Kraj~Country~Land~País
-USA~USA~USA~EE. UU.
-Miasto: {}~City: {}~Stadt: {}~Ciudad: {}
-Trener: {}~Coach: {}~Trainer: {}~Entrenador: {}
-Najbliższe mecze~Upcoming matches~Nächste Spiele~Próximos partidos
-Brak zaplanowanych meczów.~No scheduled matches.~Keine geplanten Spiele.~No hay partidos programados.
-Ostatnie wyniki~Latest results~Letzte Ergebnisse~Últimos resultados
-Brak wyników.~No results.~Keine Ergebnisse.~Sin resultados.
-Skład~Squad~Kader~Plantilla
-Skopiowano link~Link copied~Link kopiert~Enlace copiado
-Motyw~Theme~Design~Tema
-Ciemny~Dark~Dunkel~Oscuro
-Jasny~Light~Hell~Claro
-Teraz: automatyczny, taki jak w telefonie lub komputerze. Wyłączy się, gdy wybierzesz motyw.~Now: automatic, same as on your phone or computer. It turns off once you choose a theme.~Jetzt: automatisch, wie auf deinem Handy oder Computer. Endet, sobald du ein Design wählst.~Ahora: automático, como en tu teléfono u ordenador. Se desactiva al elegir un tema.
-Wygląd~Appearance~Darstellung~Apariencia
-Rozmiar tekstu~Text size~Textgröße~Tamaño del texto
-Powiększa treść wszystkich ekranów~Enlarges the content of every screen~Vergrößert den Inhalt aller Seiten~Amplía el contenido de todas las pantallas
-Normalny~Normal~Normal~Normal
-Większy~Larger~Größer~Más grande
-Duży~Large~Groß~Grande
-Animacje~Animations~Animationen~Animaciones
-Płynne przejścia i ruch na boisku~Smooth transitions and movement on the court~Flüssige Übergänge und Bewegung auf dem Feld~Transiciones fluidas y movimiento en la pista
-Moja aplikacja~My app~Meine App~Mi aplicación
-Jego mecze są pierwsze na liście~Its matches come first in the list~Seine Spiele stehen oben in der Liste~Sus partidos salen primero en la lista
-Nie wybrano~Not selected~Nicht gewählt~Sin elegir
-Ekran startowy~Start screen~Startseite~Pantalla inicial
-Otwiera się po włączeniu aplikacji~Opens when you start the app~Öffnet sich beim Start der App~Se abre al iniciar la aplicación
-Dźwięk przy punkcie~Sound on each point~Ton bei jedem Punkt~Sonido en cada punto
-Gra, gdy zmieni się wynik na żywo~Plays when a live score changes~Ertönt, wenn sich ein Live-Ergebnis ändert~Suena cuando cambia un resultado en directo
-Aplikacja~App~App~Aplicación
-Udostępnij~Share~Teilen~Compartir
-Wyślij link znajomym~Send the link to friends~Schicke den Link an Freunde~Envía el enlace a tus amigos
-Ekran główny~Home screen~Startbildschirm~Pantalla de inicio
-Otwieraj jak zwykłą aplikację~Open it like a regular app~Wie eine normale App öffnen~Ábrela como una aplicación normal
-Zainstaluj~Install~Installieren~Instalar
-Pobierz dane od nowa~Reload all data~Daten neu laden~Volver a cargar los datos
-Pomaga, gdy coś się źle wyświetla~Helps when something looks wrong~Hilft, wenn etwas falsch angezeigt wird~Ayuda si algo se ve mal
-Pobierz~Reload~Laden~Cargar
-Ustawienia domyślne~Default settings~Standardeinstellungen~Ajustes predeterminados
-Motyw znów będzie automatyczny~The theme will be automatic again~Das Design ist wieder automatisch~El tema volverá a ser automático
-Przywróć~Restore~Zurücksetzen~Restablecer
-Język~Language~Sprache~Idioma
-Język aplikacji~App language~Sprache der App~Idioma de la aplicación
-iPhone: w Safari wybierz Udostępnij, potem „Do ekranu początkowego”. Android: menu przeglądarki, potem „Dodaj do ekranu głównego”.~iPhone: in Safari choose Share, then “Add to Home Screen”. Android: browser menu, then “Add to Home screen”.~iPhone: in Safari „Teilen“ wählen, dann „Zum Home-Bildschirm“. Android: Browsermenü, dann „Zum Startbildschirm hinzufügen“.~iPhone: en Safari elige Compartir y luego «Añadir a pantalla de inicio». Android: menú del navegador y luego «Añadir a pantalla de inicio».`;
+const SLOWA=`Mecze~Matches~Spiele~Partidos~Partite~Matchs~Матчи
+Tabela~Table~Tabelle~Tabla~Classifica~Classement~Таблица
+Mój klub~My club~Mein Klub~Mi club~Il mio club~Mon club~Мой клуб
+Statystyki~Stats~Statistik~Estadísticas~Statistiche~Stats~Статистика
+Kluby~Clubs~Klubs~Clubes~Club~Clubs~Клубы
+Klub~Club~Klub~Club~Club~Club~Клуб
+Łączenie…~Connecting…~Verbinden …~Conectando…~Connessione…~Connexion…~Подключение…
+Bez internetu~Offline~Offline~Sin internet~Senza internet~Hors ligne~Нет интернета
+Brak połączenia, ponawiam~No connection, retrying~Keine Verbindung, neuer Versuch~Sin conexión, reintentando~Connessione assente, nuovo tentativo~Pas de connexion, nouvelle tentative~Нет связи, пробуем снова
+Odśwież~Refresh~Aktualisieren~Actualizar~Aggiorna~Actualiser~Обновить
+Szukaj~Search~Suchen~Buscar~Cerca~Rechercher~Поиск
+Ulubiony klub~Favourite club~Lieblingsklub~Club favorito~Club preferito~Club favori~Любимый клуб
+Ustawienia~Settings~Einstellungen~Ajustes~Impostazioni~Réglages~Настройки
+Szukaj klubu lub zawodnika~Search for a club or player~Klub oder Spieler suchen~Busca un club o jugador~Cerca un club o un giocatore~Cherche un club ou un joueur~Найти клуб или игрока
+Główna nawigacja~Main navigation~Hauptnavigation~Navegación principal~Navigazione principale~Navigation principale~Главное меню
+Dane:~Data:~Daten:~Datos:~Dati:~Données :~Данные:
+. Wyniki na żywo mogą być opóźnione o kilka minut. Aplikacja nieoficjalna. Herby należą do klubów i pochodzą ze strony ligi.~. Live scores may be a few minutes late. Unofficial app. The crests belong to the clubs and come from the league website.~. Live-Ergebnisse können einige Minuten verzögert sein. Inoffizielle App. Die Wappen gehören den Klubs und stammen von der Website der Liga.~. Los resultados en directo pueden llegar con unos minutos de retraso. Aplicación no oficial. Los escudos pertenecen a los clubes y proceden de la web de la liga.~. I risultati in diretta possono arrivare con qualche minuto di ritardo. App non ufficiale. Gli stemmi appartengono ai club e provengono dal sito della lega.~. Les scores en direct peuvent avoir quelques minutes de retard. Application non officielle. Les logos appartiennent aux clubs et proviennent du site de la ligue.~. Счёт в прямом эфире может запаздывать на несколько минут. Неофициальное приложение. Эмблемы принадлежат клубам и взяты с сайта лиги.
+Zainstaluj aplikację na ekranie głównym~Install the app on your home screen~App auf dem Startbildschirm installieren~Instala la aplicación en la pantalla de inicio~Installa l’app nella schermata Home~Installe l’application sur l’écran d’accueil~Установить приложение на главный экран
+★ Klub~★ Club~★ Klub~★ Club~★ Club~★ Club~★ Клуб
+Bez ulubionego~No favourite~Kein Lieblingsklub~Sin favorito~Nessun preferito~Aucun favori~Без любимого клуба
+Nie udało się pobrać danych. Ponawiam automatycznie.~Could not load the data. Retrying automatically.~Daten konnten nicht geladen werden. Neuer Versuch läuft automatisch.~No se pudieron cargar los datos. Reintentando automáticamente.~Impossibile caricare i dati. Nuovo tentativo automatico.~Impossible de charger les données. Nouvelle tentative automatique.~Не удалось загрузить данные. Повторяем автоматически.
+Nie udało się wczytać biblioteki bazy danych. Sprawdź internet i odśwież stronę.~Could not load the database library. Check your internet connection and refresh the page.~Die Datenbank-Bibliothek konnte nicht geladen werden. Prüfe die Internetverbindung und lade die Seite neu.~No se pudo cargar la biblioteca de la base de datos. Comprueba tu conexión y actualiza la página.~Impossibile caricare la libreria del database. Controlla la connessione e ricarica la pagina.~Impossible de charger la bibliothèque de la base de données. Vérifie ta connexion et recharge la page.~Не удалось загрузить библиотеку базы данных. Проверь интернет и обнови страницу.
+godz. do ustalenia~time TBC~Uhrzeit offen~hora por confirmar~orario da definire~heure à confirmer~время уточняется
+{} | {}~{} | {}~{} | {}~{} | {}~{} | {}~{} | {}~{} | {}
+Wczoraj~Yesterday~Gestern~Ayer~Ieri~Hier~Вчера
+Dziś~Today~Heute~Hoy~Oggi~Aujourd’hui~Сегодня
+Jutro~Tomorrow~Morgen~Mañana~Domani~Demain~Завтра
+Kolejka {#}~Round {#}~Spieltag {#}~Jornada {#}~Giornata {#}~Journée {#}~Тур {#}
+Kolejka~Round~Spieltag~Jornada~Giornata~Journée~Тур
+Ćwierćfinał~Quarter-final~Viertelfinale~Cuartos de final~Quarti di finale~Quart de finale~Четвертьфинал
+Półfinał~Semi-final~Halbfinale~Semifinal~Semifinale~Demi-finale~Полуфинал
+Finał~Final~Finale~Final~Finale~Finale~Финал
+Mecz o 3. miejsce~3rd-place match~Spiel um Platz 3~Partido por el 3.er puesto~Finale 3º posto~Match pour la 3e place~Матч за 3-е место
+Mecz o {#}. miejsce~{#}th-place match~Spiel um Platz {#}~Partido por el {#}.º puesto~Finale {#}º posto~Match pour la {#}e place~Матч за {#}-е место
+Najbliższy mecz: {}~Next match: {}~Nächstes Spiel: {}~Próximo partido: {}~Prossima partita: {}~Prochain match : {}~Следующий матч: {}
+dziś~today~heute~hoy~oggi~aujourd’hui~сегодня
+jutro~tomorrow~morgen~mañana~domani~demain~завтра
+Dziś {#} mecz~{#} match today~Heute {#} Spiel~Hoy {#} partido~Oggi {#} partita~{#} match aujourd’hui~Сегодня {#} матч
+Dziś {#} mecze~{#} matches today~Heute {#} Spiele~Hoy {#} partidos~Oggi {#} partite~{#} matchs aujourd’hui~Сегодня {#} матча
+Dziś {#} meczów~{#} matches today~Heute {#} Spiele~Hoy {#} partidos~Oggi {#} partite~{#} matchs aujourd’hui~Сегодня {#} матчей
+Sezon {}~Season {}~Saison {}~Temporada {}~Stagione {}~Saison {}~Сезон {}
+Najlepsi zawodnicy ligi~The league's best players~Die besten Spieler der Liga~Los mejores jugadores de la liga~I migliori giocatori del campionato~Les meilleurs joueurs du championnat~Лучшие игроки лиги
+{#} drużyn TAURON Ligi Mężczyzn~{#} teams in TAURON Liga Mężczyzn~{#} Teams der TAURON Liga Mężczyzn~{#} equipos de la TAURON Liga Mężczyzn~{#} squadre della TAURON Liga Mężczyzn~{#} équipes de la TAURON Liga Mężczyzn~{#} команд TAURON Liga Mężczyzn
+Wybierz klub, któremu kibicujesz~Choose the club you support~Wähle deinen Klub~Elige el club al que apoyas~Scegli il club per cui fai il tifo~Choisis le club que tu soutiens~Выбери клуб, за который болеешь
+Najbliższe~Upcoming~Nächste~Próximos~Prossime~À venir~Ближайшие
+Wyniki~Results~Ergebnisse~Resultados~Risultati~Résultats~Результаты
+Na żywo ({#})~Live ({#})~Live ({#})~En directo ({#})~In diretta ({#})~En direct ({#})~Live ({#})
+Na żywo: {#}~Live: {#}~Live: {#}~En directo: {#}~In diretta: {#}~En direct : {#}~Live: {#}
+Pokaż wszystkie ({#})~Show all ({#})~Alle anzeigen ({#})~Mostrar todos ({#})~Mostra tutte ({#})~Tout afficher ({#})~Показать все ({#})
+Koniec~Finished~Beendet~Finalizado~Terminata~Terminé~Завершён
+Czeka na wynik~Awaiting result~Ergebnis folgt~Esperando resultado~In attesa del risultato~En attente du résultat~Ждём результат
+Ostatni znany wynik~Last known score~Letzter bekannter Stand~Último resultado conocido~Ultimo risultato noto~Dernier score connu~Последний известный счёт
+Przed meczem~Upcoming~Vor dem Spiel~Por jugar~Da giocare~À jouer~Не начался
+NA ŻYWO~LIVE~LIVE~EN DIRECTO~IN DIRETTA~EN DIRECT~LIVE
+NA ŻYWO, set {#}~LIVE, set {#}~LIVE, Satz {#}~EN DIRECTO, set {#}~IN DIRETTA, set {#}~EN DIRECT, set {#}~LIVE, сет {#}
+LIVE, set {#}~LIVE, set {#}~LIVE, Satz {#}~EN DIRECTO, set {#}~IN DIRETTA, set {#}~EN DIRECT, set {#}~LIVE, сет {#}
+Sety~Sets~Sätze~Sets~Set~Sets~Сеты
+Punkty~Points~Punkte~Puntos~Punti~Points~Очки
+Brak meczów. Wybierz „Wyniki” albo inną kolejkę.~No matches. Choose “Results” or another round.~Keine Spiele. Wähle „Ergebnisse“ oder einen anderen Spieltag.~No hay partidos. Elige «Resultados» u otra jornada.~Nessuna partita. Scegli «Risultati» o un’altra giornata.~Aucun match. Choisis « Résultats » ou une autre journée.~Матчей нет. Выбери «Результаты» или другой тур.
+Wczytuję mecze…~Loading matches…~Spiele werden geladen …~Cargando partidos…~Caricamento partite…~Chargement des matchs…~Загружаем матчи…
+Wczytuję mecz…~Loading match…~Spiel wird geladen …~Cargando partido…~Caricamento partita…~Chargement du match…~Загружаем матч…
+Wczytuję tabelę…~Loading table…~Tabelle wird geladen …~Cargando tabla…~Caricamento classifica…~Chargement du classement…~Загружаем таблицу…
+Wczytuję statystyki…~Loading stats…~Statistik wird geladen …~Cargando estadísticas…~Caricamento statistiche…~Chargement des stats…~Загружаем статистику…
+Wczytuję zawodnika…~Loading player…~Spieler wird geladen …~Cargando jugador…~Caricamento giocatore…~Chargement du joueur…~Загружаем игрока…
+Wczytuję kluby…~Loading clubs…~Klubs werden geladen …~Cargando clubes…~Caricamento club…~Chargement des clubs…~Загружаем клубы…
+Wczytuję…~Loading…~Wird geladen …~Cargando…~Caricamento…~Chargement…~Загружаем…
+Nie ma takiego meczu.~There is no such match.~Dieses Spiel gibt es nicht.~Ese partido no existe.~Questa partita non esiste.~Ce match n’existe pas.~Такого матча нет.
+Wszystkie mecze~All matches~Alle Spiele~Todos los partidos~Tutte le partite~Tous les matchs~Все матчи
+Wróć~Back~Zurück~Volver~Indietro~Retour~Назад
+Podsumowanie~Summary~Übersicht~Resumen~Riepilogo~Résumé~Обзор
+Statystyki zawodników~Player stats~Spielerstatistik~Estadísticas de jugadores~Statistiche giocatori~Stats des joueurs~Статистика игроков
+Ustawienie~Line-up~Aufstellung~Alineación~Formazione~Composition~Состав
+Przebieg punktowy~Point by point~Punktverlauf~Punto a punto~Punto a punto~Point par point~Ход матча
+Informacje~Info~Infos~Información~Info~Infos~Информация
+Atak %~Attack %~Angriff %~Ataque %~Attacco %~Attaque %~Атака %
+Bloki~Blocks~Blocks~Bloqueos~Muri~Contres~Блоки
+Asy~Aces~Asse~Aces~Ace~Aces~Эйсы
+Błędy własne~Errors~Eigenfehler~Errores propios~Errori~Fautes directes~Ошибки
+Przyjęcie %~Reception %~Annahme %~Recepción %~Ricezione %~Réception %~Приём %
+Statystyki zawodników nie dotarły jeszcze do bazy.~Player stats have not arrived yet.~Die Spielerstatistik ist noch nicht da.~Las estadísticas de los jugadores aún no han llegado.~Le statistiche dei giocatori non sono ancora arrivate.~Les stats des joueurs ne sont pas encore arrivées.~Статистика игроков ещё не поступила.
+Dla tego meczu nie ma w bazie statystyk zawodników.~There are no player stats for this match.~Für dieses Spiel gibt es keine Spielerstatistik.~No hay estadísticas de jugadores de este partido.~Per questa partita non ci sono statistiche dei giocatori.~Il n’y a pas de stats des joueurs pour ce match.~Для этого матча нет статистики игроков.
+Momentum, set {#}~Momentum, set {#}~Momentum, Satz {#}~Momentum, set {#}~Momentum, set {#}~Momentum, set {#}~Ход игры, сет {#}
+Najdłuższe serie: {}~Longest runs: {}~Längste Serien: {}~Rachas más largas: {}~Serie più lunghe: {}~Plus longues séries : {}~Самые длинные серии: {}
+Cały mecz~Whole match~Ganzes Spiel~Todo el partido~Tutta la partita~Tout le match~Весь матч
+Set {#}~Set {#}~Satz {#}~Set {#}~Set {#}~Set {#}~Сет {#}
+Dla pojedynczego seta baza zawiera punkty, asy i bloki.~For a single set we have points, aces and blocks.~Für einzelne Sätze gibt es nur Punkte, Asse und Blocks.~De cada set solo hay puntos, aces y bloqueos.~Per i singoli set ci sono solo punti, ace e muri.~Pour un set, il n’y a que les points, les aces et les contres.~По отдельным сетам есть только очки, эйсы и блоки.
+Zawodnik~Player~Spieler~Jugador~Giocatore~Joueur~Игрок
+Pkt~Pts~Pkt.~Pts.~Pt~Pts~Очки
+Indeks~Index~Index~Índice~Indice~Indice~Индекс
+Atak~Attack~Angriff~Ataque~Attacco~Attaque~Атака
+Blok~Block~Block~Bloqueo~Muro~Contre~Блок
+As/Bł~Ace/Err~Ass/F.~Ace/Err.~Ace/Err~Ace/Fte~Эйс/Ош
+Poz%~Pos%~Pos%~Pos%~Pos%~Pos%~Поз%
+Perf%~Perf%~Perf%~Perf%~Perf%~Exc%~Отл%
+Ustawienie wyjściowe~Starting line-up~Startaufstellung~Alineación inicial~Formazione iniziale~Six de départ~Стартовый состав
+Siatka~Net~Netz~Red~Rete~Filet~Сетка
+Zmiany~Substitutions~Wechsel~Cambios~Sostituzioni~Changements~Замены
+Set {#}, {}:~Set {#}, {}:~Satz {#}, {}:~Set {#}, {}:~Set {#}, {}:~Set {#}, {} :~Сет {#}, {}:
+za~for~für~por~per~pour~вместо
+AS~ACE~ASS~ACE~ACE~ACE~ЭЙС
+BLOK~BLOCK~BLOCK~BLOQUEO~MURO~CONTRE~БЛОК
+atak~attack~Angriff~ataque~attacco~attaque~атака
+bł. zagr.~serve error~Aufschlagfehler~error de saque~errore al servizio~faute de service~ошибка на подаче
+bł. ataku~attack error~Angriffsfehler~error de ataque~errore in attacco~faute d’attaque~ошибка в атаке
+seria {#}~run of {#}~Serie {#}~racha de {#}~serie di {#}~série de {#}~серия {#}
+Brak zapisu punktowego dla tego meczu.~No point-by-point record for this match.~Kein Punktverlauf für dieses Spiel.~No hay registro punto a punto de este partido.~Nessun punto a punto per questa partita.~Pas de point par point pour ce match.~Для этого матча нет записи по очкам.
+Termin: {}~Date: {}~Termin: {}~Fecha: {}~Data: {}~Date : {}~Дата: {}
+Hala: {}~Arena: {}~Halle: {}~Pabellón: {}~Palazzetto: {}~Salle : {}~Зал: {}
+Transmisja: {}~TV: {}~TV: {}~TV: {}~TV: {}~TV : {}~ТВ: {}
+brak danych~no data~keine Angabe~sin datos~nessun dato~aucune donnée~нет данных
+Bezpośrednie mecze~Head-to-head matches~Direkte Duelle~Enfrentamientos directos~Scontri diretti~Confrontations directes~Личные встречи
+W bazie nie ma innych meczów tej pary.~There are no other matches between these teams.~Es gibt keine weiteren direkten Duelle.~No hay más partidos entre estos equipos.~Non ci sono altre partite tra queste squadre.~Il n’y a pas d’autres matchs entre ces équipes.~Других матчей между этими командами нет.
+Dźwięk przy punkcie: wł.~Sound on each point: on~Ton bei jedem Punkt: an~Sonido en cada punto: sí~Suono a ogni punto: sì~Son à chaque point : activé~Звук на каждое очко: вкл.
+Dźwięk przy punkcie: wył.~Sound on each point: off~Ton bei jedem Punkt: aus~Sonido en cada punto: no~Suono a ogni punto: no~Son à chaque point : désactivé~Звук на каждое очко: выкл.
+Przerwy {}~Time-outs {}~Auszeiten {}~Tiempos muertos {}~Time-out {}~Temps morts {}~Тайм-ауты {}
+Miejsce: {}~Place: {}~Platz: {}~Puesto: {}~Posto: {}~Place : {}~Место: {}
+Miejsce {}, {} pkt~Place {}, {} pts~Platz {}, {} Pkt.~Puesto {}, {} pts.~Posto {}, {} pt~Place {}, {} pts~Место {}, {} очк.
+Miejsce~Place~Platz~Puesto~Posto~Place~Место
+Sety {#} do {#}~Sets {#} to {#}~Sätze {#} zu {#}~Sets {#} a {#}~Set {#} a {#}~Sets {#} à {#}~Сеты {#} на {#}
+Razem~Total~Gesamt~Total~Totale~Total~Всего
+Z~W~S~V~V~V~В
+P~L~N~D~P~D~П
+{#} Z~{#} W~{#} S~{#} V~{#} V~{#} V~{#} В
+{#} P~{#} L~{#} N~{#} D~{#} P~{#} D~{#} П
+Z-P~W-L~S-N~V-D~V-P~V-D~В-П
+M~MP~Sp.~PJ~G~J~И
+Porównanie~Comparison~Vergleich~Comparación~Confronto~Comparaison~Сравнение
+U siebie~Home~Zuhause~En casa~In casa~À domicile~Дома
+Na wyjeździe~Away~Auswärts~Fuera~In trasferta~À l’extérieur~В гостях
+Wyjazd~Away~Auswärts~Fuera~In trasferta~Extérieur~В гостях
+Tie-breaki~Tie-breaks~Tie-Breaks~Tie-breaks~Tie-break~Tie-breaks~Тай-брейки
+Forma~Form~Form~Forma~Forma~Forme~Форма
+Forma:~Form:~Form:~Forma:~Forma:~Forme :~Форма:
+Symulator (co, jeśli…)~Simulator (what if…)~Was-wäre-wenn-Simulator~Simulador (¿y si…?)~Simulatore (e se…)~Simulateur (et si…)~Симулятор (что, если…)
+Play-off~Play-offs~Play-offs~Play-off~Play-off~Play-offs~Плей-офф
+Drabinka play-off~Play-off bracket~Play-off-Baum~Cuadro de play-off~Tabellone play-off~Tableau des play-offs~Сетка плей-офф
+Ćwierćfinały~Quarter-finals~Viertelfinale~Cuartos~Quarti~Quarts~1/4 финала
+Półfinały~Semi-finals~Halbfinale~Semifinales~Semifinali~Demi-finales~1/2 финала
+ĆF{#}~QF{#}~VF{#}~CF{#}~QF{#}~QF{#}~ЧФ{#}
+PF{#}~SF{#}~HF{#}~SF{#}~SF{#}~DF{#}~ПФ{#}
+Zwycięzca {}~Winner {}~Sieger {}~Ganador {}~Vincente {}~Vainqueur {}~Победитель {}
+🏆 Finał~🏆 Final~🏆 Finale~🏆 Final~🏆 Finale~🏆 Finale~🏆 Финал
+🏆 Mistrz: {}~🏆 Champion: {}~🏆 Meister: {}~🏆 Campeón: {}~🏆 Campione: {}~🏆 Champion : {}~🏆 Чемпион: {}
+Wszystkie mecze play-off~All play-off matches~Alle Play-off-Spiele~Todos los partidos de play-off~Tutte le partite dei play-off~Tous les matchs de play-offs~Все матчи плей-офф
+Liczba przy klubie to wygrane mecze w serii. {}.~The number next to a club shows its wins in the series. {}.~Die Zahl neben dem Klub zeigt die Siege in der Serie. {}.~El número junto al club indica sus victorias en la serie. {}.~Il numero accanto al club indica le vittorie nella serie. {}.~Le nombre à côté du club indique ses victoires dans la série. {}.~Число рядом с клубом – победы в серии. {}.
+{}: do {#} zwycięstw~{}: first to {#} wins~{}: {#} Siege nötig~{}: {#} victorias necesarias~{}: servono {#} vittorie~{} : {#} victoires nécessaires~{}: до {#} побед
+{}. {}, wygrane mecze: {#}~{}. {}, wins: {#}~{}. {}, Siege: {#}~{}. {}, victorias: {#}~{}. {}, vittorie: {#}~{}. {}, victoires : {#}~{}. {}, победы: {#}
+Pary według obecnej tabeli. Zmieniają się po każdej kolejce.~Pairings based on the current table. They change after every round.~Paarungen nach aktueller Tabelle. Sie ändern sich nach jedem Spieltag.~Cruces según la tabla actual. Cambian después de cada jornada.~Accoppiamenti in base alla classifica attuale. Cambiano dopo ogni giornata.~Affiches selon le classement actuel. Elles changent après chaque journée.~Пары по текущей таблице. Они меняются после каждого тура.
+wynik~score~Ergebnis~resultado~risultato~score~счёт
+Małe punkty i forma nie są symulowane.~Points won and form are not simulated.~Ballpunkte und Form werden nicht simuliert.~Los tantos y la forma no se simulan.~I punti fatti e subiti e la forma non sono simulati.~Les points marqués et encaissés et la forme ne sont pas simulés.~Соотношение мячей и форма не моделируются.
+Wyczyść wyniki~Clear scores~Ergebnisse löschen~Borrar resultados~Cancella risultati~Effacer les scores~Очистить счёт
+Małe pkt~Points won~Ballpunkte~Tantos~Punti fatti/subiti~Points marqués/encaissés~Мячи
+Złoty: play-off (1–8). Czerwony: spadek. M – mecze, Z – zwycięstwa, P – porażki.~Gold: play-offs (1–8). Red: relegation. MP – matches played, W – wins, L – losses.~Gold: Play-offs (1–8). Rot: Abstieg. Sp. – Spiele, S – Siege, N – Niederlagen.~Dorado: play-off (1–8). Rojo: descenso. PJ – partidos jugados, V – victorias, D – derrotas.~Oro: play-off (1–8). Rosso: retrocessione. G – partite giocate, V – vittorie, P – sconfitte.~Or : play-offs (1–8). Rouge : relégation. J – matchs joués, V – victoires, D – défaites.~Золотой: плей-офф (1–8). Красный: вылет. И – игры, В – победы, П – поражения.
++/- – punkty minus błędy. Indeks – punkty plus +/-. As/Bł – asy i błędy zagrywki. Poz% i Perf% – przyjęcie pozytywne i perfekcyjne. • – pierwszy skład.~+/- – points minus errors. Index – points plus +/-. Ace/Err – aces and serve errors. Pos% and Perf% – positive and perfect reception. • – starting line-up.~+/- – Punkte minus Fehler. Index – Punkte plus +/-. Ass/F. – Asse und Aufschlagfehler. Pos% und Perf% – positive und perfekte Annahme. • – Startaufstellung.~+/- – puntos menos errores. Índice – puntos más +/-. Ace/Err. – aces y errores de saque. Pos% y Perf% – recepción positiva y perfecta. • – alineación inicial.~+/- – punti meno errori. Indice – punti più +/-. Ace/Err – ace ed errori al servizio. Pos% e Perf% – ricezione positiva e perfetta. • – formazione iniziale.~+/- – points moins fautes. Indice – points plus +/-. Ace/Fte – aces et fautes de service. Pos% et Exc% – réception positive et excellente. • – six de départ.~+/- – очки минус ошибки. Индекс – очки плюс +/-. Эйс/Ош – эйсы и ошибки на подаче. Поз% и Отл% – позитивный и отличный приём. • – стартовый состав.
+As/Bł – asy i błędy zagrywki.~Ace/Err – aces and serve errors.~Ass/F. – Asse und Aufschlagfehler.~Ace/Err. – aces y errores de saque.~Ace/Err – ace ed errori al servizio.~Ace/Fte – aces et fautes de service.~Эйс/Ош – эйсы и ошибки на подаче.
+Bilans klubów~Club records~Klubbilanz~Balance de los clubes~Bilancio dei club~Bilan des clubs~Показатели клубов
+Seria~Streak~Serie~Racha~Serie~Série~Серия
+Wygrane 3:0~3:0 wins~3:0-Siege~Victorias 3:0~Vittorie 3:0~Victoires 3:0~Победы 3:0
+Z – zwycięstwa, P – porażki. Liczone z zakończonych meczów w bazie.~W – wins, L – losses. Based on finished matches.~S – Siege, N – Niederlagen. Aus beendeten Spielen berechnet.~V – victorias, D – derrotas. Según los partidos terminados.~V – vittorie, P – sconfitte. Calcolato sulle partite terminate.~V – victoires, D – défaites. Calculé sur les matchs terminés.~В – победы, П – поражения. По завершённым матчам.
+Rankingi zawodników pojawią się, gdy w bazie będą ich statystyki.~Player rankings will appear once their stats are available.~Die Spielerranglisten erscheinen, sobald Statistiken vorliegen.~Las clasificaciones de jugadores aparecerán cuando haya estadísticas.~Le classifiche dei giocatori appariranno quando ci saranno statistiche.~Les classements des joueurs apparaîtront dès que des stats seront disponibles.~Рейтинги игроков появятся, когда будет статистика.
+Nagrody MVP~MVP awards~MVP-Ehrungen~Premios MVP~Premi MVP~Titres de MVP~Награды MVP
+Liczba meczów, w których zawodnik dostał nagrodę MVP.~Number of matches in which the player was named MVP.~Anzahl der Spiele, in denen der Spieler MVP wurde.~Partidos en los que el jugador fue elegido MVP.~Numero di partite in cui il giocatore è stato eletto MVP.~Nombre de matchs où le joueur a été élu MVP.~Число матчей, в которых игрок стал MVP.
+Zawodnicy z co najmniej 3 atakami na mecz drużyny.~Players with at least 3 attacks per team match.~Spieler mit mindestens 3 Angriffen pro Spiel ihres Teams.~Jugadores con al menos 3 ataques por partido del equipo.~Giocatori con almeno 3 attacchi per partita della squadra.~Joueurs avec au moins 3 attaques par match de leur équipe.~Игроки, у которых не меньше 3 атак за матч команды.
+Zawodnicy z co najmniej 3 przyjęciami na mecz drużyny.~Players with at least 3 receptions per team match.~Spieler mit mindestens 3 Annahmen pro Spiel ihres Teams.~Jugadores con al menos 3 recepciones por partido del equipo.~Giocatori con almeno 3 ricezioni per partita della squadra.~Joueurs avec au moins 3 réceptions par match de leur équipe.~Игроки, у которых не меньше 3 приёмов за матч команды.
+Średnia na set w meczach, w których zawodnik grał. Pokazujemy tylko tych, którzy zagrali w co najmniej połowie meczów drużyny.~Average per set in the matches a player appeared in. Only players who appeared in at least half of their team's matches are shown.~Durchschnitt pro Satz in den Spielen, in denen der Spieler eingesetzt wurde. Gezeigt werden nur Spieler, die in mindestens der Hälfte der Spiele ihres Teams dabei waren.~Media por set en los partidos que jugó. Solo aparecen los jugadores que han disputado al menos la mitad de los partidos de su equipo.~Media a set nelle partite giocate. Mostriamo solo chi ha giocato almeno metà delle partite della squadra.~Moyenne par set dans les matchs joués. Seuls les joueurs ayant disputé au moins la moitié des matchs de leur équipe sont affichés.~Среднее за сет в матчах, где игрок выходил на площадку. Показаны только те, кто сыграл не меньше половины матчей команды.
+Suma z meczów, które mają statystyki.~Total from matches with stats.~Summe aus Spielen mit Statistik.~Total de los partidos con estadísticas.~Totale delle partite con statistiche.~Total des matchs avec stats.~Сумма по матчам со статистикой.
+Statystyki zawodników mamy z~We have player stats from~Spielerstatistik liegt vor für~Tenemos estadísticas de jugadores de~Abbiamo le statistiche dei giocatori di~Stats des joueurs disponibles pour~Статистика игроков есть для
+{#} z {#}~{#} of {#}~{#} von {#}~{#} de {#}~{#} su {#}~{#} sur {#}~{#} из {#}
+meczów.~matches.~Spiele.~partidos.~partite.~matchs.~матчей.
+meczów. {}~matches. {}~Spiele. {}~partidos. {}~partite. {}~matchs. {}~матчей. {}
+Najwięcej brakuje: {}. Sumy zawodników tych klubów są przez to zaniżone.~Most are missing for: {}. The totals of these clubs' players are therefore too low.~Am meisten fehlt bei: {}. Die Summen der Spieler dieser Klubs sind daher zu niedrig.~Faltan sobre todo de: {}. Por eso los totales de sus jugadores son más bajos.~Mancano soprattutto per: {}. I totali dei giocatori di questi club sono quindi più bassi.~Il en manque surtout pour : {}. Les totaux des joueurs de ces clubs sont donc trop bas.~Больше всего не хватает у: {}. Поэтому суммы игроков этих клубов занижены.
+Najwięcej brakuje: {}.~Most are missing for: {}.~Am meisten fehlt bei: {}.~Faltan sobre todo de: {}.~Mancano soprattutto per: {}.~Il en manque surtout pour : {}.~Больше всего не хватает у: {}.
+Sumy zawodników tych klubów są przez to zaniżone.~The totals of these clubs' players are therefore too low.~Die Summen der Spieler dieser Klubs sind daher zu niedrig.~Por eso los totales de sus jugadores son más bajos.~I totali dei giocatori di questi club sono quindi più bassi.~Les totaux des joueurs de ces clubs sont donc trop bas.~Поэтому суммы игроков этих клубов занижены.
+{} {#} z {#}~{} {#} of {#}~{} {#} von {#}~{} {#} de {#}~{} {#} su {#}~{} {#} sur {#}~{} {#} из {#}
+1. miejsce~1st place~Platz 1~1.er puesto~1º posto~1re place~1-е место
+2. miejsce~2nd place~Platz 2~2.º puesto~2º posto~2e place~2-е место
+3. miejsce~3rd place~Platz 3~3.er puesto~3º posto~3e place~3-е место
+Średnio na set~Average per set~Schnitt pro Satz~Media por set~Media a set~Moyenne par set~В среднем за сет
+Każda pozycja~Any position~Jede Position~Cualquier posición~Tutti i ruoli~Tous les postes~Любое амплуа
+Każdy klub~Any club~Jeder Klub~Cualquier club~Tutti i club~Tous les clubs~Любой клуб
+Brak zawodników dla tych filtrów.~No players match these filters.~Keine Spieler für diese Filter.~No hay jugadores con estos filtros.~Nessun giocatore con questi filtri.~Aucun joueur avec ces filtres.~Нет игроков с такими фильтрами.
+Porównaj 2 zawodników~Compare 2 players~2 Spieler vergleichen~Compara 2 jugadores~Confronta 2 giocatori~Compare 2 joueurs~Сравнить 2 игроков
+Pierwszy~First~Erster~Primero~Primo~Premier~Первый
+Drugi~Second~Zweiter~Segundo~Secondo~Deuxième~Второй
+Pkt na set~Pts per set~Pkt. pro Satz~Pts. por set~Pt a set~Pts par set~Очки за сет
+Punkty na set~Points per set~Punkte pro Satz~Puntos por set~Punti a set~Points par set~Очки за сет
+Bloki na set~Blocks per set~Blocks pro Satz~Bloqueos por set~Muri a set~Contres par set~Блоки за сет
+Asy na set~Aces per set~Asse pro Satz~Aces por set~Ace a set~Aces par set~Эйсы за сет
+Drużyna kolejki~Team of the round~Team des Spieltags~Equipo de la jornada~Squadra della giornata~Équipe de la journée~Сборная тура
+Rezerwowi~Substitutes~Ersatzspieler~Suplentes~Riserve~Remplaçants~Запасные
+Wybór redakcji ligi:~Chosen by the league's editors:~Auswahl der Liga-Redaktion:~Elegido por la redacción de la liga:~Scelta dalla redazione della lega:~Choisie par la rédaction de la ligue :~Выбор редакции лиги:
+{#}. kolejka na tauronliga.pl~round {#} on tauronliga.pl~{#}. Spieltag auf tauronliga.pl~jornada {#} en tauronliga.pl~giornata {#} su tauronliga.pl~journée {#} sur tauronliga.pl~{#}-й тур на tauronliga.pl
+{#} pkt~{#} pts~{#} Pkt.~{#} pts.~{#} pt~{#} pts~{#} очк.
+Rozgrywający~Setter~Zuspieler~Colocador~Palleggiatore~Passeur~Связующий
+Atakujący~Opposite~Diagonalangreifer~Opuesto~Opposto~Pointu~Диагональный
+Przyjmujący~Outside hitter~Außenangreifer~Receptor~Schiacciatore~Réceptionneur-attaquant~Доигровщик
+Środkowy~Middle blocker~Mittelblocker~Central~Centrale~Central~Центральный
+Libero~Libero~Libero~Líbero~Libero~Libéro~Либеро
+Pozycja nieznana~Position unknown~Position unbekannt~Posición desconocida~Ruolo sconosciuto~Poste inconnu~Амплуа неизвестно
+Nie ma takiego zawodnika.~There is no such player.~Diesen Spieler gibt es nicht.~Ese jugador no existe.~Questo giocatore non esiste.~Ce joueur n’existe pas.~Такого игрока нет.
+Nie mamy jeszcze statystyk tego zawodnika.~We have no stats for this player yet.~Für diesen Spieler gibt es noch keine Statistik.~Aún no tenemos estadísticas de este jugador.~Non abbiamo ancora statistiche di questo giocatore.~Nous n’avons pas encore de stats pour ce joueur.~У нас ещё нет статистики этого игрока.
+Dane z {#} z {#} meczów klubu.~Data from {#} of the club's {#} matches.~Daten aus {#} von {#} Spielen des Klubs.~Datos de {#} de los {#} partidos del club.~Dati di {#} partite del club su {#}.~Données de {#} matchs du club sur {#}.~Данные по {#} из {#} матчей клуба.
+Przyjęcie~Reception~Annahme~Recepción~Ricezione~Réception~Приём
+W ostatnich 5 meczach {} punktu na set. To {} ({}).~{} points per set in the last 5 matches. That is {} ({}).~{} Punkte pro Satz in den letzten 5 Spielen. Das ist {} ({}).~{} puntos por set en los últimos 5 partidos. Eso es {} ({}).~Punti a set nelle ultime 5 partite: {}. È {} ({}).~Points par set sur les 5 derniers matchs : {}. C’est {} ({}).~Очков за сет в последних 5 матчах: {}. Это {} ({}).
+tyle, ile zwykle~about the same as usual~so viel wie sonst~lo mismo que de costumbre~come al solito~comme d’habitude~как обычно
+lepiej niż średnia sezonu~better than the season average~besser als der Saisonschnitt~mejor que la media de la temporada~meglio della media stagionale~mieux que la moyenne de la saison~лучше среднего за сезон
+słabiej niż średnia sezonu~worse than the season average~schwächer als der Saisonschnitt~peor que la media de la temporada~peggio della media stagionale~moins bien que la moyenne de la saison~хуже среднего за сезон
+Punkty w kolejnych meczach.~Points in each match.~Punkte in den einzelnen Spielen.~Puntos en cada partido.~Punti in ogni partita.~Points à chaque match.~Очки в каждом матче.
+Punkty w ostatnich meczach: {}~Points in recent matches: {}~Punkte in den letzten Spielen: {}~Puntos en los últimos partidos: {}~Punti nelle ultime partite: {}~Points lors des derniers matchs : {}~Очки в последних матчах: {}
+Mecz po meczu~Match by match~Spiel für Spiel~Partido a partido~Partita per partita~Match par match~Матч за матчем
+Rywal~Opponent~Gegner~Rival~Avversario~Adversaire~Соперник
+Wynik~Result~Ergebnis~Resultado~Risultato~Résultat~Счёт
+Przyj. %~Rec. %~Ann. %~Rec. %~Ric. %~Réc. %~Приём %
+Data~Date~Datum~Fecha~Data~Date~Дата
+Challenge: {}~Challenge: {}~Challenge: {}~Challenge: {}~Video check: {}~Challenge : {}~Видеопросмотр: {}
+★ MVP: {}~★ MVP: {}~★ MVP: {}~★ MVP: {}~★ MVP: {}~★ MVP : {}~★ MVP: {}
+MVP meczu~Match MVP~MVP des Spiels~MVP del partido~MVP della partita~MVP du match~MVP матча
+★ MVP meczu~★ Match MVP~★ MVP des Spiels~★ MVP del partido~★ MVP della partita~★ MVP du match~★ MVP матча
+{}, numer {#}~{}, number {#}~{}, Nummer {#}~{}, número {#}~{}, numero {#}~{}, numéro {#}~{}, номер {#}
+{}, numer brak~{}, no number~{}, ohne Nummer~{}, sin número~{}, senza numero~{}, sans numéro~{}, без номера
+Zobaczysz tu jego najbliższy mecz, miejsce w tabeli i najlepszych zawodników.~You will see its next match, table position and best players here.~Hier siehst du das nächste Spiel, den Tabellenplatz und die besten Spieler.~Aquí verás su próximo partido, su puesto en la tabla y sus mejores jugadores.~Qui vedrai la sua prossima partita, il posto in classifica e i migliori giocatori.~Tu verras ici son prochain match, sa place au classement et ses meilleurs joueurs.~Здесь будут его следующий матч, место в таблице и лучшие игроки.
+Zmień~Change~Ändern~Cambiar~Cambia~Changer~Изменить
+Gra teraz~Playing now~Spielt gerade~Jugando ahora~Sta giocando~Joue en ce moment~Играет сейчас
+Najbliższy mecz za {#} dni~Next match in {#} days~Nächstes Spiel in {#} Tagen~Próximo partido dentro de {#} días~Prossima partita tra {#} giorni~Prochain match dans {#} jours~Дней до следующего матча: {#}
+Ostatni mecz~Last match~Letztes Spiel~Último partido~Ultima partita~Dernier match~Последний матч
+Sytuacja w tabeli~Table position~Lage in der Tabelle~Situación en la tabla~Situazione in classifica~Situation au classement~Положение в таблице
+Liderzy klubu~Club leaders~Beste im Klub~Líderes del club~I migliori del club~Meilleurs joueurs du club~Лидеры клуба
+Kolejne mecze~Next matches~Weitere Spiele~Siguientes partidos~Partite successive~Matchs suivants~Следующие матчи
+Skład i pełna strona klubu~Squad and full club page~Kader und ganze Klubseite~Plantilla y página completa del club~Rosa e pagina completa del club~Effectif et page complète du club~Состав и полная страница клуба
+Nr~No.~Nr.~N.º~N.~N°~№
+Pozycja~Position~Position~Posición~Ruolo~Poste~Амплуа
+Wiek~Age~Alter~Edad~Età~Âge~Возраст
+Kraj~Country~Land~País~Paese~Pays~Страна
+USA~USA~USA~EE. UU.~USA~États-Unis~США
+Miasto: {}~City: {}~Stadt: {}~Ciudad: {}~Città: {}~Ville : {}~Город: {}
+Trener: {}~Coach: {}~Trainer: {}~Entrenador: {}~Allenatore: {}~Entraîneur : {}~Тренер: {}
+Najbliższe mecze~Upcoming matches~Nächste Spiele~Próximos partidos~Prossime partite~Prochains matchs~Ближайшие матчи
+Brak zaplanowanych meczów.~No scheduled matches.~Keine geplanten Spiele.~No hay partidos programados.~Nessuna partita in programma.~Aucun match programmé.~Запланированных матчей нет.
+Ostatnie wyniki~Latest results~Letzte Ergebnisse~Últimos resultados~Ultimi risultati~Derniers résultats~Последние результаты
+Brak wyników.~No results.~Keine Ergebnisse.~Sin resultados.~Nessun risultato.~Aucun résultat.~Нет результатов.
+Skład~Squad~Kader~Plantilla~Rosa~Effectif~Состав
+Skopiowano link~Link copied~Link kopiert~Enlace copiado~Link copiato~Lien copié~Ссылка скопирована
+Motyw~Theme~Design~Tema~Tema~Thème~Тема
+Ciemny~Dark~Dunkel~Oscuro~Scuro~Sombre~Тёмная
+Jasny~Light~Hell~Claro~Chiaro~Clair~Светлая
+Teraz: automatyczny, taki jak w telefonie lub komputerze. Wyłączy się, gdy wybierzesz motyw.~Now: automatic, same as on your phone or computer. It turns off once you choose a theme.~Jetzt: automatisch, wie auf deinem Handy oder Computer. Endet, sobald du ein Design wählst.~Ahora: automático, como en tu teléfono u ordenador. Se desactiva al elegir un tema.~Ora: automatico, come sul telefono o sul computer. Si disattiva quando scegli un tema.~Actuellement : automatique, comme sur ton téléphone ou ton ordinateur. Se désactive dès que tu choisis un thème.~Сейчас: автоматически, как на телефоне или компьютере. Отключится, когда выберешь тему.
+Wygląd~Appearance~Darstellung~Apariencia~Aspetto~Apparence~Внешний вид
+Rozmiar tekstu~Text size~Textgröße~Tamaño del texto~Dimensione del testo~Taille du texte~Размер текста
+Powiększa treść wszystkich ekranów~Enlarges the content of every screen~Vergrößert den Inhalt aller Seiten~Amplía el contenido de todas las pantallas~Ingrandisce i contenuti di tutte le schermate~Agrandit le contenu de tous les écrans~Увеличивает содержимое всех экранов
+Normalny~Normal~Normal~Normal~Normale~Normale~Обычный
+Większy~Larger~Größer~Más grande~Più grande~Plus grande~Увеличенный
+Duży~Large~Groß~Grande~Grande~Grande~Крупный
+Animacje~Animations~Animationen~Animaciones~Animazioni~Animations~Анимация
+Płynne przejścia i ruch na boisku~Smooth transitions and movement on the court~Flüssige Übergänge und Bewegung auf dem Feld~Transiciones fluidas y movimiento en la pista~Transizioni fluide e movimento sul campo~Transitions fluides et mouvement sur le terrain~Плавные переходы и движение на площадке
+Moja aplikacja~My app~Meine App~Mi aplicación~La mia app~Mon application~Моё приложение
+Jego mecze są pierwsze na liście~Its matches come first in the list~Seine Spiele stehen oben in der Liste~Sus partidos salen primero en la lista~Le sue partite sono le prime della lista~Ses matchs sont en tête de liste~Его матчи – первые в списке
+Nie wybrano~Not selected~Nicht gewählt~Sin elegir~Non scelto~Non choisi~Не выбран
+Ekran startowy~Start screen~Startseite~Pantalla inicial~Schermata iniziale~Écran de démarrage~Стартовый экран
+Otwiera się po włączeniu aplikacji~Opens when you start the app~Öffnet sich beim Start der App~Se abre al iniciar la aplicación~Si apre all’avvio dell’app~S’ouvre au lancement de l’application~Открывается при запуске приложения
+Dźwięk przy punkcie~Sound on each point~Ton bei jedem Punkt~Sonido en cada punto~Suono a ogni punto~Son à chaque point~Звук на каждое очко
+Gra, gdy zmieni się wynik na żywo~Plays when a live score changes~Ertönt, wenn sich ein Live-Ergebnis ändert~Suena cuando cambia un resultado en directo~Suona quando cambia un risultato in diretta~Se déclenche quand un score en direct change~Звучит, когда меняется счёт матча
+Aplikacja~App~App~Aplicación~App~Application~Приложение
+Udostępnij~Share~Teilen~Compartir~Condividi~Partager~Поделиться
+Wyślij link znajomym~Send the link to friends~Schicke den Link an Freunde~Envía el enlace a tus amigos~Invia il link agli amici~Envoie le lien à tes amis~Отправь ссылку друзьям
+Ekran główny~Home screen~Startbildschirm~Pantalla de inicio~Schermata Home~Écran d’accueil~Главный экран
+Otwieraj jak zwykłą aplikację~Open it like a regular app~Wie eine normale App öffnen~Ábrela como una aplicación normal~Aprila come una normale app~Ouvre-la comme une application normale~Открывай как обычное приложение
+Zainstaluj~Install~Installieren~Instalar~Installa~Installer~Установить
+Pobierz dane od nowa~Reload all data~Daten neu laden~Volver a cargar los datos~Ricarica i dati~Recharger les données~Загрузить данные заново
+Pomaga, gdy coś się źle wyświetla~Helps when something looks wrong~Hilft, wenn etwas falsch angezeigt wird~Ayuda si algo se ve mal~Aiuta quando qualcosa non si vede bene~Utile si quelque chose s’affiche mal~Помогает, если что-то отображается неправильно
+Pobierz~Reload~Laden~Cargar~Ricarica~Recharger~Загрузить
+Ustawienia domyślne~Default settings~Standardeinstellungen~Ajustes predeterminados~Impostazioni predefinite~Réglages par défaut~Настройки по умолчанию
+Motyw znów będzie automatyczny~The theme will be automatic again~Das Design ist wieder automatisch~El tema volverá a ser automático~Il tema tornerà automatico~Le thème redeviendra automatique~Тема снова будет автоматической
+Przywróć~Restore~Zurücksetzen~Restablecer~Ripristina~Rétablir~Сбросить
+Język~Language~Sprache~Idioma~Lingua~Langue~Язык
+Język aplikacji~App language~Sprache der App~Idioma de la aplicación~Lingua dell’app~Langue de l’application~Язык приложения
+iPhone: w Safari wybierz Udostępnij, potem „Do ekranu początkowego”. Android: menu przeglądarki, potem „Dodaj do ekranu głównego”.~iPhone: in Safari choose Share, then “Add to Home Screen”. Android: browser menu, then “Add to Home screen”.~iPhone: in Safari „Teilen“ wählen, dann „Zum Home-Bildschirm“. Android: Browsermenü, dann „Zum Startbildschirm hinzufügen“.~iPhone: en Safari elige Compartir y luego «Añadir a pantalla de inicio». Android: menú del navegador y luego «Añadir a pantalla de inicio».~iPhone: in Safari scegli Condividi, poi «Aggiungi alla schermata Home». Android: menu del browser, poi «Aggiungi a schermata Home».~iPhone : dans Safari, choisis Partager, puis « Sur l’écran d’accueil ». Android : menu du navigateur, puis « Ajouter à l’écran d’accueil ».~iPhone: в Safari выбери «Поделиться», затем «На экран „Домой“». Android: меню браузера, затем «Добавить на главный экран».`;
 
 /* tekst z ekranu -> tekst w wybranym języku; czego nie ma w słowniku, zostaje po polsku */
 const tlum=(()=>{
- const KOLEJNOSC=['pl','en','de','es'],ATR=['aria-label','placeholder','title'],bylo=new WeakMap(),byloA=new WeakMap();
+ const KOLEJNOSC=['pl','en','de','es','it','fr','ru'],ATR=['aria-label','placeholder','title'],bylo=new WeakMap(),byloA=new WeakMap();
  let L='pl',dokl,wzory,pam;
  function przygotuj(){
   L=jezyk();dokl=new Map();wzory=[];pam=new Map();if(L==='pl')return;
@@ -291,7 +293,7 @@ const tlum=(()=>{
    for(const x of A)for(const y of A){const n=a.of(x+y);if(n!==x+y&&!dokl.has(n))dokl.set(n,b.of(x+y))}
   }catch(e){}
   SLOWA.split('\n').forEach(w=>{
-   const c=w.split('~');if(c.length!==4)return;
+   const c=w.split('~');if(c.length!==7)return;
    if(!/\{#?\}/.test(c[0])){dokl.set(c[0],c[i]);return}
    wzory.push([new RegExp('^'+c[0].replace(/[.*+?^$()|[\]\\]/g,'\\$&').replace(/\{#\}/g,'(\\d+)').replace(/\{\}/g,'(.+?)')+'$'),c[i]]);
   });
@@ -335,5 +337,5 @@ const tlum=(()=>{
  }).observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATR});
  function ustaw(){przygotuj();document.documentElement.lang=L;if(document.body)przejdz(document.body)}
  ustaw();
- return {ustaw,t};
+ return {ustaw,t,przejdz};
 })();
