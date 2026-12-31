@@ -351,11 +351,24 @@ Do play-off wchodzi 8 klubów. Ósmy kończy zwykle z około {#} pkt.~8 clubs re
 Spada ostatni klub w tabeli.~The last club in the table goes down.~Der Tabellenletzte steigt ab.~Desciende el último de la tabla.~Retrocede l’ultima in classifica.~Le dernier du classement est relégué.~Вылетает последний клуб таблицы.
 Mecze, które zmienią najwięcej~Matches that will change the most~Spiele, die am meisten ändern~Los partidos que más cambiarán~Le partite che cambieranno di più~Les matchs qui changeront le plus~Матчи, которые изменят больше всего
 Kto na którym miejscu skończy?~Who will finish where?~Wer landet auf welchem Platz?~¿Quién acabará en qué puesto?~Chi finirà in quale posto?~Qui finira à quelle place ?~Кто какое место займёт?
-Im mocniejszy kolor, tym większa szansa. Liczby to procenty.~The stronger the colour, the higher the chance. The numbers are percentages.~Je kräftiger die Farbe, desto größer die Chance. Die Zahlen sind Prozent.~Cuanto más intenso el color, mayor la probabilidad. Los números son porcentajes.~Più il colore è intenso, più alta è la probabilità. I numeri sono percentuali.~Plus la couleur est vive, plus la chance est grande. Les nombres sont des pourcentages.~Чем ярче цвет, тем выше шанс. Числа – это проценты.
 Faworyt: {}~Favourite: {}~Favorit: {}~Favorito: {}~Favorito: {}~Favori : {}~Фаворит: {}
 Wyrównany mecz~Even match~Ausgeglichenes Spiel~Partido igualado~Partita equilibrata~Match équilibré~Равный матч
 Najbardziej prawdopodobny wynik: {} ({#}%)~Most likely score: {} ({#}%)~Wahrscheinlichstes Ergebnis: {} ({#} %)~Resultado más probable: {} ({#} %)~Risultato più probabile: {} ({#}%)~Score le plus probable : {} ({#} %)~Самый вероятный счёт: {} ({#}%)
-Jak to się zmieniało po kolejkach, w %~How it changed after each round, in %~Entwicklung nach jedem Spieltag, in %~Cómo cambió tras cada jornada, en %~Come è cambiata dopo ogni giornata, in %~Évolution après chaque journée, en %~Как это менялось по турам, в %`;
+Jak to się zmieniało po kolejkach, w %~How it changed after each round, in %~Entwicklung nach jedem Spieltag, in %~Cómo cambió tras cada jornada, en %~Come è cambiata dopo ogni giornata, in %~Évolution après chaque journée, en %~Как это менялось по турам, в %
+Kto wygra?~Who will win?~Wer gewinnt?~¿Quién ganará?~Chi vincerà?~Qui va gagner ?~Кто победит?
+Mapa miejsc~Place map~Platzkarte~Mapa de puestos~Mappa dei posti~Carte des places~Карта мест
+Dotknij klubu, który według Ciebie wygra. Szanse policzą się od nowa.~Tap the club you think will win. The chances will be worked out again.~Tippe auf den Klub, der deiner Meinung nach gewinnt. Die Chancen werden neu berechnet.~Toca el club que crees que ganará. Las probabilidades se calcularán de nuevo.~Tocca il club che secondo te vincerà. Le probabilità verranno ricalcolate.~Touche le club qui va gagner selon toi. Les chances seront recalculées.~Нажми на клуб, который, по-твоему, победит. Шансы пересчитаются.
+Wybierz faworytów~Pick the favourites~Favoriten wählen~Elegir a los favoritos~Scegli i favoriti~Choisir les favoris~Выбрать фаворитов
+Wyczyść wybór~Clear picks~Auswahl löschen~Borrar selección~Cancella le scelte~Effacer les choix~Очистить выбор
+Jak zmienią się szanse~How the chances will change~So ändern sich die Chancen~Cómo cambiarán las probabilidades~Come cambieranno le probabilità~Comment les chances changeront~Как изменятся шансы
+Wybierz zwycięzcę przynajmniej jednego meczu.~Pick the winner of at least one match.~Wähle den Sieger von mindestens einem Spiel.~Elige al ganador de al menos un partido.~Scegli il vincitore di almeno una partita.~Choisis le vainqueur d’au moins un match.~Выбери победителя хотя бы одного матча.
+Wybrane mecze: {#}~Matches picked: {#}~Ausgewählte Spiele: {#}~Partidos elegidos: {#}~Partite scelte: {#}~Matchs choisis : {#}~Выбрано матчей: {#}
+Te wyniki prawie nic nie zmienią.~These results will change almost nothing.~Diese Ergebnisse ändern fast nichts.~Estos resultados no cambiarán casi nada.~Questi risultati non cambieranno quasi nulla.~Ces résultats ne changeront presque rien.~Эти результаты почти ничего не изменят.
+Im mocniejszy kolor, tym większa szansa. Dotknij pola, żeby zobaczyć szczegóły.~The stronger the colour, the higher the chance. Tap a square to see details.~Je kräftiger die Farbe, desto größer die Chance. Tippe auf ein Feld, um Details zu sehen.~Cuanto más intenso el color, mayor la probabilidad. Toca una casilla para ver los detalles.~Più il colore è intenso, più alta è la probabilità. Tocca una casella per vedere i dettagli.~Plus la couleur est vive, plus la chance est grande. Touche une case pour voir les détails.~Чем ярче цвет, тем выше шанс. Нажми на клетку, чтобы увидеть подробности.
+Miejsce {#}~Place {#}~Platz {#}~Puesto {#}~Posto {#}~Place {#}~Место {#}
+Bez play-off~No play-offs~Keine Play-offs~Sin play-off~Niente play-off~Pas de play-offs~Без плей-офф
+Granica play-off~Play-off line~Play-off-Grenze~Límite del play-off~Limite play-off~Limite des play-offs~Граница плей-офф
+Wybierz klub~Choose a club~Klub wählen~Elige un club~Scegli un club~Choisis un club~Выбери клуб`;
 
 /* tekst z ekranu -> tekst w wybranym języku; czego nie ma w słowniku, zostaje po polsku */
 const tlum=(()=>{
