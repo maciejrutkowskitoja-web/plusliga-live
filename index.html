@@ -18,8 +18,8 @@ function wyglad(){
 }
 wyglad();matchMedia('(prefers-color-scheme: light)').addEventListener('change',wyglad);
 </script>
-<script src="jezyki2.js?v=2"></script>
-<script src="jezyki.js?v=6"></script>
+<script src="jezyki2.js?v=3"></script>
+<script src="jezyki.js?v=7"></script>
 <title>TAURON Liga Mężczyzn LIVE PRO</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#061A3A">
@@ -169,6 +169,7 @@ h2::first-letter{text-transform:uppercase}
 .probka i{height:16px;border-radius:5px;background:var(--c);box-shadow:inset 26px 0 0 -18px #FF7A2E}
 .opcja{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:6px 0;text-align:left;width:100%}
 .opcja+.opcja{border-top:1px solid #7F97BF40}
+.komunikat{margin-top:8px;padding:10px 12px;border-left:4px solid #FF7A2E;border-radius:10px;background:#FF7A2E24;font-size:14px;font-weight:600}.komunikat small{display:block;margin-top:4px;font-size:12px;font-weight:400;opacity:.75;overflow-wrap:anywhere}
 .opcja small{display:block;font-size:12px;opacity:.75}
 .przel{flex-shrink:0;width:50px;height:30px;padding:3px;border-radius:99px;background:#7F97BF80}
 .przel::after{content:'';display:block;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s}
@@ -626,7 +627,7 @@ function gracz(){
 }
 
 /* ---------- mój klub ---------- */
-function ulubiony(n){localStorage.fav=n;powiadInfo='';listaKlubow(false);draw();powiadSync()}
+function ulubiony(n){localStorage.fav=n;powiadInfo=powiadKod='';listaKlubow(false);draw();powiadSync()}
 function listaKlubow(on=$('favl').classList.contains('hidden')){$('favl').classList.toggle('hidden',!on);$('fav').setAttribute('aria-expanded',on)}
 addEventListener('click',e=>{if(!$('favw').contains(e.target))listaKlubow(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('fav').getAttribute('aria-expanded')==='true'){listaKlubow(false);$('fav').focus()}});
@@ -676,16 +677,16 @@ function ustawienia(){
  +karta('Motyw',`<div class="motywy">${[['ciemny','Ciemny','#061A3A','#0D2C5C'],['jasny','Jasny','#EAF0FA','#FFFFFF']].map(([k,l,t,c])=>`<button class="probka" aria-pressed="${wybrany()===k}" onclick="ustaw('motyw','${k}')" style="--t:${t};--c:${c}"><span><i></i><i></i></span>${l}</button>`).join('')}</div>${wybrany()?'':'<p class="text-xs text-slate-400 mt-3">Teraz: automatyczny, taki jak w telefonie lub komputerze. Wyłączy się, gdy wybierzesz motyw.</p>'}`)
  +karta('Wygląd',wiersz('Rozmiar tekstu','Powiększa treść wszystkich ekranów',lista('tekst','1',[['1','Normalny'],['2','Większy'],['3','Duży']]))+przel('Animacje','Płynne przejścia i ruch na boisku',u('animacje','1')!=='0',`ustaw('animacje',${u('animacje','1')==='0'?1:0})`))
  +karta('Moja aplikacja',wiersz('Ulubiony klub','Jego mecze są pierwsze na liście',lista('fav','',[['','Nie wybrano'],...S.teams.map(t=>[t.name,t.name])]))+wiersz('Ekran startowy','Otwiera się po włączeniu aplikacji',lista('start','mecze',TABS.map(([k,l])=>[k,l])))+wiersz('Godziny meczów','Ważne, gdy jesteś poza Polską',lista('czas','moj',[['moj','Mój czas'],['pl','Czas polski']]))+przel('Dźwięk przy punkcie','Gra, gdy zmieni się wynik na żywo',S.sound,'dzwiek()'))
- +karta('Powiadomienia',przel('Powiadomienia o meczach','Dotyczą ulubionego klubu',powiadOn(),'powiadomienia()')+(powiadOn()?przel('Początek meczu','Około 15 minut przed początkiem',powiadCo('start'),"powiadWybor('start')")+przel('Wynik meczu','Zaraz po zakończeniu',powiadCo('result'),"powiadWybor('result')"):'')+`<p class="text-sm font-semibold" role="status">${powiadInfo}</p>`)
+ +karta('Powiadomienia',przel('Powiadomienia o meczach','Dotyczą ulubionego klubu',powiadOn(),'powiadomienia()')+(powiadOn()?przel('Początek meczu','Około 15 minut przed początkiem',powiadCo('start'),"powiadWybor('start')")+przel('Wynik meczu','Zaraz po zakończeniu',powiadCo('result'),"powiadWybor('result')"):'')+`<div role="status">${powiadInfo?`<p class="komunikat">${powiadInfo}${powiadKod?`<small>${powiadKod}</small>`:''}</p>`:''}</div>`)
  +karta('Aplikacja',wiersz('Udostępnij','Wyślij link znajomym','<button class="pill" onclick="udostepnij(this)">Udostępnij</button>')+(installed?'':wiersz('Ekran główny','Otwieraj jak zwykłą aplikację','<button class="pill" onclick="install()">Zainstaluj</button>'))+wiersz('Pobierz dane od nowa','Pomaga, gdy coś się źle wyświetla','<button class="pill" onclick="odNowa()">Pobierz</button>')+wiersz('Ustawienia domyślne','Motyw znów będzie automatyczny','<button class="pill" onclick="domyslne()">Przywróć</button>'))+'</div>';
 }
 
 /* ---------- powiadomienia o meczach ulubionego klubu; wysyła je bot, także gdy aplikacja jest zamknięta ---------- */
 const BOT_P='https://plusliga-bot.onrender.com/powiadomienia';
-let powiadInfo='',powiadKolejka=Promise.resolve();
+let powiadInfo='',powiadKod='',powiadKolejka=Promise.resolve();
 const powiadOn=()=>localStorage.powiad==='1',powiadCo=k=>localStorage['powiad_'+k]!=='0';
 const powiadStan=()=>({club:localStorage.fav,lang:typeof jezyk==='undefined'?'pl':jezyk(),tz:strefa(),start:powiadCo('start'),result:powiadCo('result')});
-const powiadPisz=t=>{powiadInfo=t;if(S.tab==='ustawienia')draw()};
+const powiadPisz=(t,kod='')=>{powiadInfo=t;powiadKod=kod;if(S.tab==='ustawienia'){draw();if(t)document.querySelector('#app [role=status]')?.scrollIntoView({block:'center'})}};
 const powiadSw=()=>Promise.race([navigator.serviceWorker.ready,new Promise((_,z)=>setTimeout(()=>z(Error('sw')),1e4))]);
 async function doBota(b){const r=await fetch(BOT_P,b&&{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});if(!r.ok)throw Error('bot '+r.status);return r.json()}
 async function powiadZapisz(){
@@ -705,11 +706,13 @@ async function powiadWlacz(){
  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
  if(!localStorage.fav)return powiadPisz('Najpierw wybierz ulubiony klub.');
  if(!('PushManager' in window&&'Notification' in window&&'serviceWorker' in navigator))return powiadPisz(ios&&!installed?'Na iPhonie najpierw dodaj aplikację do ekranu głównego i otwórz ją stamtąd.':'Ta przeglądarka nie obsługuje powiadomień.');
- const zgoda=await Notification.requestPermission();
- if(zgoda!=='granted')return powiadPisz(zgoda==='denied'?'Powiadomienia są zablokowane. Odblokuj je w ustawieniach telefonu lub przeglądarki.':'');
+ const pytanie=Notification.requestPermission();
+ if(Notification.permission==='default')powiadPisz('Zgódź się w okienku, które pokaże telefon lub przeglądarka.');
+ const zgoda=await pytanie;
+ if(zgoda!=='granted')return powiadPisz(zgoda==='denied'?'Powiadomienia są zablokowane. Odblokuj je w ustawieniach telefonu lub przeglądarki.':'Telefon nie dostał zgody na powiadomienia. Dotknij przełącznika jeszcze raz. Jeśli okienko się nie pojawi, włącz powiadomienia dla tej strony w ustawieniach przeglądarki.');
  powiadPisz('Włączam powiadomienia…');
  try{await powiadZapisz();localStorage.powiad='1';powiadPisz('Zapisane. Zaraz przyjdzie pierwsze powiadomienie.')}
- catch(e){console.warn(e.message);powiadPisz('Nie udało się włączyć powiadomień. Spróbuj ponownie za chwilę.')}
+ catch(e){console.warn(e.message);powiadPisz('Nie udało się włączyć powiadomień. Spróbuj ponownie za chwilę.',(e.name+': '+e.message).replace(/[<&]/g,' ').slice(0,120))}
 }
 const powiadKolej=f=>powiadKolejka=powiadKolejka.then(f).catch(e=>console.warn(e.message));
 const powiadomienia=()=>powiadOn()?powiadKolej(powiadWylacz):powiadWlacz();

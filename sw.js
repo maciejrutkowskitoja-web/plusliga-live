@@ -1,7 +1,7 @@
 /* PlusLiga Live Pro: otwieranie aplikacji bez internetu. Dane meczów trzyma sama aplikacja. */
 const CACHE = 'plusliga-2';
 const PLIKI = [
-  './', 'hala.webp', 'ikona-192.png', 'jezyki2.js?v=2', 'jezyki.js?v=6',
+  './', 'hala.webp', 'ikona-192.png', 'jezyki2.js?v=3', 'jezyki.js?v=7',
   'https://cdn.tailwindcss.com/3.4.17',
   'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js',
   'https://cdn.jsdelivr.net/npm/lucide@0.453.0/dist/umd/lucide.min.js',
