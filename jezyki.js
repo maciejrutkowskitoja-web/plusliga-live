@@ -314,12 +314,10 @@ Wejdź w „Uprawnienia” i włącz powiadomienia.~Open “Permissions” and t
 Nie ma ich tam? Dotknij trzech kropek i wejdź w ustawienia Chrome, potem w ustawienia witryn i powiadomienia. Zezwól na nie i odblokuj tę stronę.~Not there? Tap the three dots and open Chrome’s settings, then site settings and notifications. Allow them and unblock this page.~Nicht zu finden? Tippe auf die drei Punkte und öffne die Chrome-Einstellungen, dann die Website-Einstellungen und Benachrichtigungen. Erlaube sie und gib diese Seite frei.~¿No aparecen? Toca los tres puntos y abre la configuración de Chrome, luego la de sitios web y notificaciones. Permítelas y desbloquea esta página.~Non ci sono? Tocca i tre puntini e apri le impostazioni di Chrome, poi quelle dei siti e le notifiche. Consentile e sblocca questa pagina.~Elles n’y sont pas ? Touche les trois points et ouvre les paramètres de Chrome, puis ceux des sites et les notifications. Autorise-les et débloque cette page.~Их там нет? Нажми на три точки и открой настройки Chrome, затем настройки сайтов и уведомления. Разреши их и разблокируй эту страницу.
 Wróć tutaj. Powiadomienia włączą się same.~Come back here. Notifications will turn on by themselves.~Komm hierher zurück. Die Benachrichtigungen schalten sich von selbst ein.~Vuelve aquí. Las notificaciones se activarán solas.~Torna qui. Le notifiche si attiveranno da sole.~Reviens ici. Les notifications s’activeront toutes seules.~Вернись сюда. Уведомления включатся сами.
 Szanse~Chances~Chancen~Probabilidades~Probabilità~Chances~Шансы
-Szanse na koniec fazy zasadniczej~Chances for the end of the regular season~Chancen am Ende der Hauptrunde~Probabilidades al final de la fase regular~Probabilità a fine regular season~Chances à la fin de la phase régulière~Шансы на конец регулярного чемпионата
 Faza zasadnicza jest zakończona.~The regular season is over.~Die Hauptrunde ist beendet.~La fase regular ha terminado.~La regular season è finita.~La phase régulière est terminée.~Регулярный чемпионат завершён.
 Dotknij klubu, żeby zobaczyć więcej.~Tap a club to see more.~Tippe auf einen Klub, um mehr zu sehen.~Toca un club para ver más.~Tocca un club per vedere di più.~Touche un club pour en voir plus.~Нажми на клуб, чтобы увидеть больше.
 Spadek~Relegation~Abstieg~Descenso~Retrocessione~Relégation~Вылет
 Miejsce na koniec, szanse w %~Final place, chances in %~Endplatzierung, Chancen in %~Puesto final, probabilidades en %~Posto finale, probabilità in %~Place finale, chances en %~Итоговое место, шансы в %
-Szansa na play-off po kolejnych kolejkach, w %~Play-off chance after each round, in %~Play-off-Chance nach jedem Spieltag, in %~Probabilidad de play-off tras cada jornada, en %~Probabilità di play-off dopo ogni giornata, in %~Chance de play-offs après chaque journée, en %~Шанс на плей-офф после каждого тура, в %
 ▲▼ – zmiana po ostatniej kolejce.~▲▼ – change after the latest round.~▲▼ – Veränderung nach dem letzten Spieltag.~▲▼ – cambio tras la última jornada.~▲▼ – variazione dopo l’ultima giornata.~▲▼ – évolution après la dernière journée.~▲▼ – изменение после последнего тура.
 Liczę szanse…~Working out the chances…~Chancen werden berechnet …~Calculando probabilidades…~Calcolo delle probabilità…~Calcul des chances…~Считаем шансы…
 Za mało meczów, żeby policzyć szanse.~Not enough matches yet to work out the chances.~Noch zu wenige Spiele, um Chancen zu berechnen.~Aún hay pocos partidos para calcular las probabilidades.~Ancora troppo poche partite per calcolare le probabilità.~Pas encore assez de matchs pour calculer les chances.~Пока слишком мало матчей, чтобы посчитать шансы.
@@ -332,7 +330,32 @@ Szanse na wygraną: {} {#}%, {} {#}%~Chances of winning: {} {#}%, {} {#}%~Siegch
 Możliwe wyniki w setach, szanse w %~Possible set scores, chances in %~Mögliche Satzergebnisse, Chancen in %~Posibles resultados en sets, probabilidades en %~Possibili risultati in set, probabilità in %~Scores possibles en sets, chances en %~Возможный счёт по сетам, шансы в %
 Szanse klubu~Club’s chances~Chancen des Klubs~Probabilidades del club~Probabilità del club~Chances du club~Шансы клуба
 Zobacz wszystkie kluby~See all clubs~Alle Klubs ansehen~Ver todos los clubes~Vedi tutti i club~Voir tous les clubs~Все клубы
-Strona klubu~Club page~Klubseite~Página del club~Pagina del club~Page du club~Страница клуба`;
+Strona klubu~Club page~Klubseite~Página del club~Pagina del club~Page du club~Страница клуба
+Szansa na play-off~Play-off chance~Play-off-Chance~Probabilidad de play-off~Probabilità di play-off~Chance de play-offs~Шанс на плей-офф
+Szansa na 1. miejsce~Chance of 1st place~Chance auf Platz 1~Probabilidad de ser 1.º~Probabilità di 1º posto~Chance de 1re place~Шанс на 1-е место
+Ryzyko spadku~Relegation risk~Abstiegsrisiko~Riesgo de descenso~Rischio retrocessione~Risque de relégation~Риск вылета
+Najczęściej miejsce {#}~Most often place {#}~Meistens Platz {#}~Casi siempre el puesto {#}~Quasi sempre posto {#}~Le plus souvent place {#}~Чаще всего место {#}
+Najczęściej miejsca {#}–{#}~Most often places {#}–{#}~Meistens Platz {#}–{#}~Casi siempre entre los puestos {#} y {#}~Quasi sempre tra i posti {#} e {#}~Le plus souvent places {#} à {#}~Чаще всего места {#}–{#}
+Co zmieni najbliższy mecz~What the next match will change~Was das nächste Spiel ändert~Qué cambiará el próximo partido~Cosa cambierà la prossima partita~Ce que changera le prochain match~Что изменит ближайший матч
+Co zmieni ten mecz~What this match will change~Was dieses Spiel ändert~Qué cambiará este partido~Cosa cambierà questa partita~Ce que changera ce match~Что изменит этот матч
+Po wygranej~After a win~Nach einem Sieg~Si gana~Se vince~En cas de victoire~После победы
+Po porażce~After a loss~Nach einer Niederlage~Si pierde~Se perde~En cas de défaite~После поражения
+Więcej szczegółów~More details~Mehr Details~Más detalles~Più dettagli~Plus de détails~Подробнее
+Mniej~Less~Weniger~Menos~Meno~Moins~Свернуть
+Walka o 1. miejsce~Race for 1st place~Kampf um Platz 1~Lucha por el 1.er puesto~Lotta per il 1º posto~Course à la 1re place~Борьба за 1-е место
+Walka o play-off~Race for the play-offs~Kampf um die Play-offs~Lucha por el play-off~Lotta per i play-off~Course aux play-offs~Борьба за плей-офф
+Walka o utrzymanie~Battle to avoid relegation~Kampf gegen den Abstieg~Lucha por la permanencia~Lotta per la salvezza~Lutte pour le maintien~Борьба за выживание
+Prawie pewni play-off~Almost sure of the play-offs~Play-offs so gut wie sicher~Casi seguros en el play-off~Quasi certi dei play-off~Presque sûrs d’être en play-offs~Почти точно в плей-офф
+Prawie bez szans~Almost no chance~So gut wie chancenlos~Casi sin opciones~Quasi senza speranze~Presque aucune chance~Почти без шансов
+Do play-off wchodzi 8 klubów. Ósmy kończy zwykle z około {#} pkt.~8 clubs reach the play-offs. The eighth usually finishes with about {#} points.~8 Klubs erreichen die Play-offs. Der Achte hat am Ende meist etwa {#} Punkte.~8 clubes entran en el play-off. El octavo suele acabar con unos {#} puntos.~8 club vanno ai play-off. L’ottavo di solito chiude con circa {#} punti.~8 clubs vont en play-offs. Le huitième finit en général avec environ {#} points.~В плей-офф выходят 8 клубов. Восьмой обычно набирает около {#} очков.
+Spada ostatni klub w tabeli.~The last club in the table goes down.~Der Tabellenletzte steigt ab.~Desciende el último de la tabla.~Retrocede l’ultima in classifica.~Le dernier du classement est relégué.~Вылетает последний клуб таблицы.
+Mecze, które zmienią najwięcej~Matches that will change the most~Spiele, die am meisten ändern~Los partidos que más cambiarán~Le partite che cambieranno di più~Les matchs qui changeront le plus~Матчи, которые изменят больше всего
+Kto na którym miejscu skończy?~Who will finish where?~Wer landet auf welchem Platz?~¿Quién acabará en qué puesto?~Chi finirà in quale posto?~Qui finira à quelle place ?~Кто какое место займёт?
+Im mocniejszy kolor, tym większa szansa. Liczby to procenty.~The stronger the colour, the higher the chance. The numbers are percentages.~Je kräftiger die Farbe, desto größer die Chance. Die Zahlen sind Prozent.~Cuanto más intenso el color, mayor la probabilidad. Los números son porcentajes.~Più il colore è intenso, più alta è la probabilità. I numeri sono percentuali.~Plus la couleur est vive, plus la chance est grande. Les nombres sont des pourcentages.~Чем ярче цвет, тем выше шанс. Числа – это проценты.
+Faworyt: {}~Favourite: {}~Favorit: {}~Favorito: {}~Favorito: {}~Favori : {}~Фаворит: {}
+Wyrównany mecz~Even match~Ausgeglichenes Spiel~Partido igualado~Partita equilibrata~Match équilibré~Равный матч
+Najbardziej prawdopodobny wynik: {} ({#}%)~Most likely score: {} ({#}%)~Wahrscheinlichstes Ergebnis: {} ({#} %)~Resultado más probable: {} ({#} %)~Risultato più probabile: {} ({#}%)~Score le plus probable : {} ({#} %)~Самый вероятный счёт: {} ({#}%)
+Jak to się zmieniało po kolejkach, w %~How it changed after each round, in %~Entwicklung nach jedem Spieltag, in %~Cómo cambió tras cada jornada, en %~Come è cambiata dopo ogni giornata, in %~Évolution après chaque journée, en %~Как это менялось по турам, в %`;
 
 /* tekst z ekranu -> tekst w wybranym języku; czego nie ma w słowniku, zostaje po polsku */
 const tlum=(()=>{
