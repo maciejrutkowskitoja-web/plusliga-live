@@ -72,7 +72,7 @@ const SLOWA2=`Матчі~試合~Zápasy
 Огляд~概要~Přehled
 Статистика гравців~選手成績~Statistiky hráčů
 Розстановка~スタメン~Sestava
-Хід матчу~得点経過~Průběh bodů
+Хід матчу~得点経過~Vývoj skóre
 Інформація~情報~Informace
 Атака %~アタック%~Útok %
 Блоки~ブロック~Bloky
@@ -105,15 +105,15 @@ const SLOWA2=`Матчі~試合~Zápasy
 помилка на подачі~サーブミス~chyba na podání
 помилка в атаці~アタックミス~chyba v útoku
 серія {#}~{#}連続得点~série {#}
-Для цього матчу немає запису очок.~この試合の得点経過はありません。~Pro tento zápas není záznam bodů.
+Для цього матчу немає запису очок.~この試合の得点経過はありません。~Pro tento zápas nemáme vývoj skóre.
 Дата: {}~日時：{}~Termín: {}
 Зал: {}~会場：{}~Hala: {}
 ТБ: {}~放送：{}~Přenos: {}
 немає даних~データなし~bez údajů
 Особисті зустрічі~直接対決~Vzájemné zápasy
 Інших матчів між цими командами немає.~この2チームの他の試合はありません。~Další vzájemné zápasy těchto týmů nejsou.
-Звук на кожне очко: увімк.~得点時の音：オン~Zvuk při bodu: zap.
-Звук на кожне очко: вимк.~得点時の音：オフ~Zvuk při bodu: vyp.
+Звук на кожне очко: увімк.~得点時の音：オン~Zvuk při každém bodu: zap.
+Звук на кожне очко: вимк.~得点時の音：オフ~Zvuk při každém bodu: vyp.
 Тайм-аути {}~タイムアウト {}~Oddechové časy {}
 Місце: {}~順位：{}~Místo: {}
 Місце {}, {} очк.~{}位、{}点~Místo {}, {} b.
@@ -188,7 +188,7 @@ const SLOWA2=`Матчі~試合~Zápasy
 Очки за сет~得点/セット~Body na set
 Блоки за сет~ブロック/セット~Bloky na set
 Ейси за сет~エース/セット~Esa na set
-Збірна туру~節のベストメンバー~Tým kola
+Збірна туру~ベストメンバー~Tým kola
 Запасні~控え選手~Náhradníci
 Вибір редакції ліги:~リーグ編集部選出：~Výběr redakce ligy:
 {#}-й тур на tauronliga.pl~第{#}節（tauronliga.pl）~{#}. kolo na tauronliga.pl
@@ -259,7 +259,7 @@ MVP матчу~試合のMVP~MVP zápasu
 Не вибрано~未選択~Nevybráno
 Стартовий екран~起動時の画面~Úvodní obrazovka
 Відкривається під час запуску застосунку~アプリを開いたときに表示されます~Otevře se po spuštění aplikace
-Звук на кожне очко~得点時の音~Zvuk při bodu
+Звук на кожне очко~得点時の音~Zvuk při každém bodu
 Лунає, коли змінюється рахунок наживо~ライブスコアが変わると鳴ります~Ozve se, když se změní živé skóre
 Застосунок~アプリ~Aplikace
 Поділитися~共有~Sdílet
